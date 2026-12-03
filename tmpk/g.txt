@@ -5,7 +5,7 @@
    - entrega os áudios (sempre em coreano, frases curtas, com limite por minuto);
    - confere os códigos de acesso de quem pagou;
    - deixa a Day criar códigos e salvar os links de pagamento pelo painel do app.
-   A senha do painel fica em Configurações do projeto > Propriedades do script > ADMIN_SENHA. */
+   O painel de vendas fica só no app pessoal (protegido pela conta Google da dona). */
 function doPost(e) {
   let r;
   try {
@@ -20,7 +20,7 @@ function doPost(e) {
     } else if (d.acao === 'config') {
       r = { ok: true, config: config_() };
     } else if (d.acao === 'admin') {
-      r = admin_(d);
+      r = { ok: false, erro: 'O painel agora fica no seu app pessoal (entre com a sua conta Google).' };
     } else throw new Error('Ação desconhecida');
   } catch (err) { r = { ok: false, erro: String(err && err.message || err) }; }
   return ContentService.createTextOutput(JSON.stringify(r)).setMimeType(ContentService.MimeType.JSON);
@@ -42,12 +42,15 @@ function conferirCodigo_(c) {
   if (x.validade && Date.now() > x.validade) return { ok: false, erro: 'Este código venceu. Renove o seu plano.' };
   return { ok: true, codigo: c, plano: x.plano, validade: x.validade || 0, nome: x.nome || '' };
 }
+/* painel de vendas: só funciona dentro do app pessoal, com a conta Google da dona */
+function adminDono(d) {
+  if (!dono_()) throw new Error('Sem permissão');
+  return JSON.stringify(admin_(d || {}));
+}
 function admin_(d) {
-  const senha = PROPS.getProperty('ADMIN_SENHA');
-  if (!senha) throw new Error('Crie a senha do painel: Configurações do projeto > Propriedades do script > ADMIN_SENHA');
-  if (String(d.senha || '') !== senha) throw new Error('Senha incorreta');
   const op = d.op;
   if (op === 'entrar') return { ok: true };
+  if (op === 'config_ler') return { ok: true, config: config_() };
   if (op === 'criar') {
     const lock = LockService.getScriptLock(); lock.waitLock(20000);
     try {

@@ -2152,6 +2152,39 @@ function viewPron(){if(!PR.atual)prNovo();const it=PR.atual,r=PR.res;
 
 (function(){const s=document.createElement('style');s.textContent='.pr-card{gap:12px;align-items:stretch}.pr-ko{font-family:"Jua",var(--ko);font-size:34px;line-height:1.3;text-align:center}.pr-ok{color:var(--ok)}.pr-bad{color:var(--bad);text-decoration:underline wavy} .pr-certo{box-shadow:0 0 0 3px var(--ok),0 14px 30px -14px rgba(15,159,122,.7)!important;animation:acerto .5s ease} .pr-mic{align-self:center;width:92px;height:92px;border-radius:50%;border:0;font-size:40px;cursor:pointer;background:var(--grad);color:#fff;box-shadow:0 14px 30px -12px rgba(140,70,220,.8);transition:transform .15s} .pr-mic:active{transform:scale(.94)}.pr-mic.on{animation:pulsa 1s ease-in-out infinite}@keyframes pulsa{50%{box-shadow:0 0 0 14px rgba(166,108,255,.25),0 14px 30px -12px rgba(140,70,220,.8)}}';document.head.appendChild(s)})();
 
+
+/* ================= Sons e comemoração (sons criados pelo próprio app) ================= */
+const SFX={ctx:null,on:(()=>{try{return localStorage.getItem('mc_som')!=='0'}catch(e){return true}})()};
+function sfxCtx(){if(!SFX.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;SFX.ctx=new C()}if(SFX.ctx.state==='suspended')SFX.ctx.resume();return SFX.ctx}
+function tom(f,ini,dur,tipo,vol){const c=sfxCtx();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=tipo||'sine';o.frequency.setValueAtTime(f,c.currentTime+ini);
+ g.gain.setValueAtTime(0.0001,c.currentTime+ini);g.gain.exponentialRampToValueAtTime(vol||0.18,c.currentTime+ini+0.02);g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+ini+dur);
+ o.connect(g);g.connect(c.destination);o.start(c.currentTime+ini);o.stop(c.currentTime+ini+dur+0.05)}
+const SOM={
+ acerto(){tom(784,0,.14,'triangle',.22);tom(1047,.1,.22,'triangle',.22);tom(1319,.2,.28,'sine',.12)},
+ erro(){tom(220,0,.16,'square',.07);tom(174,.13,.26,'square',.06)},
+ toque(){tom(660,0,.05,'sine',.06)},
+ festa(){[523,659,784,1047,1319].forEach((f,i)=>tom(f,i*.09,.22,'triangle',.18));tom(1568,.5,.5,'sine',.1)}};
+function somTocar(n){if(SFX.on&&SOM[n])try{SOM[n]()}catch(e){}}
+function confete(qtd){const box=document.createElement('div');box.className='confete';const em=['🎉','⭐','💚','✨','🌸','🐯'];
+ for(let i=0;i<(qtd||18);i++){const s=document.createElement('span');s.textContent=em[i%em.length];s.style.left=(10+Math.random()*80)+'%';s.style.animationDelay=(Math.random()*.25)+'s';s.style.setProperty('--dx',(Math.random()*160-80)+'px');s.style.fontSize=(18+Math.random()*16)+'px';box.appendChild(s)}
+ document.body.appendChild(box);setTimeout(()=>box.remove(),1800)}
+/* toca sozinho quando aparece um acerto ou um erro na tela */
+let sfxUlt=0;
+new MutationObserver(ms=>{const agora=Date.now();if(agora-sfxUlt<250)return;
+ for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;
+  const ok=n.matches&&n.matches('.fb.ok,.opt.right,.pr-certo,.line.ok')||n.querySelector&&n.querySelector('.fb.ok,.pr-certo,.line.ok');
+  const bad=n.matches&&n.matches('.fb.bad,.opt.wrong')||n.querySelector&&n.querySelector('.fb.bad,.opt.wrong');
+  if(ok){sfxUlt=agora;somTocar('acerto');if(n.querySelector&&n.querySelector('.pr-certo')||Math.random()<.35)confete(14);return}
+  if(bad){sfxUlt=agora;somTocar('erro');return}}}).observe(document.getElementById('app'),{childList:true,subtree:true});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.btn,.step,.pick,.seg button,.blk,.tile'))somTocar('toque')},true);
+/* botão de ligar/desligar os sons, no topo */
+(function(){const t=document.querySelector('.top');if(!t)return;const b=document.createElement('button');b.className='sombtn';b.setAttribute('aria-label','Sons');
+ const pinta=()=>{b.textContent=SFX.on?'🔔':'🔕'};pinta();b.onclick=()=>{SFX.on=!SFX.on;try{localStorage.setItem('mc_som',SFX.on?'1':'0')}catch(e){}pinta();if(SFX.on)somTocar('acerto');toast(SFX.on?'Sons ligados 🔔':'Sons desligados 🔕')};
+ const ref=t.querySelector('.slowbtn')||t.lastElementChild;t.insertBefore(b,ref)})();
+(function(){const s=document.createElement('style');s.textContent=`.confete{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}.confete span{position:absolute;top:-40px;animation:cai 1.5s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes cai{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),105vh) rotate(540deg);opacity:.9}}
+@media (max-width:440px){.top{gap:5px}.top .streak{white-space:nowrap}.instbtn{letter-spacing:0!important}.top .brand{font-size:15px!important;overflow:hidden!important;flex:1 1 auto;min-width:0}.instbtn{padding:6px 8px!important;font-size:10.5px!important}.sombtn,.slowbtn{padding:4px 6px!important;font-size:13px!important}.slowbtn span{display:none}.top .streak{font-size:13px!important;padding:2px 2px!important}}.sombtn{border:2px solid var(--line);background:var(--surface);border-radius:12px;box-shadow:0 2px 0 var(--line);font-size:16px;padding:5px 8px;cursor:pointer;line-height:1}`;document.head.appendChild(s)})();
+
 /* ================= Rotas ================= */
 function resetState(){F={it:null,line:[],bank:[],done:false,tried:false};PJS={q:null};VM={v:null};FM.q=null;DG.sel=null;WC.cur=null;NB.edit=null}
 const VIEWS={home:viewHome,diagnostico:()=>{D={i:0,ans:[],self:new Set(),lock:false};viewDiag()},resultado:viewResult,ordem:viewOrdem,particulas:viewPart,verbos:viewVerb,formal:viewFormal,dialogos:()=>{DG.sel=null;viewDial()},vocab:viewWords,materiais:viewMat,caderno:()=>{NB.edit=null;viewNotes()},fixados:viewFixed,numeros:()=>{NUM.ans=false;NUM.q=null;viewNum()},escrita:viewWr,planos:viewPlanos,painel:()=>{app.innerHTML='<div class="screen"><div class="panel"><h2>Painel</h2><p class="hint">O painel de vendas fica no app pessoal da dona do Meu Coreano.</p></div></div>'},frases:()=>{FRS.qz=null;viewFrases()},pronuncia:()=>{PR.res=null;viewPron()}};

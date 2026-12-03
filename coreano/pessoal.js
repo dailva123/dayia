@@ -1698,9 +1698,35 @@ function viewHangul(){
  const nx=$('#hgNext');if(nx)nx.onclick=()=>{if(HGS.ok>=8){st.hg=st.hg||{};const nota=Math.round(HGS.ok/Math.max(HGS.n,8)*100);st.hg[HGS.l]=Math.max(st.hg[HGS.l]||0,Math.max(nota,80));save();if(typeof somTocar==='function')somTocar('festa');if(typeof confete==='function')confete(30);toast('Lição concluída! 🎉');HGS.l=HGS.l<HG.length-1?HGS.l+1:null;HGS.modo='ver';HGS.q=null;HGS.ok=0;HGS.n=0;viewHangul();window.scrollTo(0,0);return}HGS.q=null;viewHangul()}}
 (function(){const s=document.createElement('style');s.textContent=`.hg-grade{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.hg-card{border:2px solid var(--line);box-shadow:0 4px 0 var(--line);border-radius:18px;background:var(--surface);padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font:inherit;color:var(--ink);text-align:center}.hg-card:active{transform:translateY(4px);box-shadow:none}.hg-l{font-size:46px;line-height:1.1;color:var(--azul-d,var(--blue))}.hg-card b{font-weight:900;font-size:16px}.hg-card small{font-size:12px;color:var(--muted);font-weight:600;line-height:1.25}.hg-ex{font-size:15px;color:var(--muted);margin-top:2px}.hg-start{display:flex;flex-direction:column;gap:10px;margin-top:6px}`;document.head.appendChild(s)})();
 
+
+/* ================= Lupa: procurar em tudo ================= */
+const BUSCA={q:''};
+const semAcento=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function buscaIndice(){if(BUSCA.idx)return BUSCA.idx;const L=[];
+ FR.forEach((x,i)=>L.push({tipo:'🎬 Frase de dorama',ko:x.k,pt:x.m+(x.f?' · '+x.f:''),ir:'frases',livre:typeof FREE_FR!=='number'||i<FREE_FR},{tipo:'🎬 Exemplo de dorama',ko:x.ex,pt:x.ept,ir:'frases',livre:typeof FREE_FR!=='number'||i<FREE_FR}));
+ DL.forEach(d=>{const livre=typeof FREE_DL==='undefined'||FREE_DL.includes(d.id);L.push({tipo:'💬 Diálogo',ko:'',pt:(d.e||'')+' '+d.t,extra:d.ctx||'',ir:'dialogos',dl:d.id,livre});(d.l||[]).forEach(l=>L.push({tipo:'💬 Fala de "'+d.t+'"',ko:l[1],pt:l[2],ir:'dialogos',dl:d.id,livre}))});
+ W.forEach(w=>L.push({tipo:'📚 Palavra',ko:w.k,pt:w.m,ir:'vocab',livre:true}));
+ if(typeof VB!=='undefined')VB.forEach(v=>L.push({tipo:'⚙️ Verbo',ko:v[1]+' → '+v[5],pt:v[2],ir:'verbos',livre:true}));
+ if(typeof HG!=='undefined')HG.forEach((h,i)=>h.L.forEach(x=>L.push({tipo:'🔤 Alfabeto · lição '+(i+1),ko:x[0],pt:x[1]+' · '+x[3],ir:'hangul',hl:i,livre:true})));
+ L.forEach(x=>x.n=semAcento(x.ko+' '+x.pt+' '+(x.extra||'')+' '+x.tipo));return BUSCA.idx=L}
+function viewBusca(){const q=semAcento(BUSCA.q.trim());const idx=buscaIndice();
+ const res=q.length<1?[]:idx.filter(x=>q.split(/\s+/).every(p=>x.n.includes(p))).slice(0,80);
+ app.innerHTML=`<div class="screen"><div><h1>🔍 Procurar</h1><p class="hint">Procure em português ou em coreano: frases de dorama, diálogos, palavras, verbos e letras do alfabeto. Toque no coreano para ouvir.</p></div>
+ <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bq" type="search" placeholder="Ex.: saudade, 사랑, comer, desculpa…" value="${esc(BUSCA.q)}" autocomplete="off"></label>
+ ${q?`<p class="count">${res.length>=80?'80+':res.length} ${res.length===1?'resultado':'resultados'}</p>`:`<div class="chips">${['saudade','desculpa','amor','comer','obrigada','por quê','trabalho','família'].map(t=>`<button class="pick" data-bs="${t}">${t}</button>`).join('')}</div>`}
+ <div class="busca-lista">${res.map(x=>`<div class="busca-it ${x.livre?'':'bloq'}"><span class="eyebrow">${esc(x.tipo)}</span>${x.ko?`<div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:8px"><span class="ko ko-tap" style="font-size:19px">${esc(x.ko)}</span>${x.livre?snd(x.ko.split(' → ').pop()):'<span>🔒</span>'}</div>`:''}<span class="hint">${esc(x.pt)}</span><button class="btn small" data-bir="${x.ir}" ${x.dl?`data-bdl="${x.dl}"`:''} ${x.hl!=null?`data-bhl="${x.hl}"`:''}>${x.livre?'Abrir ›':'🔒 Versão completa ›'}</button></div>`).join('')}
+ ${q&&!res.length?'<p class="hint">Nada encontrado. Tente outra palavra.</p>':''}</div></div>`;
+ const i=$('#bq');i.oninput=()=>{BUSCA.q=i.value;const pos=i.selectionStart;viewBusca();const n=$('#bq');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};if(!q)setTimeout(()=>{try{i.focus()}catch(e){}},50);
+ app.querySelectorAll('[data-bs]').forEach(b=>b.onclick=()=>{BUSCA.q=b.dataset.bs;viewBusca()});
+ app.querySelectorAll('[data-bir]').forEach(b=>b.onclick=()=>{const it=b.closest('.busca-it');if(it.classList.contains('bloq')){go('planos');return}
+  if(b.dataset.bdl&&typeof DG!=='undefined'){DG.sel=b.dataset.bdl}if(b.dataset.bhl&&typeof HGS!=='undefined'){HGS.l=+b.dataset.bhl;HGS.modo='ver';HGS.q=null;location.hash='hangul';viewHangul();return}go(b.dataset.bir)})}
+(function(){const t=document.querySelector('.top');if(!t)return;const b=document.createElement('button');b.className='sombtn';b.textContent='🔍';b.setAttribute('aria-label','Procurar');b.onclick=()=>go('busca');
+ const ref=t.querySelector('.sombtn')||t.querySelector('.slowbtn');t.insertBefore(b,ref);
+ const s=document.createElement('style');s.textContent='.busca-lista{display:flex;flex-direction:column;gap:10px}.busca-it{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;background:var(--surface)}.busca-it .btn{align-self:flex-start;margin-top:4px}.busca-it.bloq{opacity:.75}';document.head.appendChild(s)})();
+
 /* ================= Rotas ================= */
 function resetState(){F={it:null,line:[],bank:[],done:false,tried:false};PJS={q:null};VM={v:null};FM.q=null;DG.sel=null;WC.cur=null;NB.edit=null}
-const VIEWS={home:viewHome,diagnostico:()=>{D={i:0,ans:[],self:new Set(),lock:false};viewDiag()},resultado:viewResult,ordem:viewOrdem,particulas:viewPart,verbos:viewVerb,formal:viewFormal,dialogos:()=>{DG.sel=null;viewDial()},vocab:viewWords,materiais:viewMat,caderno:()=>{NB.edit=null;viewNotes()},fixados:viewFixed,numeros:()=>{NUM.ans=false;NUM.q=null;viewNum()},escrita:viewWr,painel:viewPainel,frases:()=>{FRS.qz=null;viewFrases()},hangul:()=>{HGS.l=null;viewHangul()},pronuncia:()=>{PR.res=null;viewPron()}};
+const VIEWS={home:viewHome,diagnostico:()=>{D={i:0,ans:[],self:new Set(),lock:false};viewDiag()},resultado:viewResult,ordem:viewOrdem,particulas:viewPart,verbos:viewVerb,formal:viewFormal,dialogos:()=>{DG.sel=null;viewDial()},vocab:viewWords,materiais:viewMat,caderno:()=>{NB.edit=null;viewNotes()},fixados:viewFixed,numeros:()=>{NUM.ans=false;NUM.q=null;viewNum()},escrita:viewWr,painel:viewPainel,frases:()=>{FRS.qz=null;viewFrases()},hangul:()=>{HGS.l=null;viewHangul()},busca:viewBusca,pronuncia:()=>{PR.res=null;viewPron()}};
 const route=()=>{const h=location.hash.slice(1);return VIEWS[h]?h:'home'};
 function go(r){const h=r==='home'?'':r;if(location.hash.slice(1)===h)render();else location.hash=h}
 function render(){const r=route();document.body.dataset.r=r;$('#back').hidden=r==='home';VIEWS[r]();window.scrollTo(0,0)}

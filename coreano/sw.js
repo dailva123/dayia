@@ -1,7 +1,7 @@
 /* Meu Coreano by DayIA — deixa o app abrir rápido e instalar no celular.
    Os áudios e o servidor do Google nunca passam pelo cache. */
-const CACHE = "meucoreano-v2";
-const ARQUIVOS = ["./", "./index.html", "./manifest.json", "./logo.png", "./logo-simbolo.png", "./logo-by.png"];
+const CACHE = "meucoreano-v3";
+const ARQUIVOS = ["./", "./index.html", "./manifest.json", "./logo.png", "./logo-simbolo.png", "./logo-by.png", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQUIVOS)).catch(() => {}));

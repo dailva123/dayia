@@ -422,7 +422,7 @@ h2{font-family:"Nunito",var(--ui);font-weight:800;font-size:19px}
 .hero{background:var(--verde);border-radius:22px;box-shadow:0 6px 0 var(--verde-d);color:#fff;padding:22px 20px}
 .hero h1{font-family:"Nunito",var(--ui);font-weight:900;color:#fff}
 .hero .btn{background:#fff;color:var(--verde-d);border-color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
-.hero::before{content:"🐯";position:absolute;right:14px;bottom:10px;font-size:64px;opacity:1;transform:none;animation:pula 2.4s ease-in-out infinite;white-space:normal;left:auto;top:auto}
+.hero::before{content:"🇰🇷";position:absolute;right:14px;bottom:10px;font-size:64px;opacity:1;transform:none;animation:pula 2.4s ease-in-out infinite;white-space:normal;left:auto;top:auto}
 .hero::after{display:none}
 .hero .glyph{display:none}
 .hero p{padding-right:64px}
@@ -1399,7 +1399,7 @@ function viewHome(){
  const p=PERF[profileKey()],o=order();
  app.innerHTML=`<div class="screen">
   <div class="conq"><div class="stat"><span>🔥</span><b>${streak()}</b><small>${streak()===1?'dia seguido':'dias seguidos'}</small></div><div class="stat"><span>⭐</span><b>${fixedItems().length}</b><small>itens fixados</small></div><div class="stat"><span>🏆</span><b>${Math.round(SK.reduce((a,s)=>a+progOf(s.k),0)/SK.length)}%</b><small>do caminho</small></div></div>
-  <div class="foco"><span class="foco-m">🐯</span><div><span class="eyebrow">Seu foco agora</span><b>${p.t}</b><small>${p.d}</small></div></div>
+  <div class="foco"><span class="foco-m">🇰🇷</span><div><span class="eyebrow">Seu foco agora</span><b>${p.t}</b><small>${p.d}</small></div></div>
   <div class="aneis">${SK.map(s=>{const v=progOf(s.k);return `<button class="anel" data-go="${s.k}" style="--v:${v};--c:${s.c}"><span class="anel-c"><span class="ko">${s.ic}</span></span><b>${s.n}</b><small>${v}%</small></button>`}).join('')}</div>
   ${(()=>{const mods=SK.filter(s=>s.k!=='vocab').map(s=>[s,dueRev(s.k).length]).filter(x=>x[1]);const wv=W.filter(w=>st.srs[w.k]&&st.srs[w.k].b>=3&&st.srs[w.k].d<=Date.now()).length;const tot=mods.reduce((a,x)=>a+x[1],0)+wv;
    return tot?`<div class="panel" style="border-color:var(--yel)"><h2>🔁 Revisão de hoje · ${tot} ${tot>1?'itens':'item'}</h2><p class="hint">Coisas que você já fixou e está na hora de relembrar. Acertou, ela demora mais para voltar. Errou, volta para o treino.</p><div class="chips">${mods.map(([s,n])=>`<button class="pick" data-go="${s.k}">${s.n} (${n})</button>`).join('')}${wv?`<button class="pick" data-go="vocab">Palavras (${wv})</button>`:''}</div></div>`:''})()}
@@ -2172,7 +2172,7 @@ const SOM={
  toque(){tom(660,0,.05,'sine',.06)},
  festa(){[523,659,784,1047,1319].forEach((f,i)=>tom(f,i*.09,.22,'triangle',.18));tom(1568,.5,.5,'sine',.1)}};
 function somTocar(n){if(SFX.on&&SOM[n])try{SOM[n]()}catch(e){}}
-function confete(qtd){const box=document.createElement('div');box.className='confete';const em=['🎉','⭐','💚','✨','🌸','🐯'];
+function confete(qtd){const box=document.createElement('div');box.className='confete';const em=['🎉','⭐','💚','✨','🌸','🇰🇷'];
  for(let i=0;i<(qtd||18);i++){const s=document.createElement('span');s.textContent=em[i%em.length];s.style.left=(10+Math.random()*80)+'%';s.style.animationDelay=(Math.random()*.25)+'s';s.style.setProperty('--dx',(Math.random()*160-80)+'px');s.style.fontSize=(18+Math.random()*16)+'px';box.appendChild(s)}
  document.body.appendChild(box);setTimeout(()=>box.remove(),1800)}
 /* toca sozinho quando aparece um acerto ou um erro na tela */

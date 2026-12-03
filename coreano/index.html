@@ -1839,14 +1839,21 @@ function viewWr(){st.wr=st.wr||{};st.wrm=st.wrm||{};const it=wrItem(),L=WRSETS[W
  C.onpointerup=C.onpointercancel=()=>{drawing=false};
  const score=()=>{const w=W(),h=H(),off=document.createElement('canvas');off.width=w;off.height=h;const o=off.getContext('2d');
   o.font=`${fontPx()}px ${wrFont()}`;o.textAlign='center';o.textBaseline='middle';o.fillStyle='#000';putT(o,true,false);const gd=o.getImageData(0,0,w,h).data;
-  o.clearRect(0,0,w,h);o.lineWidth=full?Math.max(8,rowH()/9):Math.max(10,w/16);o.strokeStyle='#000';putT(o,true,true);const gdil=o.getImageData(0,0,w,h).data;
-  const ud=cx.getImageData(0,0,w,h).data;
-  o.clearRect(0,0,w,h);o.filter=`blur(${full?Math.max(3,rowH()/26):Math.max(4,w/40)}px)`;o.drawImage(C,0,0);o.filter='none';const udil=o.getImageData(0,0,w,h).data;
-  let gt=0,gc=0,u=0,uin=0;for(let i=3;i<gd.length;i+=16){if(gd[i]>100){gt++;if(udil[i]>20)gc++}if(ud[i]>100){u++;if(gdil[i]>20)uin++}}
+  /* não importa onde nem de que tamanho a pessoa escreveu: o desenho é encaixado em cima do modelo antes de comparar */
+  const ud0=cx.getImageData(0,0,w,h).data;const un=document.createElement('canvas');un.width=w;un.height=h;const ux=un.getContext('2d');
+  const bands=full?WL.length:1,bh=h/bands,caixa=(d,y0,y1)=>{let x0=w,x1=-1,ya=h,yb=-1;for(let y=Math.floor(y0);y<Math.min(h,y1);y+=2)for(let x=0;x<w;x+=2){if(d[(y*w+x)*4+3]>100){if(x<x0)x0=x;if(x>x1)x1=x;if(y<ya)ya=y;if(y>yb)yb=y}}return x1<0?null:{x:x0,y:ya,w:Math.max(2,x1-x0),h:Math.max(2,yb-ya)}};
+  for(let k=0;k<bands;k++){const y0=full?k*bh:0,y1=full?(k+1)*bh:h;const gb=caixa(gd,y0,y1),ub=caixa(ud0,y0,y1);if(!gb||!ub)continue;
+   let sx=gb.w/ub.w,sy=gb.h/ub.h;const r=sx/sy;if(r>1.8||r<1/1.8){const m=Math.sqrt(sx*sy);sx=Math.min(sx,m*1.8);sy=Math.min(sy,m*1.8)}
+   const dw=ub.w*sx,dh=ub.h*sy,dx=gb.x+gb.w/2-dw/2,dy=gb.y+gb.h/2-dh/2;ux.drawImage(C,ub.x,ub.y,ub.w,ub.h,dx,dy,dw,dh)}
+  const lw=full?Math.max(10,rowH()/7):Math.max(14,w/12);
+  o.clearRect(0,0,w,h);o.lineWidth=lw;o.strokeStyle='#000';putT(o,true,true);const gdil=o.getImageData(0,0,w,h).data;
+  const ud=ux.getImageData(0,0,w,h).data;
+  o.clearRect(0,0,w,h);o.filter=`blur(${full?Math.max(5,rowH()/18):Math.max(7,w/28)}px)`;o.drawImage(un,0,0);o.filter='none';const udil=o.getImageData(0,0,w,h).data;
+  let gt=0,gc=0,u=0,uin=0;for(let i=3;i<gd.length;i+=16){if(gd[i]>100){gt++;if(udil[i]>12)gc++}if(ud[i]>100){u++;if(gdil[i]>12)uin++}}
   const cov=gt?gc/gt:0,prec=u?uin/u:0;return Math.round(Math.min(cov,prec)*100)};
  $('#wClr').onclick=()=>{cx.clearRect(0,0,W(),H());inked=false;$('#wFb').textContent='';drawGuide(WR.hide||hid?0:.28)};
- $('#wChk').onclick=()=>{if(!inked){$('#wFb').textContent='Escreva primeiro com o dedo no quadro.';return}const sc=score();const stars=sc>=62?3:sc>=42?2:1;if(full)syl.forEach((c,k)=>WR.ws[k]=stars);else WR.ws[multi?WR.sub:0]=stars;
-  const done=syl.every((c,k)=>WR.ws[k]!==undefined);let msg=`<b>${'⭐'.repeat(stars)}</b> ${stars===3?'Ficou ótimo!':stars===2?'Quase lá! Compare com o modelo.':'Tente de novo seguindo o modelo cinza.'}`;
+ $('#wChk').onclick=()=>{if(!inked){$('#wFb').textContent='Escreva primeiro com o dedo no quadro.';return}const sc=score();window.__wrSc=sc;const stars=sc>=72?3:sc>=52?2:1;if(full)syl.forEach((c,k)=>WR.ws[k]=stars);else WR.ws[multi?WR.sub:0]=stars;
+  const done=syl.every((c,k)=>WR.ws[k]!==undefined);let msg=`<b>${'⭐'.repeat(stars)}</b> ${stars===3?'Ficou ótimo!':stars===2?'Quase! Confira se não sobrou nem faltou nenhum tracinho.':'Boa tentativa! Olhe o modelo e confira se não faltou nenhum tracinho.'}`;
   if(multi&&!full&&!done)msg+=' Toque em › para a próxima sílaba.';
   if(done){const ws=Math.min(...syl.map((c,k)=>WR.ws[k]));st.wr[it]=Math.max(st.wr[it]||0,ws);if(DT&&!WR.rev){st.wrm[it]=ws===3?(st.wrm[it]||0)+1:0;WR.rev=true}
    $('#wHand').textContent=it;if(multi&&!full)msg+=`<br>Palavra completa: <b>${'⭐'.repeat(ws)}</b>`;if(DT)msg+=wrFixed(it)?' ✅ Fixada!':' Toque em › para a próxima.';if(typeof touchDay==='function')touchDay();save()}

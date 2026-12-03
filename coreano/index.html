@@ -1948,7 +1948,7 @@ const PAGOS=['ordem','particulas','verbos','formal','vocab','numeros','materiais
 const PLANO_NOME={mensal:'Mensal',anual:'Anual',vitalicio:'Vitalício'};
 function plano(){try{const p=JSON.parse(localStorage.getItem('mc_plano')||'null');if(!p)return null;if(p.validade&&Date.now()>p.validade)return null;return p}catch(e){return null}}
 const premium=()=>!!plano();
-const DEF_CFG={mensal:'https://www.mercadopago.com.br/link/1pVch4q',anual:'https://www.mercadopago.com.br/link/1ScNu1o',vitalicio:'https://www.mercadopago.com.br/link/1UzAX3N',whatsapp:'5519999389118'};
+const DEF_CFG={mensal:'https://www.mercadopago.com.br/link/1pVch4q',anual:'https://www.mercadopago.com.br/link/1ScNu1o',vitalicio:'https://www.mercadopago.com.br/link/1UzAX3N',whatsapp:'5519999389118',ofertaAte:'2026-12-10'};
 const cfg=()=>{const c=Object.assign({},DEF_CFG);Object.entries(PCFG||{}).forEach(([k,v])=>{if(v)c[k]=v});return c};
 let PCFG=null;try{PCFG=JSON.parse(localStorage.getItem('mc_cfg')||'null')}catch(e){}
 async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()}

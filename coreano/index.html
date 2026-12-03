@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#8a55e6"><link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="logo.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Nanum+Brush+Script&family=Noto+Sans+KR:wght@400&family=Jua&family=Lexend:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Nanum+Brush+Script&family=Noto+Sans+KR:wght@400&family=Jua&family=Nunito:wght@600;700;800;900&family=Lexend:wght@300;400;500;600;700&display=swap">
 <style>
 /* Layout: app de coluna única; início com mapa de habilidades (radar) e trilha; cada módulo é uma tela. Cores das funções vêm do 오방색 (cinco cores tradicionais coreanas): azul, vermelho, amarelo + jade e preto */
 :root{
@@ -378,6 +378,101 @@ label.hint{display:flex;flex-direction:column;gap:4px}
 .msyl{margin-top:8px}.msyl-g{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.msy{display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--raised);border-radius:12px;padding:6px 9px;cursor:pointer;min-width:52px}
 .msy b{font-size:22px;font-weight:400}.msy i{font-style:normal;font-weight:700;color:var(--red);font-size:13px}.msy small{font-size:10.5px;color:var(--muted)}
 
+
+/* ===== Tema "Dinâmico" (estilo app de jogo: cores vivas, botões 3D, trilha de bolinhas) ===== */
+:root:not([data-theme="dark"]){
+  --bg:#ffffff; --surface:#ffffff; --raised:#f7f7f7; --ink:#3c3c3c; --muted:#777777; --line:#e5e5e5;
+  --verde:#58cc02; --verde-d:#58a700; --azul:#1cb0f6; --azul-d:#1899d6; --verm:#ff4b4b; --verm-d:#ea2b2b;
+  --amar:#ffc800; --amar-d:#e5a500; --roxo:#ce82ff; --roxo-d:#a568cc; --lar:#ff9600; --lar-d:#e08400;
+  --blue:#1899d6; --blue-bg:#ddf4ff; --red:#ea2b2b; --red-bg:#ffdfe0; --yel:#e5a500; --yel-bg:#fff5d3;
+  --jade:#58a700; --jade-bg:#d7ffb8; --plum:#a568cc; --plum-bg:#f6e8ff; --sky:#1899d6; --sky-bg:#ddf4ff;
+  --ok:#58a700; --bad:#ea2b2b; --grad:linear-gradient(180deg,#58cc02,#58cc02);
+  --shadow:0 2px 0 #e5e5e5;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131f24; --surface:#131f24; --raised:#1f2f36; --ink:#f1f7fb; --muted:#9db0ba; --line:#37464f;
+  --verde:#58cc02; --verde-d:#58a700; --azul:#1cb0f6; --azul-d:#1899d6; --verm:#ff4b4b; --verm-d:#ea2b2b;
+  --amar:#ffc800; --amar-d:#e5a500; --roxo:#ce82ff; --roxo-d:#a568cc; --lar:#ff9600; --lar-d:#e08400;
+  --blue:#49c0f8; --blue-bg:#16384a; --red:#ff7878; --red-bg:#4a2326; --yel:#ffd34d; --yel-bg:#433a14;
+  --jade:#79d634; --jade-bg:#22401a; --plum:#d9a2ff; --plum-bg:#3b2a4a; --sky:#49c0f8; --sky-bg:#16384a;
+  --ok:#79d634; --bad:#ff7878; --grad:linear-gradient(180deg,#58cc02,#58cc02); --shadow:0 2px 0 #37464f; color-scheme:dark}}
+body{background:var(--bg);font-family:"Nunito",var(--ui);font-weight:600}
+body,button,input,textarea,select{font-family:"Nunito",var(--ui)}
+h1{font-family:"Nunito",var(--ui);font-weight:900;font-size:28px;letter-spacing:-.01em;color:var(--ink)}
+h2{font-family:"Nunito",var(--ui);font-weight:800;font-size:19px}
+.hint{color:var(--muted);font-weight:600}
+/* topo */
+.top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:2px solid var(--line)}
+.top .brand{font-family:"Nunito",var(--ui);font-weight:900;color:var(--verde);font-size:18px;white-space:nowrap;overflow:visible;min-width:0;flex:1}
+.top .brand span{font-family:"Jua",var(--ko);background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--azul)}
+.back,.slowbtn{background:var(--surface);border:2px solid var(--line);box-shadow:0 2px 0 var(--line);border-radius:14px}
+.streak{background:none;color:var(--lar);box-shadow:none;font-weight:900;font-size:15px}
+.instbtn{background:var(--azul);box-shadow:0 4px 0 var(--azul-d);font-family:"Nunito",var(--ui);font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+/* botões 3D */
+.btn{border:2px solid var(--line);background:var(--surface);color:var(--azul);border-radius:16px;box-shadow:0 4px 0 var(--line);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:14.5px;padding:13px 18px;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--line)}
+.btn.main,.hero .btn,.mstep .final{background:var(--verde);border-color:var(--verde);color:#fff;box-shadow:0 4px 0 var(--verde-d)}
+.btn.main:active{box-shadow:0 0 0 var(--verde-d)}
+.btn.small{padding:8px 12px;font-size:12.5px;box-shadow:0 3px 0 var(--line)}
+/* cartões */
+.panel,.list,.card,.lvlbar,.persona{border:2px solid var(--line);box-shadow:none;border-radius:18px;background:var(--surface)}
+.card{background:var(--surface)}
+.card .big{font-family:"Jua",var(--ko)}
+/* destaque (antes degradê) */
+.hero{background:var(--verde);border-radius:22px;box-shadow:0 6px 0 var(--verde-d);color:#fff;padding:22px 20px}
+.hero h1{font-family:"Nunito",var(--ui);font-weight:900;color:#fff}
+.hero .btn{background:#fff;color:var(--verde-d);border-color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.hero::before{content:"🐯";position:absolute;right:14px;bottom:10px;font-size:64px;opacity:1;transform:none;animation:pula 2.4s ease-in-out infinite;white-space:normal;left:auto;top:auto}
+.hero::after{display:none}
+.hero .glyph{display:none}
+.hero p{padding-right:64px}
+@keyframes pula{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-10px) rotate(-6deg)}60%{transform:translateY(-4px) rotate(4deg)}}
+/* trilha de bolinhas */
+.path{display:flex;flex-direction:column;align-items:center;gap:26px;padding:8px 0 18px;background:none;border:0;box-shadow:none}
+.path .step{flex-direction:column;align-items:center;gap:8px;width:220px;max-width:70%;padding:0;background:none;border:0;box-shadow:none;text-align:center;position:relative}
+.path .step:nth-child(4n+2){transform:translateX(62px)}.path .step:nth-child(4n){transform:translateX(-62px)}
+.path .step .ic{width:78px;height:78px;border-radius:50%;font-size:30px;color:#fff;border:0;box-shadow:0 7px 0 rgba(0,0,0,.2),inset 0 -4px 0 rgba(0,0,0,.08);transition:transform .1s}
+.path .step:active .ic{transform:translateY(6px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.path .step .ic small{color:#fff;opacity:.95;font-weight:800}
+.path .step .ic.c-blue{background:var(--azul)}.path .step .ic.c-red{background:var(--verm)}.path .step .ic.c-yel{background:var(--amar)}
+.path .step .ic.c-jade{background:var(--verde)}.path .step .ic.c-plum{background:var(--roxo)}.path .step .ic.c-sky{background:var(--lar)}
+.path .step .tx{align-items:center;gap:2px}.path .step .tx strong{font-weight:900;font-size:16px;color:var(--ink)}.path .step .tx>span{font-size:12.5px;color:var(--muted);line-height:1.3}
+.path .step .pct{position:absolute;top:-6px;left:calc(50% + 24px);background:var(--amar);color:#fff;font-weight:900;font-size:11.5px;padding:2px 7px;border-radius:999px;box-shadow:0 2px 0 var(--amar-d)}
+.path .step .tag{background:var(--azul);color:#fff}
+.lockt{color:var(--muted)}
+/* opções, respostas e avisos */
+.opt{border:2px solid var(--line);box-shadow:0 4px 0 var(--line);border-radius:16px;background:var(--surface);font-weight:700}
+.opt:active{transform:translateY(4px);box-shadow:0 0 0 var(--line)}
+.opt.sel{border-color:var(--azul);background:var(--blue-bg);box-shadow:0 4px 0 var(--azul-d)}
+.opt.right{border-color:var(--verde);background:var(--jade-bg);color:var(--verde-d);box-shadow:0 4px 0 var(--verde)}
+.opt.wrong{border-color:var(--verm);background:var(--red-bg);color:var(--verm-d);box-shadow:0 4px 0 var(--verm)}
+.fb{border-radius:16px;padding:14px 16px;font-weight:800;font-size:15.5px}
+.fb.ok{background:var(--jade-bg);color:var(--verde-d)}.fb.bad{background:var(--red-bg);color:var(--verm-d)}
+.fb.ok::before{content:"🎉 "}.fb.bad::before{content:"💪 "}
+.blk{border:2px solid var(--line);box-shadow:0 4px 0 var(--line);background:var(--surface);color:var(--ink)}
+.blk:active{transform:translateY(4px);box-shadow:none}
+.tile{border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.prog,.bar .track{background:var(--line);height:14px;border-radius:999px}
+.prog i,.lvlbar .prog i,.bar i{background:var(--verde);border-radius:999px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
+.seg{background:var(--raised);border:2px solid var(--line);box-shadow:none}
+.seg button.on{background:var(--azul);color:#fff}
+.pick{border:2px solid var(--line);box-shadow:0 3px 0 var(--line);background:var(--surface);font-weight:800}
+.pick.on{background:var(--blue-bg);border-color:var(--azul);color:var(--azul-d);box-shadow:0 3px 0 var(--azul)}
+.chip{font-weight:800}
+.snd,.bigplay{background:var(--azul);color:#fff;border:0;box-shadow:0 4px 0 var(--azul-d)}
+.search input{border:2px solid var(--line);box-shadow:none;background:var(--raised)}
+.bub{border:2px solid var(--line);box-shadow:none}.bub.me{background:var(--blue-bg);border-color:var(--azul)}
+.toast{background:var(--ink);color:var(--bg);box-shadow:none;font-weight:800}
+.frk,.pr-ko{color:var(--ink)}
+.frf b{color:var(--azul-d)}
+.frx{background:var(--raised);border:2px solid var(--line)}
+.pr-mic{background:var(--azul);box-shadow:0 7px 0 var(--azul-d)}.pr-mic:active{transform:translateY(6px);box-shadow:0 1px 0 var(--azul-d)}
+.pr-certo{border-color:var(--verde)!important;box-shadow:0 0 0 2px var(--verde)!important}
+.plano{border:2px solid var(--line);box-shadow:none}.plano.dest{border-color:var(--azul);box-shadow:0 4px 0 var(--azul-d)}
+.selo{background:var(--azul)}
+.pl-preco{font-family:"Nunito",var(--ui);font-weight:900}
+.probanner{background:var(--amar);color:#fff;box-shadow:0 5px 0 var(--amar-d);text-shadow:0 1px 0 rgba(0,0,0,.12)}
+.msy{border:2px solid var(--line);background:var(--surface)}.msy i{color:var(--azul-d)}
 </style>
 
 <div id="intro" aria-hidden="true"><div class="quadro"><img src="logo-simbolo.png" alt=""></div><div class="by">by <img src="logo-by.png" alt="DayIA"></div></div>
@@ -414,7 +509,7 @@ const norm=t=>String(t).replace(/\s*\(.*?\)\s*/g,' ').trim();
 function audGet(t){if(AUD[t])return AUD[t];try{const v=localStorage.getItem(LSA+t);if(v){AUD[t]=v;return v}}catch(e){}return null}
 function audPut(t,b){AUD[t]=b;try{localStorage.setItem(LSA+t,b)}catch(e){try{Object.keys(localStorage).filter(k=>k.indexOf(LSA)===0).slice(0,40).forEach(k=>localStorage.removeItem(k));localStorage.setItem(LSA+t,b)}catch(e2){}}}
 function fetchAud(t,cb,slow){const k=slow?t+'|lento':t;if(pend[k]){pend[k].push(cb);return}pend[k]=[cb];
- GS.withSuccessHandler(b=>{audPut(k,b);const c=pend[k];delete pend[k];c.forEach(f=>f&&f(b))}).withFailureHandler(()=>{const c=pend[k];delete pend[k];c.forEach(f=>f&&f(null))}).getAudio(t,!!slow)}
+ GS.withSuccessHandler(b=>{audPut(k,b);const c=pend[k];delete pend[k];c.forEach(f=>f&&f(b))}).withFailureHandler(()=>{if(!fetchAud._r)fetchAud._r={};if(!fetchAud._r[k]){fetchAud._r[k]=1;setTimeout(()=>{GS.withSuccessHandler(b=>{audPut(k,b);const c=pend[k]||[];delete pend[k];c.forEach(f=>f&&f(b))}).withFailureHandler(()=>{const c=pend[k]||[];delete pend[k];c.forEach(f=>f&&f(null))}).getAudio(t,!!slow)},2500);return}const c=pend[k];delete pend[k];c.forEach(f=>f&&f(null))}).getAudio(t,!!slow)}
 let lastTap={t:'',at:0};
 function sayTap(t,el){const n=norm(t),now=Date.now(),dbl=lastTap.t===n&&now-lastTap.at<800;lastTap={t:n,at:dbl?0:now};say(t,el,!!st.slow||dbl)}
 function renderSlow(){const b=$('#slowBtn');if(b)b.setAttribute('aria-pressed',st.slow?'true':'false')}
@@ -423,9 +518,9 @@ function say(t,el,slow){if(!GS||!t)return;t=norm(t);const k=slow?t+'|lento':t;
  const play=b=>{try{if(curAudio){curAudio.onpause=null;curAudio.pause()}if(curEl)curEl.classList.remove('on');const a=new Audio();a.preload='auto';a.src=audUrl(k,b);curAudio=a;curEl=el||null;if(el)el.classList.add('on');const off=()=>{if(el)el.classList.remove('on')};a.onended=off;a.onpause=off;a.onerror=off;const go=()=>{a.currentTime=0;a.play().catch(off)};if(a.readyState>=3)go();else a.addEventListener('canplaythrough',go,{once:true});a.load()}catch(e){}};
  const c=audGet(k);if(c)return play(c);
  if(el)el.classList.add('loading');
- fetchAud(t,b=>{if(el)el.classList.remove('loading');if(b)play(b);else toast('Não consegui gerar o áudio agora')},slow)}
+ fetchAud(t,b=>{if(el)el.classList.remove('loading');if(b)play(b);else toast('O áudio está demorando. Toque de novo em alguns segundos 🔊')},slow)}
 let pfT=null,pfQ=[],pfBusy=0;
-function pump(){while(pfBusy<3&&pfQ.length){const t=pfQ.shift();pfBusy++;fetchAud(t,()=>{pfBusy--;pump()})}}
+function pump(){while(pfBusy<2&&pfQ.length){const t=pfQ.shift();pfBusy++;fetchAud(t,()=>{pfBusy--;pump()})}}
 const KOSEL='.blk,.opt.ko,.piece,.k2,.kw b,.final,.sentence,td.ko,.decomp .last,.mstep .ko,.answer,.note-item .k,.item .k,.bub .k,.vchips button,.card .big,.ko-tap';
 function koText(el){const c=el.cloneNode(true);c.querySelectorAll('small,.snd,.tr,.who,.slot').forEach(x=>x.remove());const t=(c.textContent||'').replace(/[^\uAC00-\uD7A3\u3131-\u318E\s]/g,' ').replace(/\s+/g,' ').trim();return /[\uAC00-\uD7A3]/.test(t)?t:''}
 document.addEventListener('click',e=>{if(e.target.closest('[data-say]'))return;const el=e.target.closest(KOSEL);if(!el||!app.contains(el))return;const t=koText(el);if(t){sayTap(t,null);if(meanOk(el))showMean(t)}},true);

@@ -401,7 +401,7 @@ const KEY='meucoreano2';
 const DEF={diag:null,skill:null,self:[],srs:{},days:[],m:{},vlv:1};
 let st;try{st=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){st=Object.assign({},DEF)}
 if(!st.m)st.m={};if(!st.rv)st.rv={};
-const API='https://script.google.com/macros/s/AKfycbynG5iYbO68uZVTyn5cFoDdAMKTAKKlYDSofPxOp9TiY4Jy-dC2xRQTWVKC5XqvCxyxGA/exec';
+const API='https://script.google.com/macros/s/AKfycbxHcsQL61AnPZ8fB3X_h9ijPwOnCo9Oi_TMjgWfxeYBtv3zu-UL1gMniNW7uCcxcccMFg/exec';
 const GS={_s:null,_f:null,withSuccessHandler(f){const o=Object.create(GS);o._s=f;o._f=this._f;return o},withFailureHandler(f){const o=Object.create(GS);o._f=f;o._s=this._s;return o},getAudio(t,slow){const s=this._s,f=this._f;fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({acao:'audio',t,lento:!!slow})}).then(r=>r.json()).then(j=>{if(j.ok)s&&s(j.b64);else f&&f(j.erro)}).catch(e=>f&&f(e))},saveState(){},loadState(){const s=this._s;setTimeout(()=>s&&s(null),0)}};
 if(GS)document.body.classList.add('audio');
 let syncT=null;

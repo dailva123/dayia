@@ -1,0 +1,80 @@
+
+/* ================= Pagamento automático (Mercado Pago) =================
+   A cliente escolhe o plano no app, paga no Mercado Pago e volta para o app.
+   O script confere o pagamento e libera o código sozinho.
+   A chave fica em Configurações do projeto > Propriedades do script > MP_TOKEN (colocada pela dona). */
+const API_URL_ = 'https://script.google.com/macros/s/AKfycbxHcsQL61AnPZ8fB3X_h9ijPwOnCo9Oi_TMjgWfxeYBtv3zu-UL1gMniNW7uCcxcccMFg/exec';
+const APP_URL_ = 'https://app.dayia.com.br/coreano/';
+const PRECOS_ = { mensal: 14.90, anual: 99.90, vitalicio: 47.00 };
+const NOMES_ = { mensal: 'Plano Mensal', anual: 'Plano Anual', vitalicio: 'Acesso Vitalício' };
+function mpToken_() { return PROPS.getProperty('MP_TOKEN') || ''; }
+function mp_(caminho, metodo, corpo) {
+  const t = mpToken_(); if (!t) throw new Error('Pagamento automático ainda não configurado');
+  const op = { method: metodo || 'get', headers: { Authorization: 'Bearer ' + t }, muteHttpExceptions: true };
+  if (corpo) { op.contentType = 'application/json'; op.payload = JSON.stringify(corpo); }
+  const r = UrlFetchApp.fetch('https://api.mercadopago.com' + caminho, op);
+  const j = JSON.parse(r.getContentText() || '{}');
+  if (r.getResponseCode() >= 300) throw new Error('Mercado Pago: ' + (j.message || r.getResponseCode()));
+  return j;
+}
+function ofertaValida_() {
+  const ate = config_().ofertaAte || '2026-12-10';
+  return Date.now() <= new Date(ate + 'T23:59:59-03:00').getTime();
+}
+function criarCheckout_(d) {
+  const plano = PRECOS_.hasOwnProperty(d.plano) ? d.plano : 'mensal';
+  if (plano === 'vitalicio' && !ofertaValida_()) throw new Error('A oferta do vitalício terminou');
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  let c;
+  try {
+    const todos = codigos_(), letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    do { c = 'MC'; for (let i = 0; i < 6; i++) c += letras[Math.floor(Math.random() * letras.length)]; } while (todos[c]);
+    todos[c] = { plano: plano, pendente: true, origem: 'mercadopago', nome: '', contato: '', valor: 'R$ ' + PRECOS_[plano].toFixed(2).replace('.', ','), criado: Date.now(), validade: 0 };
+    salvaCodigos_(todos);
+  } finally { lock.releaseLock(); }
+  const pref = mp_('/checkout/preferences', 'post', {
+    items: [{ title: 'Meu Coreano by DayIA - ' + NOMES_[plano], quantity: 1, currency_id: 'BRL', unit_price: PRECOS_[plano] }],
+    external_reference: c,
+    back_urls: { success: APP_URL_ + '#pago-' + c, pending: APP_URL_ + '#pago-' + c, failure: APP_URL_ + '#planos' },
+    auto_return: 'approved',
+    notification_url: API_URL_,
+    statement_descriptor: 'MEU COREANO'
+  });
+  return { ok: true, url: pref.init_point, codigo: c };
+}
+/* confere um pagamento e libera o código se estiver aprovado */
+function aplicarPagamento_(p) {
+  const c = String(p.external_reference || '').toUpperCase(); if (!c) return null;
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const todos = codigos_(), x = todos[c]; if (!x) return null;
+    if (p.status === 'approved' && x.pendente) {
+      const agora = Date.now();
+      x.pendente = false; x.pago = agora; x.criado = agora; x.mpId = String(p.id);
+      x.validade = DIAS_[x.plano] ? agora + DIAS_[x.plano] * 864e5 : 0;
+      const pg = p.payer || {};
+      x.nome = [pg.first_name, pg.last_name].filter(Boolean).join(' ') || x.nome || '';
+      x.contato = pg.email || x.contato || '';
+      salvaCodigos_(todos);
+    }
+    return x;
+  } finally { lock.releaseLock(); }
+}
+function statusPagamento_(d) {
+  const c = String(d.codigo || '').toUpperCase(); const x = codigos_()[c];
+  if (!x) return { ok: false, erro: 'Código não encontrado' };
+  if (x.pendente) {
+    const r = mp_('/v1/payments/search?sort=date_created&criteria=desc&external_reference=' + encodeURIComponent(c), 'get');
+    (r.results || []).forEach(p => { if (p.status === 'approved') aplicarPagamento_(p); });
+  }
+  const y = codigos_()[c];
+  if (y.pendente) return { ok: true, pago: false };
+  return { ok: true, pago: true, codigo: c, plano: y.plano, validade: y.validade || 0 };
+}
+/* aviso automático do Mercado Pago (webhook) */
+function avisoMP_(d, e) {
+  const id = (d.data && d.data.id) || (e && e.parameter && (e.parameter['data.id'] || e.parameter.id));
+  const tipo = d.type || d.topic || (e && e.parameter && (e.parameter.type || e.parameter.topic)) || '';
+  if (id && String(tipo).indexOf('payment') >= 0) aplicarPagamento_(mp_('/v1/payments/' + id, 'get'));
+  return { ok: true };
+}

@@ -1586,7 +1586,7 @@ async function carregaLista(){const j=await adm('listar').catch(()=>null);if(j&&
 
 
 /* ================= Fale em coreano (treino de pronúncia, estilo Duolingo) ================= */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const IOS_MIC=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const PR={i:null,ouvindo:false,res:null,ok:0,n:0,modo:'curtas'};
 const isPrem=()=>typeof premium==='function'?premium():true;
 function prPool(){const fr=FR.filter((x,i)=>isPrem()||i<(typeof FREE_FR==='number'?FREE_FR:999));
@@ -1611,6 +1611,7 @@ function viewPron(){if(!PR.atual)prNovo();const it=PR.atual,r=PR.res;
   <button class="pr-mic ${PR.ouvindo?'on':''}" id="prMic" aria-label="Falar">${PR.ouvindo?'👂':'🎤'}</button><p class="hint" style="text-align:center;margin:0">${PR.ouvindo?'Estou ouvindo… fale agora':'Toque no microfone e fale'}</p>
   ${r?`<div class="fb ${acertou?'ok':'bad'}">${acertou?'Perfeito! Pronúncia certinha':r.fala?'Quase! O que ficou em vermelho precisa de mais treino':'Não consegui ouvir. Tente de novo, mais perto do microfone'}</div>
    ${r.fala?`<div class="frx"><span class="hint">O app entendeu:</span><span class="ko ko-tap" style="font-size:20px">${esc(r.fala)}</span>${ptOf&&ptOf(r.fala)?`<span class="hint">${esc(ptOf(r.fala))}</span>`:''}</div>`:''}`:''}
+  ${PR.aviso==='iphone'?`<div class="note"><b>📱 No iPhone, faça isso uma vez:</b><br>1. Abra <b>Ajustes → Geral → Teclado</b> e ligue <b>Ativar Ditado</b>.<br>2. Em <b>Ajustes → Safari → Microfone</b>, deixe <b>Permitir</b>.<br>3. Se instalou o app na tela de início e não funcionar, use pelo <b>Safari</b>: lá o microfone funciona melhor.</div>`:PR.aviso==='mic'?`<div class="note"><b>🎤 Libere o microfone</b><br>Quando o celular perguntar, toque em <b>Permitir</b>. Se já negou, libere nas configurações do navegador.</div>`:''}
   ${SR?'':`<p class="fb bad">Este navegador não escuta a voz. Abra pelo <b>Chrome</b> (Android) ou pelo <b>Safari</b> (iPhone).</p>`}
   <div class="row" style="gap:8px"><button class="btn wide" id="prPular">Pular</button><button class="btn main wide" id="prProx">${acertou?'Próxima ›':'Outra frase ›'}</button></div></div>
  ${isPrem()?'':`<button class="probanner" data-go="planos"><span>✨</span><span><b>Mais frases para treinar</b><small>A versão completa libera todas as frases de dorama</small></span><span>›</span></button>`}</div>`;
@@ -1619,11 +1620,16 @@ function viewPron(){if(!PR.atual)prNovo();const it=PR.atual,r=PR.res;
  $('#prDev').onclick=()=>say(it.ko,null,true);
  $('#prPular').onclick=$('#prProx').onclick=()=>{prNovo();viewPron()};
  $('#prMic').onclick=()=>{if(!SR){toast('Abra pelo Chrome ou Safari');return}if(PR.ouvindo){try{PR.rec.stop()}catch(e){}return}
-  const rec=new SR();PR.rec=rec;rec.lang='ko-KR';rec.interimResults=false;rec.maxAlternatives=5;let ouviu=false;
-  rec.onresult=e=>{ouviu=true;const alts=[...e.results[0]].map(a=>a.transcript);const m=prComparar(it.ko,alts);PR.res=m;PR.n++;if(m.nota>=0.85){PR.ok++;if(typeof touchDay==='function')touchDay()}};
-  rec.onerror=e=>{if(e.error==='not-allowed')toast('Libere o microfone para o app');};
-  rec.onend=()=>{PR.ouvindo=false;if(!ouviu&&!PR.res)PR.res={nota:0,ok:[],fala:''};viewPron()};
-  PR.ouvindo=true;PR.res=null;viewPron();try{rec.start()}catch(e){PR.ouvindo=false;viewPron()}}}
+  const rec=new SR();PR.rec=rec;rec.lang='ko-KR';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=5;let ouviu=false,ultimas=[],erro='';
+  const fecha=()=>{if(ouviu)return;ouviu=true;clearTimeout(PR.tm);if(ultimas.length){const m=prComparar(it.ko,ultimas);PR.res=m;PR.n++;if(m.nota>=0.85){PR.ok++;if(typeof touchDay==='function')touchDay()}}};
+  rec.onresult=e=>{const r=e.results[e.results.length-1];ultimas=[...r].map(a=>a.transcript).filter(Boolean);if(r.isFinal){fecha();try{rec.stop()}catch(x){}}
+   else{clearTimeout(PR.tm2);PR.tm2=setTimeout(()=>{try{rec.stop()}catch(x){}},1600)}};
+  rec.onerror=e=>{erro=e.error||'';};
+  rec.onend=()=>{clearTimeout(PR.tm);clearTimeout(PR.tm2);fecha();PR.ouvindo=false;
+   if(!PR.res){PR.res={nota:0,ok:[],fala:''};
+    if(erro==='not-allowed'||erro==='service-not-allowed')PR.aviso=IOS_MIC?'iphone':'mic';else if(erro==='audio-capture')PR.aviso='mic';else PR.aviso=IOS_MIC?'iphone':''}else PR.aviso='';
+   viewPron()};
+  PR.ouvindo=true;PR.res=null;PR.aviso='';viewPron();clearTimeout(PR.tm);PR.tm=setTimeout(()=>{try{rec.stop()}catch(x){}},9000);try{rec.start()}catch(e){PR.ouvindo=false;PR.aviso=IOS_MIC?'iphone':'mic';PR.res={nota:0,ok:[],fala:''};viewPron()}}}
 
 (function(){const s=document.createElement('style');s.textContent='.pr-card{gap:12px;align-items:stretch}.pr-ko{font-family:"Jua",var(--ko);font-size:34px;line-height:1.3;text-align:center}.pr-ok{color:var(--ok)}.pr-bad{color:var(--bad);text-decoration:underline wavy} .pr-certo{box-shadow:0 0 0 3px var(--ok),0 14px 30px -14px rgba(15,159,122,.7)!important;animation:acerto .5s ease} .pr-mic{align-self:center;width:92px;height:92px;border-radius:50%;border:0;font-size:40px;cursor:pointer;background:var(--grad);color:#fff;box-shadow:0 14px 30px -12px rgba(140,70,220,.8);transition:transform .15s} .pr-mic:active{transform:scale(.94)}.pr-mic.on{animation:pulsa 1s ease-in-out infinite}@keyframes pulsa{50%{box-shadow:0 0 0 14px rgba(166,108,255,.25),0 14px 30px -12px rgba(140,70,220,.8)}}';document.head.appendChild(s)})();
 

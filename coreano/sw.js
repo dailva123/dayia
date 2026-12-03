@@ -1,6 +1,6 @@
 /* Meu Coreano by DayIA — deixa o app abrir rápido e instalar no celular.
    Os áudios e o servidor do Google nunca passam pelo cache. */
-const CACHE = "meucoreano-v1";
+const CACHE = "meucoreano-v2";
 const ARQUIVOS = ["./", "./index.html", "./manifest.json", "./logo.png", "./logo-simbolo.png", "./logo-by.png"];
 
 self.addEventListener("install", e => {
@@ -16,7 +16,7 @@ self.addEventListener("fetch", e => {
   if (new URL(req.url).origin !== self.location.origin) return;        // Google, Drive etc.: direto
   // primeiro tenta a internet (pega a versão mais nova); sem internet, usa a cópia guardada
   e.respondWith(
-    fetch(req).then(r => {
+    fetch(req, { cache: "no-store" }).then(r => {
       if (r.ok) { const copia = r.clone(); caches.open(CACHE).then(c => c.put(req, copia)); }
       return r;
     }).catch(() => caches.match(req).then(r => r || caches.match("./index.html")))

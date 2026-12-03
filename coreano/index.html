@@ -358,7 +358,7 @@ h2{font-weight:700;font-size:18.5px}
 @media (prefers-reduced-motion:reduce){#intro{display:none}}
 .top .brand{display:flex;flex-direction:column;line-height:1.15}.byd{display:flex;align-items:center;gap:4px;font-family:var(--ui);font-size:10.5px;font-weight:500;color:var(--muted)}.byd img{height:13px;border-radius:3px;background:#0E2238;padding:1px 3px}
 .instbtn{border:0;background:var(--grad);color:#fff;font:600 12.5px var(--ui);padding:8px 11px;border-radius:999px;cursor:pointer;box-shadow:0 6px 14px -6px rgba(140,70,220,.8);white-space:nowrap}
-.streak:empty{display:none}
+.streak:empty{display:none}@media (max-width:420px){.instbtn{padding:7px 9px;font-size:11.5px}.top .streak{padding:5px 8px;font-size:12px}}
 .probanner{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:20px;padding:14px 16px;background:linear-gradient(135deg,#ffe08a,#ffb36b);color:#5c2d00;cursor:pointer;text-align:left;box-shadow:0 10px 24px -12px rgba(255,140,60,.8);font:inherit}
 .probanner>span:first-child{font-size:26px}.probanner>span:nth-child(2){flex:1;display:flex;flex-direction:column}.probanner small{font-size:12.5px;opacity:.85}.probanner>span:last-child{font-size:22px}
 .lockt{font-size:11px;font-weight:700;color:#b8680a}.lock{font-size:20px}
@@ -1293,7 +1293,7 @@ function viewHome(){
  if(!st.skill){app.innerHTML=`<div class="screen">
   <div class="hero"><div class="glyph">한</div><span class="eyebrow" style="color:inherit;opacity:.8">Diagnóstico · 3 minutos</span><h1>Descubra onde o seu coreano trava</h1>
   <p>Frases, verbos, formalidade, diálogos e vocabulário. Responda ${DQ.length} perguntas e o app monta um caminho só seu.</p><button class="btn" id="startD">Começar diagnóstico</button></div>
-  <h2>Ou vá direto para um treino</h2><div class="path">${SK.map(s=>stepHTML(s,'')).join('')}<button class="step" data-go="frases"><span class="ic c-red" style="font-family:var(--ui)">🎬</span><span class="tx"><strong>Frases de dorama</strong><span>왜, 어떻게, 알았어, 그럼, 아니면… com som e significado</span></span></button><button class="step" data-go="caderno"><span class="ic c-sky" style="font-family:var(--ui)">📒</span><span class="tx"><strong>Meu caderno</strong><span>Anotações em coreano</span></span></button><button class="step" data-go="numeros"><span class="ic c-yel" style="font-family:var(--ui)">🔢</span><span class="tx"><strong>Números</strong><span>Sino-coreano e nativo</span></span></button><button class="step" data-go="escrita"><span class="ic c-plum" style="font-family:var(--ui)">✍️</span><span class="tx"><strong>Escrita à mão</strong><span>Treine escrevendo com o dedo</span></span></button></div></div>`;$('#startD').onclick=()=>go('diagnostico');bindGo();return}
+  <h2>Ou vá direto para um treino</h2><div class="path">${SK.map(s=>stepHTML(s,'')).join('')}<button class="step" data-go="pronuncia"><span class="ic c-plum" style="font-family:var(--ui)">🎤</span><span class="tx"><strong>Fale em coreano</strong><span>Treine a pronúncia: fale e veja ficar verdinho</span></span></button><button class="step" data-go="frases"><span class="ic c-red" style="font-family:var(--ui)">🎬</span><span class="tx"><strong>Frases de dorama</strong><span>왜, 어떻게, 알았어, 그럼, 아니면… com som e significado</span></span></button><button class="step" data-go="caderno"><span class="ic c-sky" style="font-family:var(--ui)">📒</span><span class="tx"><strong>Meu caderno</strong><span>Anotações em coreano</span></span></button><button class="step" data-go="numeros"><span class="ic c-yel" style="font-family:var(--ui)">🔢</span><span class="tx"><strong>Números</strong><span>Sino-coreano e nativo</span></span></button><button class="step" data-go="escrita"><span class="ic c-plum" style="font-family:var(--ui)">✍️</span><span class="tx"><strong>Escrita à mão</strong><span>Treine escrevendo com o dedo</span></span></button></div></div>`;$('#startD').onclick=()=>go('diagnostico');bindGo();return}
  const p=PERF[profileKey()],o=order();
  app.innerHTML=`<div class="screen">
   <div class="panel"><div class="mapgrid">${radar(curVals())}<div style="display:flex;flex-direction:column;gap:12px">
@@ -1302,7 +1302,7 @@ function viewHome(){
   ${(()=>{const mods=SK.filter(s=>s.k!=='vocab').map(s=>[s,dueRev(s.k).length]).filter(x=>x[1]);const wv=W.filter(w=>st.srs[w.k]&&st.srs[w.k].b>=3&&st.srs[w.k].d<=Date.now()).length;const tot=mods.reduce((a,x)=>a+x[1],0)+wv;
    return tot?`<div class="panel" style="border-color:var(--yel)"><h2>🔁 Revisão de hoje · ${tot} ${tot>1?'itens':'item'}</h2><p class="hint">Coisas que você já fixou e está na hora de relembrar. Acertou, ela demora mais para voltar. Errou, volta para o treino.</p><div class="chips">${mods.map(([s,n])=>`<button class="pick" data-go="${s.k}">${s.n} (${n})</button>`).join('')}${wv?`<button class="pick" data-go="vocab">Palavras (${wv})</button>`:''}</div></div>`:''})()}
   <h2>Sua trilha</h2><div class="path">${o.map((s,i)=>stepHTML(s,progOf(s.k)>=100?'Concluído ✓':i===0?'Comece por aqui':i===1?'Depois':'')).join('')}</div>
-  <div class="path"><button class="step" data-go="fixados"><span class="ic c-jade" style="font-family:var(--ui)">✅</span><span class="tx"><strong>O que eu já sei</strong><span>${fixedItems().length} itens fixados</span></span></button><button class="step" data-go="frases"><span class="ic c-red" style="font-family:var(--ui)">🎬</span><span class="tx"><strong>Frases de dorama</strong><span>왜, 어떻게, 알았어, 그럼, 아니면… com som e significado</span></span></button><button class="step" data-go="caderno"><span class="ic c-sky" style="font-family:var(--ui)">📒</span><span class="tx"><strong>Meu caderno</strong><span>Anotações em coreano · ${st.notes.length} salvas</span></span></button><button class="step" data-go="materiais"><span class="ic c-blue">책</span><span class="tx"><strong>Materiais</strong><span>Instituto Sejong e outros</span></span></button><button class="step" data-go="numeros"><span class="ic c-yel" style="font-family:var(--ui)">🔢</span><span class="tx"><strong>Números</strong><span>Sino-coreano e nativo</span></span></button><button class="step" data-go="escrita"><span class="ic c-plum" style="font-family:var(--ui)">✍️</span><span class="tx"><strong>Escrita à mão</strong><span>Treine escrevendo com o dedo</span></span></button></div>
+  <div class="path"><button class="step" data-go="fixados"><span class="ic c-jade" style="font-family:var(--ui)">✅</span><span class="tx"><strong>O que eu já sei</strong><span>${fixedItems().length} itens fixados</span></span></button><button class="step" data-go="pronuncia"><span class="ic c-plum" style="font-family:var(--ui)">🎤</span><span class="tx"><strong>Fale em coreano</strong><span>Treine a pronúncia: fale e veja ficar verdinho</span></span></button><button class="step" data-go="frases"><span class="ic c-red" style="font-family:var(--ui)">🎬</span><span class="tx"><strong>Frases de dorama</strong><span>왜, 어떻게, 알았어, 그럼, 아니면… com som e significado</span></span></button><button class="step" data-go="caderno"><span class="ic c-sky" style="font-family:var(--ui)">📒</span><span class="tx"><strong>Meu caderno</strong><span>Anotações em coreano · ${st.notes.length} salvas</span></span></button><button class="step" data-go="materiais"><span class="ic c-blue">책</span><span class="tx"><strong>Materiais</strong><span>Instituto Sejong e outros</span></span></button><button class="step" data-go="numeros"><span class="ic c-yel" style="font-family:var(--ui)">🔢</span><span class="tx"><strong>Números</strong><span>Sino-coreano e nativo</span></span></button><button class="step" data-go="escrita"><span class="ic c-plum" style="font-family:var(--ui)">✍️</span><span class="tx"><strong>Escrita à mão</strong><span>Treine escrevendo com o dedo</span></span></button></div>
   <div class="row"><button class="btn" id="redo">Refazer diagnóstico</button></div></div>`;
  bindGo();$('#redo').onclick=()=>go('diagnostico')}
 function viewResult(){const pk=profileKey(),p=PERF[pk];
@@ -2014,9 +2014,52 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.add
  setTimeout(()=>i.classList.add('passo2'),1500);setTimeout(()=>i.classList.add('fim'),2700);setTimeout(()=>i.remove(),3400)})();
 carregaCfg();
 
+
+/* ================= Fale em coreano (treino de pronúncia, estilo Duolingo) ================= */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const PR={i:null,ouvindo:false,res:null,ok:0,n:0,modo:'curtas'};
+const isPrem=()=>typeof premium==='function'?premium():true;
+function prPool(){const fr=FR.filter((x,i)=>isPrem()||i<(typeof FREE_FR==='number'?FREE_FR:999));
+ if(PR.modo==='curtas')return fr.map(x=>({ko:x.k.replace(/[?!]+$/,''),pt:x.m,f:x.f}));
+ return fr.map(x=>({ko:x.ex,pt:x.ept,f:''}))}
+function prNovo(){const p=prPool();let k;do{k=Math.floor(Math.random()*p.length)}while(p.length>1&&p[k]&&PR.atual&&p[k].ko===PR.atual.ko);PR.atual=p[k];PR.res=null}
+const soHangul=t=>[...String(t||'')].filter(c=>/[가-힣0-9]/.test(c));
+function prComparar(alvo,falas){const a=soHangul(alvo);let melhor=null;
+ falas.forEach(f=>{const b=soHangul(f);const m=a.length,n=b.length;const d=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const ok=new Array(m).fill(false);let i=0,j=0;while(i<m&&j<n){if(a[i]===b[j]){ok[i]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}
+  const nota=m?d[0][0]/Math.max(m,n*0.9):0;if(!melhor||nota>melhor.nota)melhor={nota,ok,fala:f}});
+ return melhor}
+function viewPron(){if(!PR.atual)prNovo();const it=PR.atual,r=PR.res;
+ const silabas=[...it.ko].map((c,k)=>{if(!/[가-힣]/.test(c))return esc(c);if(!r)return c;const idx=soHangul(it.ko.slice(0,k)).length;return `<span class="${r.ok[idx]?'pr-ok':'pr-bad'}">${c}</span>`}).join('');
+ const acertou=r&&r.nota>=0.85;
+ app.innerHTML=`<div class="screen"><div><h1>Fale em coreano 🎤</h1><p class="hint">Ouça, toque no microfone e fale. Quando a sua pronúncia estiver certa, a frase fica verdinha.</p></div>
+ <div class="seg"><button data-pm="curtas" class="${PR.modo==='curtas'?'on':''}">💬 Falas curtas</button><button data-pm="frases" class="${PR.modo==='frases'?'on':''}">🎬 Frases inteiras</button></div>
+ <div class="panel pr-card ${acertou?'pr-certo':''}"><div class="row" style="justify-content:space-between"><span class="eyebrow">Fale esta frase</span><span class="count">✅ ${PR.ok} de ${PR.n}</span></div>
+  <div class="pr-ko ko">${silabas}</div>${it.f?`<div class="frf">🗣️ fala-se <b>${esc(it.f)}</b></div>`:''}<div class="frm">${esc(it.pt)}</div>
+  <div class="row" style="gap:8px">${snd(it.ko)}<button class="btn small" id="prDev">🐢 Ouvir devagar</button></div>
+  <button class="pr-mic ${PR.ouvindo?'on':''}" id="prMic" aria-label="Falar">${PR.ouvindo?'👂':'🎤'}</button><p class="hint" style="text-align:center;margin:0">${PR.ouvindo?'Estou ouvindo… fale agora':'Toque no microfone e fale'}</p>
+  ${r?`<div class="fb ${acertou?'ok':'bad'}">${acertou?'Perfeito! Pronúncia certinha':r.fala?'Quase! O que ficou em vermelho precisa de mais treino':'Não consegui ouvir. Tente de novo, mais perto do microfone'}</div>
+   ${r.fala?`<div class="frx"><span class="hint">O app entendeu:</span><span class="ko ko-tap" style="font-size:20px">${esc(r.fala)}</span>${ptOf&&ptOf(r.fala)?`<span class="hint">${esc(ptOf(r.fala))}</span>`:''}</div>`:''}`:''}
+  ${SR?'':`<p class="fb bad">Este navegador não escuta a voz. Abra pelo <b>Chrome</b> (Android) ou pelo <b>Safari</b> (iPhone).</p>`}
+  <div class="row" style="gap:8px"><button class="btn wide" id="prPular">Pular</button><button class="btn main wide" id="prProx">${acertou?'Próxima ›':'Outra frase ›'}</button></div></div>
+ ${isPrem()?'':`<button class="probanner" data-go="planos"><span>✨</span><span><b>Mais frases para treinar</b><small>A versão completa libera todas as frases de dorama</small></span><span>›</span></button>`}</div>`;
+ if(typeof bindGo==='function')bindGo();
+ app.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{PR.modo=b.dataset.pm;prNovo();viewPron()});
+ $('#prDev').onclick=()=>say(it.ko,null,true);
+ $('#prPular').onclick=$('#prProx').onclick=()=>{prNovo();viewPron()};
+ $('#prMic').onclick=()=>{if(!SR){toast('Abra pelo Chrome ou Safari');return}if(PR.ouvindo){try{PR.rec.stop()}catch(e){}return}
+  const rec=new SR();PR.rec=rec;rec.lang='ko-KR';rec.interimResults=false;rec.maxAlternatives=5;let ouviu=false;
+  rec.onresult=e=>{ouviu=true;const alts=[...e.results[0]].map(a=>a.transcript);const m=prComparar(it.ko,alts);PR.res=m;PR.n++;if(m.nota>=0.85){PR.ok++;if(typeof touchDay==='function')touchDay()}};
+  rec.onerror=e=>{if(e.error==='not-allowed')toast('Libere o microfone para o app');};
+  rec.onend=()=>{PR.ouvindo=false;if(!ouviu&&!PR.res)PR.res={nota:0,ok:[],fala:''};viewPron()};
+  PR.ouvindo=true;PR.res=null;viewPron();try{rec.start()}catch(e){PR.ouvindo=false;viewPron()}}}
+
+(function(){const s=document.createElement('style');s.textContent='.pr-card{gap:12px;align-items:stretch}.pr-ko{font-family:"Jua",var(--ko);font-size:34px;line-height:1.3;text-align:center}.pr-ok{color:var(--ok)}.pr-bad{color:var(--bad);text-decoration:underline wavy} .pr-certo{box-shadow:0 0 0 3px var(--ok),0 14px 30px -14px rgba(15,159,122,.7)!important;animation:acerto .5s ease} .pr-mic{align-self:center;width:92px;height:92px;border-radius:50%;border:0;font-size:40px;cursor:pointer;background:var(--grad);color:#fff;box-shadow:0 14px 30px -12px rgba(140,70,220,.8);transition:transform .15s} .pr-mic:active{transform:scale(.94)}.pr-mic.on{animation:pulsa 1s ease-in-out infinite}@keyframes pulsa{50%{box-shadow:0 0 0 14px rgba(166,108,255,.25),0 14px 30px -12px rgba(140,70,220,.8)}}';document.head.appendChild(s)})();
+
 /* ================= Rotas ================= */
 function resetState(){F={it:null,line:[],bank:[],done:false,tried:false};PJS={q:null};VM={v:null};FM.q=null;DG.sel=null;WC.cur=null;NB.edit=null}
-const VIEWS={home:viewHome,diagnostico:()=>{D={i:0,ans:[],self:new Set(),lock:false};viewDiag()},resultado:viewResult,ordem:viewOrdem,particulas:viewPart,verbos:viewVerb,formal:viewFormal,dialogos:()=>{DG.sel=null;viewDial()},vocab:viewWords,materiais:viewMat,caderno:()=>{NB.edit=null;viewNotes()},fixados:viewFixed,numeros:()=>{NUM.ans=false;NUM.q=null;viewNum()},escrita:viewWr,planos:viewPlanos,painel:()=>{app.innerHTML='<div class="screen"><div class="panel"><h2>Painel</h2><p class="hint">O painel de vendas fica no app pessoal da dona do Meu Coreano.</p></div></div>'},frases:()=>{FRS.qz=null;viewFrases()}};
+const VIEWS={home:viewHome,diagnostico:()=>{D={i:0,ans:[],self:new Set(),lock:false};viewDiag()},resultado:viewResult,ordem:viewOrdem,particulas:viewPart,verbos:viewVerb,formal:viewFormal,dialogos:()=>{DG.sel=null;viewDial()},vocab:viewWords,materiais:viewMat,caderno:()=>{NB.edit=null;viewNotes()},fixados:viewFixed,numeros:()=>{NUM.ans=false;NUM.q=null;viewNum()},escrita:viewWr,planos:viewPlanos,painel:()=>{app.innerHTML='<div class="screen"><div class="panel"><h2>Painel</h2><p class="hint">O painel de vendas fica no app pessoal da dona do Meu Coreano.</p></div></div>'},frases:()=>{FRS.qz=null;viewFrases()},pronuncia:()=>{PR.res=null;viewPron()}};
 const route=()=>{const h=location.hash.slice(1);return VIEWS[h]?h:'home'};
 function go(r){const h=r==='home'?'':r;if(location.hash.slice(1)===h)render();else location.hash=h}
 function render(){const r=route();$('#back').hidden=r==='home';if(PAGOS.includes(r)&&!premium())viewPlanos();else VIEWS[r]();if(r==='home'&&!premium()){app.firstElementChild&&app.firstElementChild.insertAdjacentHTML('afterbegin','<button class="probanner" data-go="planos"><span>✨</span><span><b>Versão completa</b><small>Todas as frases de dorama, diálogos e treinos</small></span><span>›</span></button>');bindGo()}if(r==='painel'&&PN.senha)carregaLista();window.scrollTo(0,0)}

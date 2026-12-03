@@ -1,0 +1,210 @@
+/* ================= Frases de dorama ================= */
+const FRCAT={reage:['😲','Reações'],pergunta:['❓','Perguntas'],responde:['💬','Respostas'],liga:['🔗','Palavras de ligação'],pede:['🙏','Pedidos e ordens'],ama:['💕','Romance e carinho'],briga:['😤','Briga e raiva'],consola:['🫂','Apoio e tristeza'],dia:['🍚','Dia a dia'],chama:['👥','Como chamar as pessoas']};
+const FR=[
+/* [categoria, coreano, como se fala, significado, quando usar, tom, exemplo, tradução do exemplo] */
+['reage','대박','debak','incrível! / que demais!','Quando algo é muito bom ou chocante.','íntimo','대박! 진짜 합격했어?','Que demais! Você passou mesmo?'],
+['reage','헐','hól','caramba! / oi?!','Choque, surpresa e às vezes indignação.','íntimo','헐, 그게 말이 돼?','Caramba, isso faz sentido?'],
+['reage','진짜?','jinjja?','sério?','Para confirmar algo em que você não acredita.','íntimo','진짜? 거짓말 아니지?','Sério? Não é mentira, né?'],
+['reage','정말요?','jóngmalio?','é mesmo? (educado)','Igual a 진짜, com quem você trata com respeito.','educado','정말요? 축하드려요!','É mesmo? Parabéns!'],
+['reage','설마','sólma','não pode ser! / será que…?','Quando desconfia de algo ruim ou improvável.','íntimo','설마 그 사람이 범인이야?','Não pode ser… ele é o culpado?'],
+['reage','말도 안 돼','maldo an dwe','não acredito! / isso é absurdo','Algo impossível ou injusto.','íntimo','말도 안 돼! 어떻게 그럴 수 있어?','Não acredito! Como pode ser?'],
+['reage','어머','ómó','ai! / nossa!','Surpresa. Muito usado por mulheres.','íntimo','어머, 너무 예쁘다!','Nossa, que lindo!'],
+['reage','세상에','sesange','meu Deus do céu!','Espanto grande, bom ou ruim.','íntimo','세상에, 이게 다 뭐야?','Meu Deus, o que é tudo isso?'],
+['reage','깜짝이야','kkamjjaguia','que susto!','Quando alguém te assusta.','íntimo','아, 깜짝이야! 언제 왔어?','Ai, que susto! Quando você chegou?'],
+['reage','아이고','aigo','ai, nossa (cansaço, dor, pena)','Suspiro de cansaço, dor ou dó. Muito de gente mais velha.','íntimo','아이고, 허리야.','Ai, minhas costas.'],
+['reage','헉','hók','ah! (susto rápido)','Quando percebe um erro de repente.','íntimo','헉, 지갑을 놓고 왔어!','Ah! Esqueci a carteira!'],
+['reage','어떡해','ótókê','e agora? / ai, o que eu faço?','Desespero ou pena. Tem o mesmo som de 어떻게, mas é uma exclamação, não uma pergunta de "como".','íntimo','어떡해, 기차를 놓쳤어!','E agora? Perdi o trem!'],
+['reage','그렇구나','gurókuna','ah, entendi / ah, é assim','Quando você entende uma explicação nova.','íntimo','아, 그렇구나. 몰랐어.','Ah, entendi. Eu não sabia.'],
+['reage','그랬구나','gurétkuna','ah, então foi isso','Quando a pessoa conta algo que já aconteceu. Mostra carinho e que você entendeu.','íntimo','그랬구나. 많이 힘들었겠다.','Ah, então foi isso. Deve ter sido difícil.'],
+['reage','다행이다','dahengida','que alívio','Quando algo ruim não aconteceu.','íntimo','다행이다. 안 다쳤구나.','Que alívio. Você não se machucou.'],
+['pergunta','왜?','ué?','por quê?','A pergunta mais curta e mais ouvida nos doramas.','íntimo','왜? 무슨 일 있어?','Por quê? Aconteceu alguma coisa?'],
+['pergunta','왜 그래?','ué gure?','o que você tem?','Quando a pessoa está estranha, triste ou brava.','íntimo','왜 그래? 얼굴이 안 좋아.','O que você tem? Sua cara não está boa.'],
+['pergunta','왜 이래?','ué ire?','o que deu em você?','Quando alguém faz algo estranho com você agora.','íntimo','왜 이래? 놔!','O que deu em você? Me solta!'],
+['pergunta','뭐?','mwó?','o quê?','Quando não ouviu ou não acreditou.','íntimo','뭐? 다시 말해 봐.','O quê? Fala de novo.'],
+['pergunta','뭐야?','mwóia?','o que é isso? / qual é?','Surpresa ou irritação.','íntimo','뭐야? 너 왜 여기 있어?','Qual é? Por que você está aqui?'],
+['pergunta','뭐라고?','mwórago?','o que você disse?!','Quando ouviu algo chocante.','íntimo','뭐라고? 결혼한다고?','O que você disse? Vai casar?'],
+['pergunta','어떻게?','ótókê?','como? / de que jeito?','Pergunta o jeito de fazer. Mesmo som de 어떡해, mas aqui é "como".','íntimo','어떻게 알았어?','Como você soube?'],
+['pergunta','이렇게?','irókê?','assim? / deste jeito?','Mostrando um jeito de fazer: "assim?".','íntimo','이렇게 하면 돼?','Se eu fizer assim, está bom?'],
+['pergunta','그렇게','gurókê','desse jeito / tanto assim','O jeito que a outra pessoa falou ou fez.','íntimo','그렇게 좋아?','Você gosta tanto assim?'],
+['pergunta','누구야?','nuguia?','quem é?','Ao ver alguém ou receber uma ligação.','íntimo','이 여자 누구야?','Quem é essa mulher?'],
+['pergunta','무슨 일이야?','musun iria?','o que aconteceu?','Quando percebe que algo está errado.','íntimo','무슨 일이야? 왜 울어?','O que aconteceu? Por que está chorando?'],
+['pergunta','괜찮아?','gwentchana?','você está bem?','Cuidado com alguém. Uma das frases mais doces dos doramas.','íntimo','괜찮아? 다친 데 없어?','Você está bem? Não se machucou?'],
+['pergunta','진심이야?','jinximia?','você está falando sério?','Para saber se a pessoa fala de coração.','íntimo','진심이야? 나를 좋아한다고?','É sério? Você gosta de mim?'],
+['pergunta','어디 가?','ódi ga?','aonde você vai?','Quando alguém está saindo.','íntimo','이 시간에 어디 가?','Aonde você vai a essa hora?'],
+['pergunta','알아?','ara?','você sabe?','Perguntando se a pessoa sabe de algo.','íntimo','내가 얼마나 걱정했는지 알아?','Você sabe o quanto eu me preocupei?'],
+['pergunta','그치?','gutchi?','né? / não é?','Para a pessoa concordar com você.','íntimo','이거 맛있지? 그치?','Isso é gostoso, né? Não é?'],
+['pergunta','혹시','hokxi','por acaso…','Para perguntar com jeitinho.','educado','혹시 시간 있어요?','Por acaso você tem tempo?'],
+['responde','알았어','araçó','tá bom / entendi','Aceitar ou concordar. Muito usado entre amigos e casais.','íntimo','알았어, 내가 할게.','Tá bom, eu faço.'],
+['responde','알았어요','araçóio','tá bom / entendi (educado)','Igual a 알았어, com mais educação.','educado','알았어요, 내일 갈게요.','Tá bom, vou amanhã.'],
+['responde','알겠습니다','alguetssumnida','entendido (formal)','Para chefe, cliente ou pessoa mais velha.','formal','네, 알겠습니다. 바로 하겠습니다.','Sim, entendido. Vou fazer agora mesmo.'],
+['responde','알아','ara','eu sei','Quando você já sabe.','íntimo','알아, 나도 알아.','Eu sei, eu também sei.'],
+['responde','알지','alji','claro que sei / sabe, né?','Concordar com certeza, ou "você sabe, né?".','íntimo','알지, 당연히 알지.','Claro que sei, lógico.'],
+['responde','몰라','molla','não sei / sei lá','Também usado quando a pessoa está emburrada.','íntimo','몰라, 나도 몰라!','Sei lá, eu também não sei!'],
+['responde','모르겠어요','morugueçóio','não sei (educado)','Jeito educado de dizer que não sabe.','educado','잘 모르겠어요.','Não sei bem.'],
+['responde','응','ung','é / sim (íntimo)','O "sim" entre amigos.','íntimo','응, 나 지금 가.','Sim, estou indo agora.'],
+['responde','네','ne','sim (educado)','O "sim" educado.','educado','네, 맞아요.','Sim, isso mesmo.'],
+['responde','아니','ani','não (íntimo)','O "não" entre amigos.','íntimo','아니, 그런 거 아니야.','Não, não é nada disso.'],
+['responde','그래','gure','tá / pode ser / é mesmo?','Concordar. Com tom de pergunta vira "é mesmo?".','íntimo','그래, 같이 가자.','Tá, vamos juntos.'],
+['responde','맞아','maja','isso! / é verdade','Concordar com o que a pessoa disse.','íntimo','맞아, 네 말이 맞아.','É verdade, você tem razão.'],
+['responde','당연하지','dangiónhaji','claro! / lógico!','Concordar com força.','íntimo','당연하지! 내가 누군데.','Claro! Quem você acha que eu sou?'],
+['responde','됐어','dwéçó','chega / deixa pra lá','Recusar ajuda ou encerrar a conversa, muitas vezes bravo(a).','íntimo','됐어, 필요 없어.','Deixa pra lá, não preciso.'],
+['responde','글쎄','gulsse','sei lá… / hmm','Quando está em dúvida.','íntimo','글쎄, 잘 모르겠어.','Hmm, não sei bem.'],
+['responde','좋아','joa','gostei! / beleza','Aceitar uma ideia ou dizer que gosta.','íntimo','좋아, 그렇게 하자.','Beleza, vamos fazer assim.'],
+['responde','싫어','xiró','não quero / não gosto','Recusa direta. Muito usado em birra.','íntimo','싫어! 안 갈 거야.','Não quero! Não vou.'],
+['responde','괜찮아','gwentchana','tudo bem / não precisa','Dizer que está bem ou recusar com educação.','íntimo','괜찮아, 별거 아니야.','Tudo bem, não é nada.'],
+['liga','그럼','gurom','então / claro!','"Então" para fechar uma ideia. Sozinho também quer dizer "claro!".','íntimo','그럼 내일 보자.','Então a gente se vê amanhã.'],
+['liga','그러면','gurómión','então / se for assim','A forma completa de 그럼.','íntimo','그러면 내가 갈게.','Então eu vou.'],
+['liga','아니면','animión','ou então / senão','Para dar outra opção.','íntimo','커피 마실래? 아니면 차?','Quer café? Ou então chá?'],
+['liga','그래서','gureçó','por isso / e aí?','Dizer a consequência ou pedir "e daí?".','íntimo','그래서 어떻게 됐어?','E aí, o que aconteceu?'],
+['liga','근데','gunde','mas / aliás','Forma falada de 그런데. Muda de assunto ou faz contraste.','íntimo','근데 너 밥 먹었어?','Aliás, você comeu?'],
+['liga','그러니까','gurónikka','por isso / é o que eu digo!','Explicar o motivo, ou concordar: "exatamente!".','íntimo','그러니까 내 말은, 조심하라고.','O que eu quero dizer é: toma cuidado.'],
+['liga','그리고','gurigo','e / e também','Juntar ideias.','educado','그리고 이것도 주세요.','E me dá isso também, por favor.'],
+['liga','하지만','hajiman','mas / porém','Um "mas" mais firme ou dramático.','educado','하지만 난 포기 안 해.','Mas eu não desisto.'],
+['liga','그래도','guredo','mesmo assim','Quando algo continua apesar de tudo.','íntimo','그래도 난 네가 좋아.','Mesmo assim, eu gosto de você.'],
+['liga','그냥','gunhyang','só / à toa / por nada','"Só porque sim", sem motivo especial.','íntimo','그냥 보고 싶어서 왔어.','Vim só porque estava com saudade.'],
+['liga','아무튼','amutun','enfim / de qualquer forma','Para voltar ao assunto principal.','íntimo','아무튼 고마워.','Enfim, obrigada.'],
+['liga','사실','saxil','na verdade','Antes de contar um segredo ou a verdade.','íntimo','사실 나 너 좋아해.','Na verdade, eu gosto de você.'],
+['liga','일단','ildan','primeiro / por enquanto','"Primeiro faz isso, depois a gente vê".','íntimo','일단 들어와.','Primeiro, entra.'],
+['liga','역시','iókxi','como eu esperava / é por isso que…','Quando algo confirma o que você já pensava.','íntimo','역시 우리 엄마 최고야!','É por isso que minha mãe é a melhor!'],
+['liga','벌써','bólssó','já?!','Surpresa com algo que aconteceu cedo.','íntimo','벌써 가? 더 있다가 가.','Já vai? Fica mais um pouco.'],
+['liga','아직','ajik','ainda','"Ainda" ou "ainda não".','íntimo','아직 안 끝났어.','Ainda não acabou.'],
+['liga','이제','ije','agora / a partir de agora','Uma mudança: "agora sim".','íntimo','이제 괜찮아. 내가 왔잖아.','Agora está tudo bem. Eu cheguei.'],
+['liga','진짜로','jinjjaro','de verdade','Para reforçar que é sério.','íntimo','진짜로 미안해.','Desculpa, de verdade.'],
+['pede','잠깐만','jamkkanman','espera aí','Pedir para alguém parar ou esperar.','íntimo','잠깐만! 나도 같이 가.','Espera aí! Eu vou junto.'],
+['pede','가지 마','gaji ma','não vá','A frase clássica da despedida.','íntimo','가지 마. 내 옆에 있어 줘.','Não vá. Fica do meu lado.'],
+['pede','가자','gaja','vamos!','Chamar alguém para ir junto.','íntimo','가자, 늦겠다.','Vamos, vamos nos atrasar.'],
+['pede','빨리','ppalli','rápido!','Apressar alguém. "Ppalli ppalli" é bem coreano.','íntimo','빨리 와!','Vem rápido!'],
+['pede','하지 마','haji ma','não faz isso / para','Pedir para parar.','íntimo','하지 마, 위험해.','Não faz isso, é perigoso.'],
+['pede','제발','jebal','por favor (implorando)','Súplica, com emoção.','íntimo','제발 한 번만 믿어 줘.','Por favor, confia em mim só uma vez.'],
+['pede','기다려','guidarió','espera / me espera','Pedir para esperar.','íntimo','기다려, 금방 갈게.','Espera, já vou.'],
+['pede','그만해','gumanhe','chega! / para com isso','Quando a pessoa passou do limite.','íntimo','그만해! 이제 듣기 싫어.','Chega! Não quero mais ouvir.'],
+['pede','이리 와','iri wa','vem cá','Chamar para perto.','íntimo','이리 와. 안아 줄게.','Vem cá. Vou te abraçar.'],
+['pede','따라와','ttarawa','vem comigo / me segue','O mocinho puxando a mocinha.','íntimo','말하지 말고 따라와.','Não fala nada e vem comigo.'],
+['pede','조용히 해','joionghi he','fica quieto(a)','Mandar fazer silêncio.','íntimo','쉿, 조용히 해!','Shh, fica quieta!'],
+['pede','나가','naga','sai daqui!','Expulsar alguém, cena de briga.','íntimo','나가! 다시는 오지 마.','Sai daqui! Nunca mais volta.'],
+['pede','살려 주세요','sallió juseio','socorro! / me salva','Pedido de socorro.','educado','누가 좀 살려 주세요!','Alguém, socorro!'],
+['pede','도와주세요','dowajuseio','me ajuda, por favor','Pedir ajuda com educação.','educado','이것 좀 도와주세요.','Me ajuda com isso, por favor.'],
+['pede','말해 봐','malhe bwa','fala / me conta','Pedir para a pessoa contar.','íntimo','무슨 일인지 말해 봐.','Me conta o que aconteceu.'],
+['pede','봐 봐','bwa bwa','olha! / olha só','Chamar a atenção.','íntimo','봐 봐, 내 말 맞지?','Olha só, eu não disse?'],
+['ama','사랑해','saranghe','te amo','A frase do amor.','íntimo','나도 사랑해.','Eu também te amo.'],
+['ama','좋아해','joahe','gosto de você','Declaração mais tímida que 사랑해.','íntimo','사실… 너 좋아해.','Na verdade… gosto de você.'],
+['ama','보고 싶어','bogo xipó','estou com saudade','Saudade agora.','íntimo','벌써 보고 싶어.','Já estou com saudade.'],
+['ama','보고 싶었어','bogo xipóçó','senti sua falta','No reencontro.','íntimo','많이 보고 싶었어.','Senti muito a sua falta.'],
+['ama','내 거야','ne góia','você é meu / é meu','Ciúme fofo ou possessivo.','íntimo','이제 너는 내 거야.','Agora você é meu.'],
+['ama','내가 있잖아','nega itjana','eu estou aqui com você','Consolar: "você tem a mim".','íntimo','울지 마. 내가 있잖아.','Não chora. Eu estou aqui.'],
+['ama','걱정하지 마','gókjónghaji ma','não se preocupe','Acalmar alguém.','íntimo','걱정하지 마. 다 잘될 거야.','Não se preocupe. Vai dar tudo certo.'],
+['ama','믿어','midó','confia em mim / eu confio','Pedir ou dar confiança.','íntimo','나 믿어. 꼭 돌아올게.','Confia em mim. Eu volto, com certeza.'],
+['ama','고마워','gomawó','obrigado(a) (íntimo)','Agradecer amigo ou namorado.','íntimo','항상 고마워.','Obrigada por tudo, sempre.'],
+['ama','미안해','mianhe','desculpa (íntimo)','Pedir desculpa a alguém próximo.','íntimo','미안해, 내가 잘못했어.','Desculpa, eu errei.'],
+['ama','잘 자','jal ja','dorme bem','Boa-noite carinhoso.','íntimo','잘 자. 좋은 꿈 꿔.','Dorme bem. Sonha com coisas boas.'],
+['ama','너밖에 없어','nóbakke óbsó','só existe você','Declaração forte.','íntimo','나한테는 너밖에 없어.','Para mim, só existe você.'],
+['ama','같이 있자','gatchi itja','vamos ficar juntos','Pedir para a pessoa ficar.','íntimo','오늘은 같이 있자.','Hoje vamos ficar juntos.'],
+['ama','데려다줄게','deriódajulke','eu te levo (em casa)','O mocinho oferece levar a mocinha.','íntimo','늦었어. 집까지 데려다줄게.','Está tarde. Eu te levo até em casa.'],
+['ama','예쁘다','ieppuda','que linda! / você é linda','Elogio.','íntimo','오늘 진짜 예쁘다.','Você está linda hoje, de verdade.'],
+['ama','심쿵','ximkung','meu coração disparou','Gíria: o coração bateu forte.','íntimo','웃는 거 보고 심쿵했어.','Meu coração disparou quando vi você sorrir.'],
+['briga','미쳤어?','mitchóçó?','ficou louco(a)?','Indignação.','íntimo','미쳤어? 그걸 왜 말해?','Ficou louca? Por que contou isso?'],
+['briga','짜증 나','jjajung na','que raiva / que saco','Irritação.','íntimo','아, 진짜 짜증 나!','Ai, que raiva!'],
+['briga','거짓말','gójinmal','mentira!','Acusar alguém de mentir.','íntimo','거짓말! 다 봤어.','Mentira! Eu vi tudo.'],
+['briga','거짓말하지 마','gójinmalhaji ma','não mente pra mim','Mandar parar de mentir.','íntimo','거짓말하지 마. 다 알아.','Não mente. Eu sei de tudo.'],
+['briga','실망이야','xilmanguia','estou decepcionado(a)','Decepção.','íntimo','너한테 정말 실망이야.','Estou muito decepcionada com você.'],
+['briga','화났어','hwanaçó','estou bravo(a) / ficou bravo?','Dizer ou perguntar se alguém está com raiva.','íntimo','너 화났어? 왜 대답 안 해?','Você está bravo? Por que não responde?'],
+['briga','너 때문이야','nó ttemunia','é culpa sua','Culpar alguém.','íntimo','다 너 때문이야!','É tudo culpa sua!'],
+['briga','상관하지 마','sanggwanhaji ma','não se mete','Afastar alguém.','íntimo','내 일에 상관하지 마.','Não se mete na minha vida.'],
+['briga','내 말 들어','ne mal duró','me escuta','Exigir atenção.','íntimo','제발 내 말 들어.','Por favor, me escuta.'],
+['briga','바보','babo','bobo(a)','Xingamento leve, muitas vezes carinhoso.','íntimo','바보야, 왜 울어?','Bobinha, por que está chorando?'],
+['briga','감히','gamhi','como ousa…','Cena da sogra rica ou do vilão.','formal','감히 우리 아들을 만나?','Como ousa sair com o meu filho?'],
+['briga','꺼져','kkójió','some daqui!','Muito grosseiro. Aprenda só para entender a cena, não para usar.','grosseiro','꺼져! 다시는 보지 말자.','Some daqui! Não vamos nos ver nunca mais.'],
+['briga','이게 뭐야?','igue mwóia?','o que é isso?!','Quando encontra algo errado.','íntimo','이게 뭐야? 설명해.','O que é isso? Explica.'],
+['briga','됐거든','dwétgóden','não preciso, tá? (ironia)','Resposta emburrada.','íntimo','됐거든! 혼자 할 거야.','Não preciso, tá? Vou fazer sozinha.'],
+['consola','울지 마','ulji ma','não chora','Consolar.','íntimo','울지 마. 다 괜찮아.','Não chora. Está tudo bem.'],
+['consola','힘내','himne','força! / ânimo!','Encorajar.','íntimo','힘내! 넌 할 수 있어.','Força! Você consegue.'],
+['consola','화이팅','hwaiting','vai com tudo!','Torcida. Vem do inglês "fighting".','íntimo','오늘 면접 화이팅!','Boa sorte na entrevista hoje!'],
+['consola','괜찮아질 거야','gwentchanajil góia','vai ficar tudo bem','Dar esperança.','íntimo','시간이 지나면 괜찮아질 거야.','Com o tempo, vai ficar tudo bem.'],
+['consola','힘들어','himduró','está difícil / estou cansada','Desabafo.','íntimo','요즘 너무 힘들어.','Ultimamente está muito difícil.'],
+['consola','속상해','soksanghe','estou chateada / magoada','Tristeza por algo que deu errado.','íntimo','시험 떨어져서 속상해.','Estou chateada porque reprovei na prova.'],
+['consola','어쩔 수 없어','ójjól su óbsó','não tem jeito','Aceitar algo que não dá para mudar.','íntimo','어쩔 수 없어. 다음에 하자.','Não tem jeito. Fica para a próxima.'],
+['consola','아파','apa','dói / estou doente','Dor ou doença.','íntimo','머리가 너무 아파.','Minha cabeça dói muito.'],
+['consola','수고했어','sugohéçó','bom trabalho / você se esforçou','Reconhecer o esforço no fim do dia.','íntimo','오늘도 수고했어.','Você se esforçou muito hoje também.'],
+['consola','잘했어','jaréçó','muito bem!','Elogiar.','íntimo','잘했어. 정말 자랑스러워.','Muito bem. Tenho muito orgulho.'],
+['dia','밥 먹었어?','bap mógóçó?','já comeu?','Jeito coreano de perguntar "como você está?".','íntimo','밥 먹었어? 같이 먹자.','Já comeu? Vamos comer juntos.'],
+['dia','잘 먹겠습니다','jal mókketssumnida','obrigada pela comida (antes de comer)','Dito antes de comer, agradecendo.','formal','와, 잘 먹겠습니다!','Uau, obrigada pela comida!'],
+['dia','다녀왔습니다','danióuatssumnida','cheguei! (em casa)','Ao voltar para casa.','formal','엄마, 다녀왔습니다!','Mãe, cheguei!'],
+['dia','오랜만이야','orenmania','quanto tempo!','Reencontro.','íntimo','오랜만이야. 잘 지냈어?','Quanto tempo! Você estava bem?'],
+['dia','잘 지냈어?','jal jinéçó?','você estava bem?','Depois de muito tempo sem ver a pessoa.','íntimo','그동안 잘 지냈어?','Você ficou bem esse tempo todo?'],
+['dia','건배','gónbe','saúde! (brinde)','No soju com os amigos.','íntimo','자, 건배!','Vamos lá, saúde!'],
+['dia','배고파','begopa','estou com fome','Fome.','íntimo','배고파. 라면 먹을래?','Estou com fome. Quer lámen?'],
+['dia','맛있다','maxitta','que gostoso!','Comida boa.','íntimo','와, 진짜 맛있다!','Nossa, muito gostoso!'],
+['dia','축하해','tchukahe','parabéns','Comemorar algo.','íntimo','생일 축하해!','Feliz aniversário!'],
+['dia','수고하셨습니다','sugohaxóssumnida','obrigada pelo trabalho (formal)','No fim do expediente.','formal','오늘 수고하셨습니다.','Obrigada pelo trabalho de hoje.'],
+['dia','들어가','duróga','entra (em casa)','Despedida na porta de casa.','íntimo','추워. 빨리 들어가.','Está frio. Entra logo.'],
+['dia','조심히 가','joximhi ga','vai com cuidado','Despedida.','íntimo','늦었으니까 조심히 가.','Está tarde, então vai com cuidado.'],
+['dia','연락해','iólrakhe','me liga / me avisa','Pedir contato.','íntimo','도착하면 연락해.','Quando chegar, me avisa.'],
+['chama','오빠','oppa','mulher chamando homem mais velho','Irmão, namorado ou amigo mais velho.','íntimo','오빠, 같이 가!','Oppa, vamos juntos!'],
+['chama','언니','ónni','mulher chamando mulher mais velha','Irmã ou amiga mais velha.','íntimo','언니, 이거 어때?','Unnie, o que acha disso?'],
+['chama','형','hióng','homem chamando homem mais velho','Irmão ou amigo mais velho.','íntimo','형, 나 좀 도와줘.','Hyung, me ajuda.'],
+['chama','누나','nuna','homem chamando mulher mais velha','Irmã ou amiga mais velha.','íntimo','누나, 밥 사 줘.','Noona, me paga uma comida.'],
+['chama','자기야','jaguia','amor / querido(a)','Entre namorados e casais.','íntimo','자기야, 어디야?','Amor, onde você está?'],
+['chama','여보','ióbo','querido(a) (marido e mulher)','Entre casados.','íntimo','여보, 저녁 먹어요.','Querido, vem jantar.'],
+['chama','선배','sónbe','veterano(a)','Quem entrou antes na escola ou no trabalho.','educado','선배, 커피 드실래요?','Sunbae, quer um café?'],
+['chama','아저씨','ajóxi','senhor / moço','Homem de meia-idade.','educado','아저씨, 여기 세워 주세요.','Moço, pode parar aqui, por favor.'],
+['chama','아줌마','ajumma','senhora / tia','Mulher de meia-idade. Pode soar rude; no restaurante prefira 이모.','íntimo','아줌마, 이거 얼마예요?','Senhora, quanto custa isso?'],
+['chama','이모','imo','tia (e a senhora do restaurante)','Tia por parte de mãe; também é o jeito carinhoso de chamar a senhora do restaurante.','educado','이모, 여기 소주 한 병 주세요!','Tia, uma garrafa de soju aqui, por favor!'],
+['chama','대표님','depiónim','presidente / CEO','O chefão da empresa, clássico de dorama.','formal','대표님, 회의 준비됐습니다.','Presidente, a reunião está pronta.'],
+['chama','어머님','ómónim','mãe (de outra pessoa) / sogra','Jeito respeitoso de chamar a mãe de alguém.','formal','어머님, 처음 뵙겠습니다.','Senhora, muito prazer em conhecê-la.']
+].map((x,i)=>({id:'x'+i,c:x[0],k:x[1],f:x[2],m:x[3],u:x[4],tom:x[5],ex:x[6],ept:x[7]}));
+/* palavras dos exemplos, para a explicação palavra por palavra */
+const FRW='다시|de novo;말하다|falar, dizer;얼굴|rosto, cara;놓다|soltar, largar;결혼하다|casar;알다|saber;하다|fazer;돼|pode, está bom;여자|mulher;울다|chorar;다치다|machucar-se;데|lugar, parte;좋아하다|gostar de;시간|tempo, hora;걱정하다|preocupar-se;맛있다|ser gostoso;내일|amanhã;바로|agora mesmo;당연히|com certeza;지금|agora;그런|esse tipo de;맞다|estar certo;같이|juntos;필요 없다|não precisar;별거|grande coisa;보다|ver;마시다|beber;커피|café;차|chá;밥|comida, arroz;먹다|comer;조심하다|tomar cuidado;이것|isto;주세요|me dê, por favor;포기하다|desistir;오다|vir;고맙다|agradecer;들어오다|entrar;최고|o melhor;끝나다|acabar;미안하다|sentir muito;옆|lado;늦다|atrasar-se;위험하다|ser perigoso;믿다|confiar, acreditar;한 번만|só uma vez;금방|já, rapidinho;듣다|ouvir;싫다|não querer;안다|abraçar;쉿|shh;누가|alguém, quem;좀|um pouco (suaviza o pedido);무슨|que, qual;꼭|com certeza;돌아오다|voltar;항상|sempre;잘못하다|errar;꿈|sonho;오늘|hoje;집|casa;까지|até;웃다|sorrir;진짜|de verdade;설명하다|explicar;대답하다|responder;일|assunto, trabalho;제발|por favor;아들|filho;만나다|encontrar, sair com;혼자|sozinho(a);면접|entrevista de emprego;지나다|passar;요즘|ultimamente;시험|prova;떨어지다|reprovar, cair;다음|próxima vez;머리|cabeça;아프다|doer;자랑스럽다|ter orgulho;생일|aniversário;추워|está frio;도착하다|chegar;저녁|jantar;여기|aqui;세우다|parar (o carro);얼마|quanto;소주|soju;한 병|uma garrafa;회의|reunião;처음 뵙겠습니다|muito prazer;라면|lámen;허리|costas, cintura;지갑|carteira;기차|trem;놓치다|perder (o trem, a chance);힘들다|ser difícil, cansativo;범인|culpado;합격하다|passar (na prova);거짓말|mentira;예쁘다|ser bonita;이게|isto (sujeito);언제|quando;축하드려요|parabéns (com respeito);그동안|esse tempo todo;자|vamos lá';
+let FRS={tab:'ler',cat:'todas',q:'',qz:null,ok:0,n:0};
+function frQuiz(){const pool=FR.filter(x=>FRS.cat==='todas'||x.c===FRS.cat);const it=pool[Math.floor(Math.random()*pool.length)];const base=it.k.replace(/[?!]+$/,'');
+ const others=shuffle(FR.filter(x=>x.id!==it.id&&x.k.replace(/[?!]+$/,'')!==base&&!it.ex.includes(x.k.replace(/[?!]+$/,''))&&(x.c===it.c||Math.random()<.3))).slice(0,3);
+ FRS.qz={it,base,opts:shuffle([it,...others]),done:false}}
+function viewFrases(){const cats=Object.entries(FRCAT);
+ const seg=`<div class="seg"><button data-ft="ler" class="${FRS.tab==='ler'?'on':''}">📖 Aprender</button><button data-ft="treino" class="${FRS.tab==='treino'?'on':''}">🎯 Treinar</button></div>`;
+ const chips=`<div class="vchips">${[['todas',['✨','Todas']],...cats].map(([k,v])=>`<button data-fc="${k}" class="${FRS.cat===k?'on':''}" style="font-family:var(--ui);font-size:14px">${v[0]} ${v[1]}</button>`).join('')}</div>`;
+ const tomCls=t=>t==='íntimo'?'c-yel':t==='educado'?'c-jade':t==='grosseiro'?'c-red':'c-blue';
+ let body='';
+ if(FRS.tab==='ler'){const q=FRS.q.trim().toLowerCase();const list=FR.filter(x=>(FRS.cat==='todas'||x.c===FRS.cat)&&(!q||(x.k+' '+x.f+' '+x.m+' '+x.ex+' '+x.ept).toLowerCase().includes(q)));
+  body=`<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="frq" type="search" placeholder="Buscar: ué, araçó, saudade, briga…" aria-label="Buscar frase" value="${esc(FRS.q)}"></label>
+  <p class="count">${list.length} ${list.length===1?'frase':'frases'}</p>
+  ${list.map(x=>`<div class="panel fr"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;gap:10px"><div style="min-width:0"><div class="frk ko ko-tap">${esc(x.k)}</div><div class="frf">🗣️ fala-se <b>${esc(x.f)}</b></div></div>${snd(x.k)}</div>
+   <div class="frm">${esc(x.m)}</div><div class="row" style="gap:6px"><span class="chip ${tomCls(x.tom)}">${x.tom}</span><span class="chip c-plum">${FRCAT[x.c][0]} ${FRCAT[x.c][1]}</span></div>
+   <p class="hint">💡 ${esc(x.u)}</p><div class="frx"><div class="row" style="flex-wrap:nowrap;gap:8px;justify-content:space-between"><span class="ko ko-tap" style="font-size:19px">${esc(x.ex)}</span>${snd(x.ex)}</div><span class="hint">${esc(x.ept)}</span></div></div>`).join('')||'<p class="hint">Nada encontrado. Tente outra palavra.</p>'}`}
+ else{if(!FRS.qz)frQuiz();const z=FRS.qz,it=z.it;const blank=it.ex.replace(z.base,'＿＿＿');
+  body=`<div class="panel"><div class="row" style="justify-content:space-between"><span class="eyebrow">Complete a cena</span><span class="count">✅ ${FRS.ok} de ${FRS.n}</span></div>
+  <p class="hint">🎬 ${esc(it.ept)}</p><div class="sentence" style="font-size:26px">${esc(z.done?it.ex:blank)}</div>
+  <div class="opts">${z.opts.map(o=>`<button class="opt ko ${z.done?(o.id===it.id?'right':(o.id===z.pick?'wrong':'')):''}" data-fo="${o.id}">${esc(o.k)}${z.done?`<span class="opt-pt">${esc(o.f)} · ${esc(o.m)}</span>`:''}</button>`).join('')}</div>
+  ${z.done?`<p class="fb ${z.pick===it.id?'ok':'bad'}">${z.pick===it.id?'Isso!':'Quase!'} <b class="ko">${esc(it.k)}</b> (${esc(it.f)}) = ${esc(it.m)}. ${esc(it.u)}</p><button class="btn main wide" id="frNext">Próxima cena ›</button>`:''}</div>`}
+ app.innerHTML=`<div class="screen"><div><h1>Frases de dorama</h1><p class="hint">As falas que mais aparecem nos doramas: como se fala, o que significa e quando usar. Toque em qualquer coreano para ouvir e ver o significado palavra por palavra e sílaba por sílaba.</p></div>${seg}${chips}${body}</div>`;
+ app.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{FRS.tab=b.dataset.ft;FRS.qz=null;viewFrases()});
+ app.querySelectorAll('[data-fc]').forEach(b=>b.onclick=()=>{FRS.cat=b.dataset.fc;FRS.qz=null;viewFrases()});
+ const inp=$('#frq');if(inp)inp.oninput=()=>{FRS.q=inp.value;const pos=inp.selectionStart;viewFrases();const n=$('#frq');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
+ app.querySelectorAll('[data-fo]').forEach(b=>b.onclick=e=>{const z=FRS.qz;if(!z||z.done)return;e.stopPropagation();z.done=true;z.pick=b.dataset.fo;FRS.n++;if(z.pick===z.it.id)FRS.ok++;if(typeof touchDay==='function')touchDay();viewFrases();sayTap(z.it.ex,null)});
+ const nx=$('#frNext');if(nx)nx.onclick=()=>{frQuiz();viewFrases();window.scrollTo(0,0)}}
+
+/* ---------- painel da dona (só no app pessoal, protegido pela conta Google) ---------- */
+let PN={lista:[],q:'',ult:null};let PCFG={};const PLANO_NOME={mensal:'Mensal',anual:'Anual',vitalicio:'Vitalício'};
+function adm(op,extra){return new Promise(res=>{if(!GS){res({ok:false,erro:'Abra pelo app no Google'});return}GS.withSuccessHandler(j=>{try{res(JSON.parse(j))}catch(e){res({ok:false,erro:'Erro'})}}).withFailureHandler(e=>res({ok:false,erro:String(e&&e.message||e)})).adminDono(Object.assign({op},extra||{}))})}
+function viewPainel(){
+ if(!PN.carregado){PN.carregado=true;adm('config_ler').then(j=>{if(j.ok){PCFG=Object.assign({mensal:'https://www.mercadopago.com.br/link/1pVch4q',anual:'https://www.mercadopago.com.br/link/1ScNu1o',vitalicio:'https://www.mercadopago.com.br/link/1UzAX3N',whatsapp:'5519999389118',ofertaAte:'2026-12-10',precoMensal:'R$ 14,90',precoAnual:'R$ 99,90',precoVitalicio:'R$ 47'},j.config||{})}carregaLista()})}
+ const c=PCFG||{};const q=PN.q.trim().toLowerCase();const lst=PN.lista.filter(x=>!q||(x.codigo+' '+x.nome+' '+x.contato+' '+x.plano).toLowerCase().includes(q));
+ const msg=x=>`Olá, ${x.nome||'tudo bem'}! Seu acesso ao Meu Coreano está liberado 🎉\n\n1. Abra o app: https://app.dayia.com.br/coreano/\n2. Toque em qualquer parte com 🔒 e depois em "Já paguei / tenho um código"\n3. Digite o código: ${x.codigo}\n\nPlano: ${PLANO_NOME[x.plano]}${x.validade?' (válido até '+new Date(x.validade).toLocaleDateString('pt-BR')+')':' (para sempre)'}\n\nObrigada pelo apoio! 💕`;
+ app.innerHTML=`<div class="screen"><div class="row" style="justify-content:space-between"><h1>Painel</h1><span class="chip c-jade">🔐 só você vê</span></div>
+ <div class="panel"><h2>➕ Liberar acesso para alguém</h2><p class="hint">Depois de conferir o pagamento, gere o código e mande a mensagem pronta para a pessoa.</p>
+  <input class="field" id="nNome" placeholder="Nome da pessoa"><input class="field" id="nCont" placeholder="WhatsApp ou e-mail (opcional)"><input class="field" id="nVal" placeholder="Valor pago (opcional), ex.: R$ 47">
+  <div class="seg">${['mensal','anual','vitalicio'].map((k,i)=>`<button data-np="${k}" class="${i===2?'on':''}">${PLANO_NOME[k]}</button>`).join('')}</div>
+  <button class="btn main wide" id="nGo">Gerar código</button>
+  ${PN.ult?`<div class="note"><b>Código: <span style="font-size:20px;letter-spacing:.06em">${PN.ult.codigo}</span></b><pre class="msgpronta">${esc(msg(PN.ult))}</pre><button class="btn main wide" id="nCopy">📋 Copiar mensagem</button></div>`:''}</div>
+ <div class="panel"><h2>🔎 Códigos (${PN.lista.length})</h2><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="aQ" type="search" placeholder="Buscar nome, código ou contato" value="${esc(PN.q)}"></label>
+  <div class="list">${lst.map(x=>`<div class="item"><div class="txt"><b>${esc(x.nome||'(sem nome)')}</b> · <span style="letter-spacing:.05em">${x.codigo}</span><div class="m">${PLANO_NOME[x.plano]}${x.valor?' · '+esc(x.valor):''} · ${new Date(x.criado).toLocaleDateString('pt-BR')}${x.validade?' → '+new Date(x.validade).toLocaleDateString('pt-BR'):''}${x.contato?' · '+esc(x.contato):''}</div>${x.cancelado?'<span class="chip c-red">cancelado</span>':''}</div><button class="btn small" data-cx="${x.codigo}" data-op="${x.cancelado?'reativar':'cancelar'}">${x.cancelado?'Reativar':'Cancelar'}</button></div>`).join('')||'<p class="hint" style="padding:12px">Nenhum código ainda.</p>'}</div></div>
+ <div class="panel"><h2>💳 Links de pagamento e preços</h2><p class="hint">Cole os links do Mercado Pago. Eles aparecem na tela de planos do app.</p>
+  ${[['mensal','Link do plano mensal'],['precoMensal','Preço mensal (ex.: R$ 14,90)'],['anual','Link do plano anual'],['precoAnual','Preço anual (ex.: R$ 99,90)'],['vitalicio','Link do vitalício (oferta)'],['precoVitalicio','Preço vitalício (ex.: R$ 47)'],['ofertaAte','Oferta do vitalício até (data)'],['whatsapp','WhatsApp para dúvidas (só números)']].map(([k,l])=>`<label class="hint">${l}<input class="field" data-cf="${k}" ${k==='ofertaAte'?'type="date"':''} value="${esc(c[k]||'')}"></label>`).join('')}
+  <button class="btn main wide" id="cSave">Salvar</button></div></div>`;
+ let np='vitalicio';app.querySelectorAll('[data-np]').forEach(b=>b.onclick=()=>{np=b.dataset.np;app.querySelectorAll('[data-np]').forEach(x=>x.classList.toggle('on',x===b))});
+ 
+ $('#nGo').onclick=async()=>{const nome=$('#nNome').value.trim();if(!nome){toast('Escreva o nome da pessoa');return}const j=await adm('criar',{plano:np,nome,contato:$('#nCont').value.trim(),valor:$('#nVal').value.trim()});if(j.ok){PN.ult=Object.assign({codigo:j.codigo},j.item);carregaLista()}else toast(j.erro)};
+ const cp=$('#nCopy');if(cp)cp.onclick=()=>{navigator.clipboard.writeText(msg(PN.ult)).then(()=>toast('Mensagem copiada ✓')).catch(()=>toast('Segure no texto para copiar'))};
+ const qi=$('#aQ');qi.oninput=()=>{PN.q=qi.value;const pos=qi.selectionStart;viewPainel();const n=$('#aQ');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
+ app.querySelectorAll('[data-cx]').forEach(b=>b.onclick=async()=>{const j=await adm(b.dataset.op,{codigo:b.dataset.cx});if(j.ok)carregaLista();else toast(j.erro)});
+ $('#cSave').onclick=async()=>{const cfg={};app.querySelectorAll('[data-cf]').forEach(i=>cfg[i.dataset.cf]=i.value.trim());const j=await adm('config',{config:cfg});if(j.ok){PCFG=j.config;localStorage.setItem('mc_cfg',JSON.stringify(PCFG));toast('Salvo ✓ — já aparece no app público')}else toast(j.erro)}}
+async function carregaLista(){const j=await adm('listar').catch(()=>null);if(j&&j.ok){PN.lista=j.codigos;if(route()==='painel')viewPainel()}}
+

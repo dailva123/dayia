@@ -1948,6 +1948,8 @@ const PAGOS=['ordem','particulas','verbos','formal','vocab','numeros','materiais
 const PLANO_NOME={mensal:'Mensal',anual:'Anual',vitalicio:'Vitalício'};
 function plano(){try{const p=JSON.parse(localStorage.getItem('mc_plano')||'null');if(!p)return null;if(p.validade&&Date.now()>p.validade)return null;return p}catch(e){return null}}
 const premium=()=>!!plano();
+const DEF_CFG={mensal:'https://www.mercadopago.com.br/link/1pVch4q',anual:'https://www.mercadopago.com.br/link/1ScNu1o',vitalicio:'https://www.mercadopago.com.br/link/1UzAX3N',whatsapp:'5519999389118'};
+const cfg=()=>{const c=Object.assign({},DEF_CFG);Object.entries(PCFG||{}).forEach(([k,v])=>{if(v)c[k]=v});return c};
 let PCFG=null;try{PCFG=JSON.parse(localStorage.getItem('mc_cfg')||'null')}catch(e){}
 async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json()}
 function carregaCfg(){api({acao:'config'}).then(j=>{if(j.ok){PCFG=j.config||{};try{localStorage.setItem('mc_cfg',JSON.stringify(PCFG))}catch(e){}if(route()==='planos')viewPlanos()}}).catch(()=>{})}
@@ -1955,8 +1957,8 @@ function carregaCfg(){api({acao:'config'}).then(j=>{if(j.ok){PCFG=j.config||{};t
 (function(){const p=plano();if(!p||!p.codigo)return;if(Date.now()-(p.checado||0)<3*864e5)return;
  api({acao:'codigo',codigo:p.codigo}).then(j=>{if(j.ok){p.validade=j.validade;p.checado=Date.now();localStorage.setItem('mc_plano',JSON.stringify(p))}else if(/cancelado|venceu|não encontrado/i.test(j.erro||'')){localStorage.removeItem('mc_plano');toast(j.erro);render()}}).catch(()=>{})})();
 const lockTag='<span class="lock">🔒</span>';
-const ofertaAtiva=()=>{const c=PCFG||{};if(!c.vitalicio)return false;if(!c.ofertaAte)return true;return Date.now()<=new Date(c.ofertaAte+'T23:59:59').getTime()};
-function viewPlanos(){const c=PCFG||{};const p=plano();
+const ofertaAtiva=()=>{const c=cfg();if(!c.vitalicio)return false;if(!c.ofertaAte)return true;return Date.now()<=new Date(c.ofertaAte+'T23:59:59').getTime()};
+function viewPlanos(){const c=cfg();const p=plano();
  const card=(k,emo,preco,sub,link,dest)=>`<div class="plano ${dest?'dest':''}">${dest?`<span class="selo">${dest}</span>`:''}<div class="pl-top"><span class="pl-emo">${emo}</span><div><b>${PLANO_NOME[k]}</b><span class="hint">${sub}</span></div></div><div class="pl-preco">${preco}</div>${link?`<a class="btn main wide" href="${esc(link)}" target="_blank" rel="noopener">Quero o ${PLANO_NOME[k].toLowerCase()}</a>`:`<span class="hint" style="text-align:center">Em breve</span>`}</div>`;
  app.innerHTML=`<div class="screen">
  <div class="hero"><div class="glyph">열</div><span class="eyebrow" style="color:inherit;opacity:.85">Meu Coreano completo</span><h1>${p?'Você já tem tudo liberado 🎉':'Libere o app inteiro'}</h1><p>${p?`Plano ${PLANO_NOME[p.plano]||''}${p.validade?' · válido até '+new Date(p.validade).toLocaleDateString('pt-BR'):' · para sempre'}`:'Todas as frases de dorama, todos os diálogos, a máquina de verbos, as partículas, a formalidade, os números e a escrita completa.'}</p></div>
@@ -1974,7 +1976,7 @@ function viewPlanos(){const c=PCFG||{};const p=plano();
 /* ---------- painel da dona (app.dayia.com.br/coreano/#painel) ---------- */
 let PN={senha:sessionStorage.getItem('mc_adm')||'',lista:[],q:'',ult:null};
 async function adm(op,extra){return api(Object.assign({acao:'admin',op,senha:PN.senha},extra||{}))}
-function viewPainel(){
+function viewPainel(){PCFG=Object.assign({},cfg(),PCFG||{});
  if(!PN.senha){app.innerHTML=`<div class="screen"><div><h1>Painel do Meu Coreano</h1><p class="hint">Área só da dona do app.</p></div><div class="panel"><input class="field" type="password" id="aS" placeholder="Senha do painel" autocomplete="current-password"><button class="btn main wide" id="aE">Entrar</button><p class="fb" id="aFb"></p></div></div>`;
   $('#aE').onclick=async()=>{PN.senha=$('#aS').value;const j=await adm('entrar').catch(()=>({ok:false,erro:'Sem internet'}));if(j.ok){sessionStorage.setItem('mc_adm',PN.senha);viewPainel();carregaLista()}else{PN.senha='';$('#aFb').textContent=j.erro;$('#aFb').className='fb bad'}};return}
  const c=PCFG||{};const q=PN.q.trim().toLowerCase();const lst=PN.lista.filter(x=>!q||(x.codigo+' '+x.nome+' '+x.contato+' '+x.plano).toLowerCase().includes(q));

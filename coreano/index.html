@@ -517,7 +517,13 @@ let lastTap={t:'',at:0};
 function sayTap(t,el){const n=norm(t),now=Date.now(),dbl=lastTap.t===n&&now-lastTap.at<800;lastTap={t:n,at:dbl?0:now};say(t,el,!!st.slow||dbl)}
 function renderSlow(){const b=$('#slowBtn');if(b)b.setAttribute('aria-pressed',st.slow?'true':'false')}
 $('#slowBtn').onclick=()=>{st.slow=!st.slow;save();renderSlow();toast(st.slow?'🐢 Modo devagar ligado':'Voz no ritmo normal')};
-function say(t,el,slow){if(!GS||!t)return;t=norm(t);const k=slow?t+'|lento':t;
+/* letras e sílabas soltas: a voz do celular (coreana) fala o som exato; a voz da internet erra sílaba sozinha */
+const JCON='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',JVOG='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+const jamoSil=t=>[...t].map(c=>{const i=JCON.indexOf(c);if(i>=0)return String.fromCharCode(0xAC00+i*588);const v=JVOG.indexOf(c);if(v>=0)return String.fromCharCode(0xAC00+11*588+v*28);return c}).join('');
+let VOZKO=null;function vozKo(){if(!('speechSynthesis' in window))return null;if(VOZKO)return VOZKO;const vs=speechSynthesis.getVoices().filter(v=>/^ko/i.test(v.lang));VOZKO=vs.find(v=>/google|yuna|heami|sun-?hi|natural/i.test(v.name))||vs[0]||null;return VOZKO}
+try{if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{VOZKO=null;vozKo()}}}catch(e){}
+function falaCurta(t,el,slow){const v=vozKo();if(!v)return false;try{if(curAudio){curAudio.onpause=null;curAudio.pause()}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=slow?0.6:0.8;if(el){el.classList.add('on');u.onend=u.onerror=()=>el.classList.remove('on')}speechSynthesis.speak(u);return true}catch(e){return false}}
+function say(t,el,slow){if(!GS||!t)return;t=norm(t);if(/^[ㄱ-ㅣ가-힣]{1,2}$/.test(t)){t=jamoSil(t);if(falaCurta(t,el,slow))return}const k=slow?t+'|lento':t;
  const play=b=>{try{if(curAudio){curAudio.onpause=null;curAudio.pause()}if(curEl)curEl.classList.remove('on');const a=new Audio();a.preload='auto';a.src=audUrl(k,b);curAudio=a;curEl=el||null;if(el)el.classList.add('on');const off=()=>{if(el)el.classList.remove('on')};a.onended=off;a.onpause=off;a.onerror=off;const go=()=>{a.currentTime=0;a.play().catch(off)};if(a.readyState>=3)go();else a.addEventListener('canplaythrough',go,{once:true});a.load()}catch(e){}};
  const c=audGet(k);if(c)return play(c);
  if(el)el.classList.add('loading');

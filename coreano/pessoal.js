@@ -1274,6 +1274,10 @@ function markNum(q,pick){app.querySelectorAll('[data-o]').forEach(b=>{const o=b.
 
 /* ================= Escrita à mão ================= */
 const WR={set:'cons',i:0,font:'mao',hide:false,sub:0,ws:[],modo:'tudo'};
+const PEN=(()=>{try{return Object.assign({tipo:'fina',cor:'ink'},JSON.parse(localStorage.getItem('mc_pen')||'{}'))}catch(e){return{tipo:'fina',cor:'ink'}}})();
+const PENS={fina:['✒️ Fina',0.3],caneta:['🖊️ Caneta',0.7],pincel:['🖌️ Pincel',1],grossa:['🖍️ Grossa',1.25]};
+const PCORES={ink:'',azul:'#1867c0',verm:'#d62839',verde:'#2f7d00'};
+const salvaPen=()=>{try{localStorage.setItem('mc_pen',JSON.stringify(PEN))}catch(e){}};
 function wrLines(t,max){max=max||8;const out=[];let cur='';t.split(' ').forEach(w=>{while([...w].length>max){if(cur){out.push(cur);cur=''}out.push([...w].slice(0,max).join(''));w=[...w].slice(max).join('')}const c=cur?cur+' '+w:w;if([...c].length<=max)cur=c;else{out.push(cur);cur=w}});if(cur)out.push(cur);return out}
 const wrReset=()=>{WR.sub=0;WR.ws=[]};
 const WRSETS={cons:['Consoantes','ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㄲㄸㅃㅆㅉ'.split('')],vog:['Vogais','ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣㅐㅔㅒㅖㅘㅙㅚㅝㅞㅟㅢ'.split('')]};
@@ -1327,6 +1331,7 @@ function viewWr(){st.wr=st.wr||{};st.wrm=st.wrm||{};const it=wrItem(),L=WRSETS[W
  <div class="panel" id="wPanel" style="padding:12px 14px"><div class="row" style="align-items:center;gap:10px;flex-wrap:wrap"><span class="ko" id="wKo" style="font-size:${chars.length>8?22:28}px">${head()}</span>${snd(it)}<span id="wHand" style="font-family:${WR.font==='cur'?"'Nanum Brush Script'":"'Nanum Pen Script'"},cursive;font-size:${chars.length>6?32:46}px;line-height:1;padding:0 4px;border-left:2px solid var(--line);padding-left:12px">${DT&&!allDone?'':esc(it)}</span></div>
  <div class="hint" style="font-size:13px;margin:2px 0 8px">${DT?`🎧 Ouça (toque no 🎤), veja o significado e escreva de memória, ${full?'tudo junto no quadro.':'uma sílaba por vez.'}${mean?' <b>'+esc(mean)+'</b>':''}<br>Fixadas: ${fx} de ${L.length} · cada uma fixa com 2 vezes ⭐⭐⭐${(st.wrm[it]||0)===1?' · esta já tem 1/2':''}`:`${wctx&&wctx.g?'🧩 <b>'+wctx.g+'</b> · '+(wctx.k+1)+' de '+wctx.n+'<br>':''}✍️ à direita: letra à mão · ${mean?esc(mean)+' · ':''}${WR.i+1} de ${L.length} · ⭐⭐⭐ em ${done}`}</div>
  ${multi?`<div class="seg" style="margin-bottom:8px"><button data-wm="tudo" class="${full?'on':''}">📝 Tudo junto</button><button data-wm="sil" class="${full?'':'on'}">🔠 Sílaba por sílaba</button></div>`+(full?`<div style="text-align:center;font-size:14px;margin-bottom:6px"><b>Escreva a ${syl.length>3?'frase inteira':'palavra inteira'}</b> no quadro, como no caderno${WL.length>1?' (em '+WL.length+' linhas)':''}</div>`:`<div style="text-align:center;font-size:14px;margin-bottom:6px"><b>Sílaba ${WR.sub+1} de ${syl.length}</b>${hid?'':` · <span class="ko" style="font-size:18px">${esc(g)}</span>`} · escreva só ela no quadro</div>`):''}<div style="position:relative;${full?`width:100%;aspect-ratio:${WC}/${(WL.length*1.15).toFixed(2)};max-height:62vh`:'width:min(100%,38vh,320px);aspect-ratio:1'};margin:0 auto;border:1.5px dashed var(--line);border-radius:16px;background:var(--surface);touch-action:none"><canvas id="wG" style="position:absolute;inset:0;width:100%;height:100%"></canvas><canvas id="wC" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas></div>
+ <div class="penbar">${Object.entries(PENS).map(([k,v])=>`<button class="pick ${PEN.tipo===k?'on':''}" data-pen="${k}">${v[0]}</button>`).join('')}<span class="pencores">${Object.keys(PCORES).map(k=>`<button class="pcor ${PEN.cor===k?'on':''}" data-pcor="${k}" aria-label="cor" style="background:${PCORES[k]||'var(--ink)'}"></button>`).join('')}</span><button class="pick" id="wUndo" aria-label="Desfazer">↶ Desfazer</button></div>
  <p id="wFb" class="hint" style="text-align:center;min-height:20px;margin:6px 0"></p>
  <div class="row" style="gap:6px;justify-content:center;flex-wrap:nowrap"><button class="btn" id="wPrev" style="padding:10px 14px" aria-label="Anterior">‹</button><button class="btn" id="wClr" style="padding:10px 12px">Limpar</button><button class="btn main" id="wChk" style="padding:10px 14px">Verificar</button><button class="btn" id="wNext" style="padding:10px 14px" aria-label="Próxima">›</button></div>
  <div class="row" style="gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px"><button class="pick ${WR.font==='mao'?'on':''}" data-wf="mao" style="padding:6px 10px;font-size:13px">✍️ À mão</button><button class="pick ${WR.font==='cur'?'on':''}" data-wf="cur" style="padding:6px 10px;font-size:13px">🖌️ Cursiva</button><button class="pick ${WR.font==='forma'?'on':''}" data-wf="forma" style="padding:6px 10px;font-size:13px">🔤 De forma</button>${DT?'':`<button class="pick ${WR.hide?'on':''}" id="wHide" style="padding:6px 10px;font-size:13px">🙈 De memória</button>`}</div>
@@ -1341,25 +1346,40 @@ function viewWr(){st.wr=st.wr||{};st.wrm=st.wrm||{};const it=wrItem(),L=WRSETS[W
   if(alpha>0){gx.fillStyle=`rgba(120,120,140,${alpha})`;gx.font=`${fontPx()}px ${wrFont()}`;gx.textAlign='center';gx.textBaseline='middle';putT(gx,true,false)}};
  const fl=document.fonts&&document.fonts.load?document.fonts.load(`80px ${wrFont()}`,g):Promise.resolve();fl.then(()=>drawGuide(WR.hide||hid?0:.28)).catch(()=>drawGuide(WR.hide||hid?0:.28));
  let drawing=false,inked=false;cx.lineCap='round';cx.lineJoin='round';
- const pt=e=>{const r=C.getBoundingClientRect();return[(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]};
- C.onpointerdown=e=>{e.preventDefault();C.setPointerCapture(e.pointerId);drawing=true;inked=true;const[x,y]=pt(e);cx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--ink')||'#222';cx.lineWidth=full?Math.max(4,rowH()/16):Math.max(6,W()/38);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.1,y+.1);cx.stroke()};
- C.onpointermove=e=>{if(!drawing)return;e.preventDefault();const[x,y]=pt(e);cx.lineTo(x,y);cx.stroke()};
- C.onpointerup=C.onpointercancel=()=>{drawing=false};
+ const baseW=()=>full?Math.max(4,rowH()/16):Math.max(6,W()/38);
+ const strokes=[];let cur=null,penId=null;
+ const pt=e=>{const r=C.getBoundingClientRect();return[(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr,e.pressure&&e.pointerType==='pen'?e.pressure:0.5,e.timeStamp||performance.now()]};
+ const corTinta=()=>PCORES[PEN.cor]||(getComputedStyle(document.body).getPropertyValue('--ink').trim()||'#222');
+ const larg=(s,p,q)=>{const w=Math.max(1.4*dpr,baseW()*PENS[s.tipo][1]);if(s.tipo==='pincel'){const v=q?Math.hypot(p[0]-q[0],p[1]-q[1])/Math.max(1,p[3]-q[3]):0;const pr=p[2]?0.55+p[2]*0.9:1;return Math.max(1.2*dpr,w*pr*Math.max(0.35,1.25-v*0.35))}if(s.tipo==='fina'||s.tipo==='caneta')return w*(p[2]&&p[2]!==0.5?0.75+p[2]*0.5:1);return w};
+ const seg=(s,i)=>{const P=s.pts,p=P[i],q=P[i-1];cx.strokeStyle=s.cor;cx.fillStyle=s.cor;
+  if(!q){cx.beginPath();cx.arc(p[0],p[1],larg(s,p)/2,0,7);cx.fill();return}
+  const w=larg(s,p,q);s.lw=s.lw==null?w:s.lw*0.6+w*0.4;cx.lineWidth=s.lw;const r=P[i-2];
+  cx.beginPath();if(r){const m1=[(r[0]+q[0])/2,(r[1]+q[1])/2],m2=[(q[0]+p[0])/2,(q[1]+p[1])/2];cx.moveTo(m1[0],m1[1]);cx.quadraticCurveTo(q[0],q[1],m2[0],m2[1])}else{cx.moveTo(q[0],q[1]);cx.lineTo((q[0]+p[0])/2,(q[1]+p[1])/2)}cx.stroke()};
+ const fim=s=>{const P=s.pts;if(P.length<2)return;const p=P[P.length-1],q=P[P.length-2];cx.strokeStyle=s.cor;cx.lineWidth=s.lw||larg(s,p);cx.beginPath();cx.moveTo((q[0]+p[0])/2,(q[1]+p[1])/2);cx.lineTo(p[0],p[1]);cx.stroke()};
+ const redesenha=()=>{cx.clearRect(0,0,W(),H());strokes.forEach(s=>{s.lw=null;s.pts.forEach((_,i)=>seg(s,i));fim(s)})};
+ C.onpointerdown=e=>{if(e.pointerType==='pen')WR.temCaneta=true;if(WR.temCaneta&&e.pointerType==='touch')return;if(drawing)return;e.preventDefault();C.setPointerCapture(e.pointerId);penId=e.pointerId;drawing=true;inked=true;cur={tipo:PEN.tipo,cor:corTinta(),pts:[pt(e)],lw:null};strokes.push(cur);seg(cur,0)};
+ C.onpointermove=e=>{if(!drawing||e.pointerId!==penId)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];(evs.length?evs:[e]).forEach(ev=>{const p=pt(ev),q=cur.pts[cur.pts.length-1];if(Math.hypot(p[0]-q[0],p[1]-q[1])<0.8*dpr)return;cur.pts.push(p);seg(cur,cur.pts.length-1)})};
+ C.onpointerup=C.onpointercancel=e=>{if(e&&e.pointerId!==penId)return;if(drawing&&cur)fim(cur);drawing=false;cur=null};
+ /* para conferir, o traço é redesenhado com espessura padrão: caneta fina não perde ponto */
+ const quadroNota=()=>{const c=document.createElement('canvas');c.width=W();c.height=H();const g=c.getContext('2d');g.lineCap='round';g.lineJoin='round';g.strokeStyle='#000';g.lineWidth=baseW();strokes.forEach(s=>{g.beginPath();s.pts.forEach((p,i)=>{if(!i){g.moveTo(p[0],p[1]);g.lineTo(p[0]+.1,p[1]+.1)}else g.lineTo(p[0],p[1])});g.stroke()});return c};
+ app.querySelectorAll('[data-pen]').forEach(b=>b.onclick=()=>{PEN.tipo=b.dataset.pen;salvaPen();app.querySelectorAll('[data-pen]').forEach(x=>x.classList.toggle('on',x===b))});
+ app.querySelectorAll('[data-pcor]').forEach(b=>b.onclick=()=>{PEN.cor=b.dataset.pcor;salvaPen();app.querySelectorAll('[data-pcor]').forEach(x=>x.classList.toggle('on',x===b))});
+ $('#wUndo').onclick=()=>{strokes.pop();redesenha();inked=strokes.length>0;$('#wFb').textContent=''};
  const score=()=>{const w=W(),h=H(),off=document.createElement('canvas');off.width=w;off.height=h;const o=off.getContext('2d');
   o.font=`${fontPx()}px ${wrFont()}`;o.textAlign='center';o.textBaseline='middle';o.fillStyle='#000';putT(o,true,false);const gd=o.getImageData(0,0,w,h).data;
   /* não importa onde nem de que tamanho a pessoa escreveu: o desenho é encaixado em cima do modelo antes de comparar */
-  const ud0=cx.getImageData(0,0,w,h).data;const un=document.createElement('canvas');un.width=w;un.height=h;const ux=un.getContext('2d');
+  const SC=quadroNota(),ud0=SC.getContext('2d').getImageData(0,0,w,h).data;const un=document.createElement('canvas');un.width=w;un.height=h;const ux=un.getContext('2d');
   const bands=full?WL.length:1,bh=h/bands,caixa=(d,y0,y1)=>{let x0=w,x1=-1,ya=h,yb=-1;for(let y=Math.floor(y0);y<Math.min(h,y1);y+=2)for(let x=0;x<w;x+=2){if(d[(y*w+x)*4+3]>100){if(x<x0)x0=x;if(x>x1)x1=x;if(y<ya)ya=y;if(y>yb)yb=y}}return x1<0?null:{x:x0,y:ya,w:Math.max(2,x1-x0),h:Math.max(2,yb-ya)}};
   for(let k=0;k<bands;k++){const y0=full?k*bh:0,y1=full?(k+1)*bh:h;const gb=caixa(gd,y0,y1),ub=caixa(ud0,y0,y1);if(!gb||!ub)continue;
    let sx=gb.w/ub.w,sy=gb.h/ub.h;const r=sx/sy;if(r>1.8||r<1/1.8){const m=Math.sqrt(sx*sy);sx=Math.min(sx,m*1.8);sy=Math.min(sy,m*1.8)}
-   const dw=ub.w*sx,dh=ub.h*sy,dx=gb.x+gb.w/2-dw/2,dy=gb.y+gb.h/2-dh/2;ux.drawImage(C,ub.x,ub.y,ub.w,ub.h,dx,dy,dw,dh)}
+   const dw=ub.w*sx,dh=ub.h*sy,dx=gb.x+gb.w/2-dw/2,dy=gb.y+gb.h/2-dh/2;ux.drawImage(SC,ub.x,ub.y,ub.w,ub.h,dx,dy,dw,dh)}
   const lw=full?Math.max(10,rowH()/7):Math.max(14,w/12);
   o.clearRect(0,0,w,h);o.lineWidth=lw;o.strokeStyle='#000';putT(o,true,true);const gdil=o.getImageData(0,0,w,h).data;
   const ud=ux.getImageData(0,0,w,h).data;
   o.clearRect(0,0,w,h);o.filter=`blur(${full?Math.max(5,rowH()/18):Math.max(7,w/28)}px)`;o.drawImage(un,0,0);o.filter='none';const udil=o.getImageData(0,0,w,h).data;
   let gt=0,gc=0,u=0,uin=0;for(let i=3;i<gd.length;i+=16){if(gd[i]>100){gt++;if(udil[i]>12)gc++}if(ud[i]>100){u++;if(gdil[i]>12)uin++}}
   const cov=gt?gc/gt:0,prec=u?uin/u:0;return Math.round(Math.min(cov,prec)*100)};
- $('#wClr').onclick=()=>{cx.clearRect(0,0,W(),H());inked=false;$('#wFb').textContent='';drawGuide(WR.hide||hid?0:.28)};
+ $('#wClr').onclick=()=>{cx.clearRect(0,0,W(),H());strokes.length=0;inked=false;$('#wFb').textContent='';drawGuide(WR.hide||hid?0:.28)};
  $('#wChk').onclick=()=>{if(!inked){$('#wFb').textContent='Escreva primeiro com o dedo no quadro.';return}const sc=score();window.__wrSc=sc;const stars=sc>=72?3:sc>=52?2:1;if(full)syl.forEach((c,k)=>WR.ws[k]=stars);else WR.ws[multi?WR.sub:0]=stars;
   const done=syl.every((c,k)=>WR.ws[k]!==undefined);let msg=`<b>${'⭐'.repeat(stars)}</b> ${stars===3?'Ficou ótimo!':stars===2?'Quase! Confira se não sobrou nem faltou nenhum tracinho.':'Boa tentativa! Olhe o modelo e confira se não faltou nenhum tracinho.'}`;
   if(multi&&!full&&!done)msg+=' Toque em › para a próxima sílaba.';
@@ -1643,6 +1663,8 @@ function viewPron(){if(!PR.atual)prNovo();const it=PR.atual,r=PR.res;
 (function(){const s=document.createElement('style');s.textContent='.pr-card{gap:12px;align-items:stretch}.pr-ko{font-family:"Noto Sans KR",var(--ko);font-weight:500;font-size:46px;letter-spacing:.04em;line-height:1.3;text-align:center}.pr-ok{color:#2f7d00}.pr-bad{font-weight:500;text-decoration:underline 3px!important;text-underline-offset:10px}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pr-ok{color:#8be04e}}:root[data-theme="dark"] .pr-ok{color:#8be04e}.pr-bad{color:var(--bad);text-decoration:underline wavy} .pr-certo{box-shadow:0 0 0 3px var(--ok),0 14px 30px -14px rgba(15,159,122,.7)!important;animation:acerto .5s ease} .pr-mic{align-self:center;width:92px;height:92px;border-radius:50%;border:0;font-size:40px;cursor:pointer;background:var(--grad);color:#fff;box-shadow:0 14px 30px -12px rgba(140,70,220,.8);transition:transform .15s} .pr-mic:active{transform:scale(.94)}.pr-mic.on{animation:pulsa 1s ease-in-out infinite}@keyframes pulsa{50%{box-shadow:0 0 0 14px rgba(166,108,255,.25),0 14px 30px -12px rgba(140,70,220,.8)}}';document.head.appendChild(s)})();
 
 
+/* canetas */
+(function(){const st=document.createElement('style');st.textContent='.penbar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center;margin:8px 0 2px}.penbar .pick{font-size:13px;padding:6px 10px}.pencores{display:flex;gap:6px;padding:0 4px}.pcor{width:26px;height:26px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:0}.pcor.on{box-shadow:0 0 0 3px var(--azul,#1cb0f6)}';document.head.appendChild(st)})();
 /* ================= Sons e comemoração (sons criados pelo próprio app) ================= */
 const SFX={ctx:null,on:(()=>{try{return localStorage.getItem('mc_som')!=='0'}catch(e){return true}})()};
 function sfxCtx(){if(!SFX.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;SFX.ctx=new C()}if(SFX.ctx.state==='suspended')SFX.ctx.resume();return SFX.ctx}

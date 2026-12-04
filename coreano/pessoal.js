@@ -14,9 +14,12 @@ function save(){st.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(st)
 const AUD={},LSA='mcA5:',pend={},URLS={};let curAudio=null,curEl=null;
 function audUrl(t,b){if(URLS[t])return URLS[t];try{const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);URLS[t]=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}))}catch(e){URLS[t]='data:audio/mpeg;base64,'+b}return URLS[t]}
 const norm=t=>String(t).replace(/\s*\(.*?\)\s*/g,' ').trim();
-function audGet(t){if(AUD[t])return AUD[t];try{const v=localStorage.getItem(LSA+t);if(v){AUD[t]=v;return v}}catch(e){}return null}
-function audPut(t,b){AUD[t]=b;try{localStorage.setItem(LSA+t,b)}catch(e){try{Object.keys(localStorage).filter(k=>k.indexOf(LSA)===0).slice(0,40).forEach(k=>localStorage.removeItem(k));localStorage.setItem(LSA+t,b)}catch(e2){}}}
-function fetchAud(t,cb,slow){const k=slow?t+'|lento':t;if(pend[k]){pend[k].push(cb);return}pend[k]=[cb];
+/* frases que a voz lia errado: manda a escrita do jeito que se fala */
+const FALA_FIX={'밥 먹었어?':'밤 머거써?','밥 먹었어':'밤 머거써','밥 먹었어요?':'밤 머거써요?','밥 먹었습니까?':'밤 머걷씀니까?','먹었어?':'머거써?','먹었어':'머거써'};
+const FALA=t=>FALA_FIX[String(t).trim()]||t;
+function audGet(t){t=FALA(t);if(AUD[t])return AUD[t];try{const v=localStorage.getItem(LSA+t);if(v){AUD[t]=v;return v}}catch(e){}return null}
+function audPut(t,b){t=FALA(t);AUD[t]=b;try{localStorage.setItem(LSA+t,b)}catch(e){try{Object.keys(localStorage).filter(k=>k.indexOf(LSA)===0).slice(0,40).forEach(k=>localStorage.removeItem(k));localStorage.setItem(LSA+t,b)}catch(e2){}}}
+function fetchAud(t,cb,slow){t=FALA(t);const k=slow?t+'|lento':t;if(pend[k]){pend[k].push(cb);return}pend[k]=[cb];
  GS.withSuccessHandler(b=>{audPut(k,b);const c=pend[k];delete pend[k];c.forEach(f=>f&&f(b))}).withFailureHandler(()=>{if(!fetchAud._r)fetchAud._r={};if(!fetchAud._r[k]){fetchAud._r[k]=1;setTimeout(()=>{GS.withSuccessHandler(b=>{audPut(k,b);const c=pend[k]||[];delete pend[k];c.forEach(f=>f&&f(b))}).withFailureHandler(()=>{const c=pend[k]||[];delete pend[k];c.forEach(f=>f&&f(null))}).getAudio(t,!!slow)},2500);return}const c=pend[k];delete pend[k];c.forEach(f=>f&&f(null))}).getAudio(t,!!slow)}
 let lastTap={t:'',at:0};
 function sayTap(t,el){const n=norm(t),now=Date.now(),dbl=lastTap.t===n&&now-lastTap.at<800;lastTap={t:n,at:dbl?0:now};say(t,el,!!st.slow||dbl)}

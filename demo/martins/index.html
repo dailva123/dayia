@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Martins &amp; Martins Advocacia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Marcellus&family=Libre+Baskerville:ital@0;1&family=Montserrat:wght@300;400;500&family=Cinzel:wght@400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: discreto, sofisticado, limpo — "luxo silencioso" de um escritório de alto padrão.
+   IDEA: papel de carta timbrado: muito branco, filetes finos, um toque de ouro champanhe e arcos clássicos.
+   PICTURE: um grande arco claro com o emblema do escritório, como uma janela de um prédio clássico.
+   COLOUR and TYPE: branco quente, tinta escura e ouro champanhe; 4 paletas trocáveis. Bodoni Moda/Cormorant nos títulos, Jost no texto.
+   LAYOUT: menu, topo com arco, pilares, áreas, citação, sócias, atendimento, dúvidas, contato, personalização, rodapé. */
+:root{--card:#fff;--paper:#fffdf9;--tint:#f8f0e3;--tint2:#f1e3cc;--ink:#211d19;--mut:#655c52;--line:#eadcc6;--brand:#8a6424;--m1:#f6dfa6;--m2:#cfa24f;--m3:#9b6f22}
+:root[data-pal=marinho]{--brand:#173a7a;--tint:#eef3fb;--tint2:#dde7f6;--line:#d6e0ef}
+:root[data-pal=salvia]{--brand:#22634a;--tint:#eef6f1;--tint2:#dcede3;--line:#d3e5da}
+:root[data-pal=vinho]{--brand:#8c1f3c;--tint:#fbf0f2;--tint2:#f5dfe4;--line:#eed8dd}
+:root[data-pal=taupe]{--paper:#efe3d1;--tint:#e6d5bd;--tint2:#dbc6a8;--card:#f8f0e4;--ink:#2d241c;--mut:#5e4f40;--line:#d8c4a6;--brand:#7a4d22}
+select option{color:#222;background:#fff}
+:root[data-pal=equilibrio]{--paper:#f6eee2;--tint:#ecdfcb;--tint2:#e0ccad;--card:#fdf9f3;--ink:#1e1915;--mut:#574a3e;--line:#e2d1b6;--brand:#1f3a5f;--m1:#f8e1a8;--m2:#d4a347;--m3:#9c6d1a}
+:root[data-pal=equilibrio2]{--paper:#f3ece4;--tint:#e8dccf;--tint2:#dccab8;--card:#fbf7f2;--ink:#1e1916;--mut:#574b42;--line:#dfcfbf;--brand:#6b2a35;--m1:#f8e1a8;--m2:#d4a347;--m3:#9c6d1a}
+:root[data-pal=equilibrio3]{--paper:#eff1ec;--tint:#e1e6dc;--tint2:#d0d9c9;--card:#f8faf6;--ink:#1b211c;--mut:#4d574e;--line:#d2dacb;--brand:#22513d;--m1:#f8e1a8;--m2:#d4a347;--m3:#9c6d1a}
+
+:root[data-pal=d_marinho]{--paper:#1b2a40;--tint:#172437;--tint2:#131f30;--card:#223350;--ink:#f3efe6;--mut:#bcc4d0;--line:#33445f;--brand:#e6cf9f;--m1:#f6e3b8;--m2:#d6b072;--m3:#b68e4c}
+:root[data-pal=d_grafite]{--paper:#2d2c2a;--tint:#272624;--tint2:#21201e;--card:#363431;--ink:#f3eee6;--mut:#c2bbb0;--line:#46433e;--brand:#e3c891;--m1:#f6e3b8;--m2:#d6b072;--m3:#b68e4c}
+:root[data-pal=d_verde]{--paper:#1f3a2e;--tint:#1a3227;--tint2:#152a21;--card:#264638;--ink:#f1eee4;--mut:#bfcabf;--line:#33503f;--brand:#e3c891;--m1:#f6e3b8;--m2:#d6b072;--m3:#b68e4c}
+:root[data-pal=d_vinho]{--paper:#3a1c24;--tint:#32171f;--tint2:#2a131a;--card:#44222b;--ink:#f5ece6;--mut:#d3bdbd;--line:#57323b;--brand:#e8cb98;--m1:#f6e3b8;--m2:#d6b072;--m3:#b68e4c}
+:root[data-pal=d_cafe]{--paper:#2f241c;--tint:#291f18;--tint2:#231a14;--card:#3a2d23;--ink:#f4ede3;--mut:#cdbfae;--line:#4b3a2d;--brand:#e3c891;--m1:#f6e3b8;--m2:#d6b072;--m3:#b68e4c}
+
+:root[data-pal=fcinza]{--paper:#e4e5e7;--tint:#d9dbde;--tint2:#cdd0d4;--card:#f1f2f3;--ink:#1d2024;--mut:#50555c;--line:#c9ccd1;--brand:#3c434d}
+:root[data-pal=cinzaprata]{--paper:#e9eaec;--tint:#dfe1e4;--tint2:#d3d6da;--card:#f5f6f7;--ink:#1d2024;--mut:#50555c;--line:#cfd2d7;--brand:#3c434d;--m1:#eef1f4;--m2:#a3acb7;--m3:#5f6977}
+
+:root[data-pal=caramelo]{--paper:#ead9c2;--tint:#e0cbb0;--tint2:#d5bc9c;--card:#f4e9da;--ink:#2a2018;--mut:#5c4a39;--line:#d2bc9e;--brand:#7a4b1c}
+:root[data-pal=greige]{--paper:#e6e2dc;--tint:#dcd6ce;--tint2:#d0c9bf;--card:#f2efeb;--ink:#24211e;--mut:#57514a;--line:#cdc5ba;--brand:#5a4c3e}
+:root[data-pal=champmedio]{--paper:#efe3cf;--tint:#e6d6bb;--tint2:#dcc8a6;--card:#f8f0e2;--ink:#2a2219;--mut:#5d4e3c;--line:#dccaa9;--brand:#8a6116}
+:root[data-pal=roseantigo]{--paper:#ecdcd5;--tint:#e3cdc4;--tint2:#d8bdb2;--card:#f6ece8;--ink:#2c2020;--mut:#5f4b48;--line:#d9c0b6;--brand:#8e4a45;--m1:#f6d9c4;--m2:#cf9a7a;--m3:#a3684c}
+:root[data-pal=salviamedia]{--paper:#dfe6dc;--tint:#d3ddd0;--tint2:#c6d3c2;--card:#edf2eb;--ink:#1f2920;--mut:#4c5a4c;--line:#c3d0bf;--brand:#2e5e45}
+:root[data-pal=azulcinza]{--paper:#dde4ea;--tint:#d0d9e1;--tint2:#c3ced8;--card:#edf1f5;--ink:#1d2530;--mut:#4b5664;--line:#c3ced9;--brand:#2c4a6e}
+
+:root[data-tit=uma] h1 em,:root[data-tit=uma] h2 em,:root[data-tit=uma] .group strong{color:var(--tc,var(--ink))}
+:root[data-tit=reta] h1 em,:root[data-tit=reta] h2 em{color:var(--tc,var(--ink));font-family:"Cormorant Garamond",serif;font-style:normal;font-weight:500}:root[data-tit=reta] .group strong{color:var(--tc,var(--ink))}
+:root[data-pal=marfim]{--paper:#fffdf8;--tint:#f5f0e6;--tint2:#ebe3d4;--line:#e4dccd;--brand:#111111}
+:root[data-pal=prata]{--paper:#fbfbfc;--tint:#eff1f4;--tint2:#e1e5ea;--line:#dde1e6;--brand:#3e4652;--m1:#e9edf1;--m2:#99a3af;--m3:#5c6672}
+:root[data-pal=rosegold]{--paper:#fffaf8;--tint:#fbece7;--tint2:#f4dad1;--line:#f0d8cf;--brand:#a85e4c;--m1:#f9dccd;--m2:#d99a83;--m3:#a9644f}
+:root[data-pal=bronze]{--paper:#fdf9f4;--tint:#f4e9dc;--tint2:#ead8c3;--line:#e6d4bd;--brand:#7b4a1e;--m1:#ecc79a;--m2:#b57a3f;--m3:#80501f}
+:root[data-pal=lavanda]{--paper:#fcfbfe;--tint:#f2eff9;--tint2:#e5dff3;--line:#e2dcef;--brand:#5b4a8a}
+:root[data-pal=ceu]{--paper:#fbfdff;--tint:#edf4fb;--tint2:#dce9f6;--line:#d8e5f2;--brand:#2f6aa8}
+:root[data-pal=pessego]{--paper:#fffaf6;--tint:#fdeee3;--tint2:#f9dcc8;--line:#f2d9c6;--brand:#b8643a}
+:root[data-pal=terracota]{--paper:#fdf8f4;--tint:#f6e7dd;--tint2:#eed3c2;--line:#ead3c3;--brand:#9c4a2c}
+:root[data-pal=menta]{--paper:#fafdfb;--tint:#eaf6ef;--tint2:#d5eedf;--line:#d3e9dc;--brand:#1f7a55}
+:root[data-pal=mostarda]{--paper:#fffcf3;--tint:#fbf1d6;--tint2:#f5e3b1;--line:#efdfb2;--brand:#8f6a00}
+
+:root[data-pal=rose]{--paper:#fdf8f6;--tint:#f8e9e3;--tint2:#f1d7cd;--card:#fffbf9;--line:#efd9cf;--brand:#a0533e;--m1:#f6dcc0;--m2:#d6a274;--m3:#a8714a}
+:root[data-pal=cinza]{--paper:#f8f8f7;--tint:#ecedee;--tint2:#dcdee0;--card:#fff;--ink:#1d2024;--mut:#5b6068;--line:#d8dadd;--brand:#434b56}
+:root[data-pal=dourado]{--paper:#fffaf0;--tint:#f8e9c8;--tint2:#f0d9a6;--card:#fffdf6;--line:#ecd6a6;--brand:#946510;--m1:#fbe3a0;--m2:#d9a73e;--m3:#a2730f}
+:root[data-pal=agua]{--paper:#f8fbfa;--tint:#e8f3ef;--tint2:#d6eae3;--card:#fff;--line:#d3e5de;--brand:#2b6e5e}
+
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-variant-numeric:lining-nums;margin:0;background:var(--paper);color:var(--ink);font:300 16.5px/1.8 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--fh,"Cormorant Garamond"),Garamond,Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance;color:var(--tc,var(--ink))}
+h2{font-size:clamp(38px,4.6vw,58px)}h2 em,h1 em{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;color:var(--brand)}
+.band{padding:clamp(70px,9vw,140px) max(6vw,20px)}.wrap{max-width:1200px;margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:14px;font:400 12px Jost,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--m3);margin:0 0 24px}
+.eyebrow::before{content:"";width:36px;height:1px;background:var(--m2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 34px;font:400 12.5px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--brand);cursor:pointer;transition:background .35s,color .35s}
+.btn.solid{background:linear-gradient(135deg,color-mix(in srgb,var(--m2) 85%,#fff) 0%,var(--m2) 45%,var(--m3) 100%);color:#fff;border-color:var(--m2);text-shadow:0 1px 1px #0000001f;box-shadow:0 14px 30px -16px #9b7b4b80}.btn.solid:hover{filter:brightness(1.07)}
+.btn.ghost{background:var(--card);color:var(--ink);border-color:var(--m2)}.btn.ghost:hover{background:var(--tint)}
+.btn svg{width:17px;height:17px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--m2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1" spreadMethod="reflect"><stop offset="0" style="stop-color:var(--m1)"/><stop offset=".3" style="stop-color:var(--m2)"/><stop offset=".55" style="stop-color:var(--m3)"/><stop offset=".72" style="stop-color:#f3e4c4"/><stop offset="1" style="stop-color:var(--m2)"/><animateTransform attributeName="gradientTransform" type="translate" values="-.5 -.5;.5 .5;-.5 -.5" dur="9s" repeatCount="indefinite"/></linearGradient>
+ <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<style>
+.demo{background:var(--tint);color:var(--mut);text-align:center;font-size:12.5px;letter-spacing:.04em;padding:8px 16px;border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:40px;padding:14px max(6vw,20px);max-width:1320px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
+.brand .ic{width:50px;height:50px;flex:none}.brand .ic svg{width:100%;height:100%;display:block}
+.brand b{display:block;font:500 19px/1 var(--fh,"Cormorant Garamond"),serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.brand small{display:block;font:400 10.5px Jost,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--m3);margin-top:6px}
+.links{display:flex;gap:26px;margin-left:auto}.links a{white-space:nowrap;color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;position:relative}
+.links a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--m2);transition:right .35s}.links a:hover::after{right:0}
+.nav .btn{min-height:46px;padding:0 22px;white-space:nowrap;flex:none}
+@media(max-width:1280px){.links{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:820px){.nav .btn span{display:none}.nav .btn{padding:0 15px}}
+@media(max-width:540px){.brand small{display:none}.brand b{font-size:14px;letter-spacing:.12em}.nav .btn span{display:none}.nav .btn{padding:0 14px}}
+.float{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25a35a;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px #0003}.float svg{width:28px;height:28px}
+</style>
+<div class="demo">Demonstração feita pela DayIA · textos de exemplo e WhatsApp de teste</div>
+<nav class="nav"><div class="in">
+ <a class="brand" href="#topo"><span class="ic" id="navIc"></span><span><b id="navName">Martins &amp; Martins</b><small>Advocacia</small></span></a>
+ <div class="links"><a href="#areas">Atuação</a><a href="#escritorio">O escritório</a><a href="#como">Atendimento</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></div>
+ <a class="btn solid wa-link" href="#contato"><svg><use href="#wa"/></svg><span>Fale conosco</span></a>
+</div></nav>
+<a class="float wa-link" href="#contato" aria-label="Falar no WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<style>
+.hero{padding-top:clamp(50px,7vw,100px);padding-bottom:clamp(50px,7vw,100px);background:linear-gradient(180deg,var(--paper),var(--tint) 140%)}
+.hero .wrap:first-child{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(36px,6vw,96px);align-items:center}
+.hero h1{font-size:clamp(46px,5.8vw,82px);font-weight:400}
+.hero .lead{font-size:18px;color:var(--mut);max-width:31em;margin:30px 0 40px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 0 0;background:radial-gradient(120% 70% at 50% 0%,var(--card) 0%,var(--tint) 55%,var(--tint2) 100%);box-shadow:0 50px 80px -60px #0000004d;display:grid;place-items:center;padding:16% 14% 12%;overflow:hidden}
+.arch::before{content:"";position:absolute;inset:14px;border:1px solid color-mix(in srgb,var(--m2) 55%,transparent);border-radius:999px 999px 0 0;pointer-events:none}
+.arch::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--tint2) 70%,transparent));pointer-events:none}
+.arch .em{width:100%;position:relative;z-index:1}.arch .em svg{width:100%;height:auto;display:block}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--line)}
+.pillars div{padding:28px 28px 0 0}.pillars div+div{padding-left:28px;border-left:1px solid var(--line)}
+.pillars b{display:block;font:500 25px/1.2 "Cormorant Garamond",serif;margin-bottom:6px}.pillars span{color:var(--mut);font-size:15px}
+@media(max-width:880px){.hero .wrap:first-child{grid-template-columns:1fr}.arch{max-width:400px;width:100%;margin:0 auto}.pillars{grid-template-columns:1fr}.pillars div,.pillars div+div{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}}
+</style>
+<header class="hero band" id="topo"><div class="wrap">
+ <div>
+  <p class="eyebrow">Campinas · atendimento em todo o Brasil</p>
+  <h1>Advocacia trabalhista empresarial e <em>previdenciária</em></h1>
+  <p class="lead">Orientação jurídica discreta e precisa para empresas que querem prevenir riscos e para pessoas que buscam a aposentadoria correta. Atendimento conduzido diretamente pelas sócias.</p>
+  <div class="ctas"><a class="btn solid wa-link" data-msg="Olá! Gostaria de enviar documentos para avaliação." href="#contato">Enviar documentos para avaliação</a><a class="btn ghost" href="#areas">Conheça as áreas</a></div>
+ </div>
+ <div class="arch"><div class="em" id="heroEm" role="img" aria-label="Emblema do escritório"></div></div>
+</div>
+<div class="wrap"><div class="pillars"><div><b>Atendimento direto</b><span>Cada caso é conduzido pessoalmente por uma das sócias.</span></div><div><b>Sigilo absoluto</b><span>Discrição em cada conversa, documento e decisão.</span></div><div><b>Presencial e online</b><span>Reuniões no escritório ou por vídeo, em todo o Brasil.</span></div></div></div>
+</header>
+
+<style>
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(44px,5vw,70px)}
+.head p{color:var(--mut);font-size:17.5px;margin:0}
+.group{display:flex;align-items:baseline;gap:18px;margin:clamp(40px,5vw,64px) 0 26px}
+.group span{font:400 12px Jost;letter-spacing:.3em;text-transform:uppercase;color:var(--m3);white-space:nowrap}.group i{flex:1;height:1px;background:var(--line)}
+.group strong{font:italic 400 26px "Bodoni Moda",serif;color:var(--brand);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);padding:clamp(28px,3vw,40px);position:relative;transition:border-color .35s,transform .35s,box-shadow .35s}
+.card:hover{border-color:var(--m2);transform:translateY(-3px);box-shadow:0 30px 50px -40px #0000004d}
+.card .n{font:400 13px Jost;letter-spacing:.2em;color:var(--m3)}
+.card h3{font-size:30px;margin:14px 0 10px}.card p{margin:0 0 18px;color:var(--mut);font-size:15.5px}
+.card ul{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.card li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;font-size:15px}.card li::before{content:"";height:1px;background:var(--m2);margin-top:13px}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.head{grid-template-columns:1fr}}@media(max-width:640px){.cards{grid-template-columns:1fr}.group{flex-wrap:wrap}.group i{display:none}}
+</style>
+<section class="band" id="areas"><div class="wrap">
+ <div class="head"><div><p class="eyebrow">Atuação</p><h2>Duas especialidades, <em>um só padrão</em> de excelência</h2></div><p>Direito do Trabalho voltado às empresas e Direito Previdenciário voltado às pessoas. Áreas complementares, conduzidas com o mesmo rigor técnico.</p></div>
+ <div class="group"><strong>Para empresas</strong><i></i><span>Trabalhista empresarial</span></div><div class="cards" id="gEmp"></div>
+ <div class="group"><strong>Para pessoas</strong><i></i><span>Previdenciário</span></div><div class="cards" id="gPrev"></div>
+</div></section>
+
+<style>
+.quote{background:var(--tint);text-align:center}
+.quote blockquote{margin:0 auto;max-width:920px;font:italic 400 clamp(30px,3.8vw,50px)/1.3 "Cormorant Garamond",serif;color:var(--ink)}
+.quote .orn{width:120px;margin:0 auto 30px;display:block}.quote cite{display:block;margin-top:28px;font:400 12px Jost;font-style:normal;letter-spacing:.3em;text-transform:uppercase;color:var(--m3)}
+</style>
+<section class="band quote"><div class="wrap">
+ <svg class="orn" viewBox="0 0 120 20" aria-hidden="true"><path d="M0 10h48M72 10h48" stroke="url(#foil)" stroke-width="1"/><path d="M60 2l8 8-8 8-8-8z" fill="none" stroke="url(#foil)" stroke-width="1.2"/><circle cx="60" cy="10" r="2" fill="url(#foil)"/></svg>
+ <blockquote>“Cada cliente merece ser ouvido com atenção, orientado com clareza e acompanhado até o fim.”</blockquote>
+ <cite id="qName">Martins &amp; Martins Advocacia</cite>
+</div></section>
+
+<style>
+.esc .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,100px)}
+.esc p.t{color:var(--mut);font-size:17px;margin:0 0 18px}
+.socias{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:36px}
+.socia{border:1px solid var(--line);background:var(--card);padding:30px 26px;display:grid;gap:4px;justify-items:start}
+.socia .mono{width:64px;height:64px;margin-bottom:14px}.socia .mono svg{width:100%;height:100%}
+.socia b{font:500 25px/1.2 "Cormorant Garamond",serif}.socia span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--m3)}.socia p{margin:8px 0 0;color:var(--mut);font-size:15px}
+@media(max-width:880px){.esc .wrap{grid-template-columns:1fr}}@media(max-width:560px){.socias{grid-template-columns:1fr}}
+</style>
+<section class="band esc" id="escritorio"><div class="wrap">
+ <div><p class="eyebrow">O escritório</p><h2>Duas irmãs, <em>uma mesma</em> forma de advogar</h2></div>
+ <div>
+  <p class="t">O escritório nasceu da parceria entre duas irmãs que escolheram caminhos complementares no Direito: uma dedicada às empresas, com foco em prevenção e segurança nas relações de trabalho; a outra dedicada às pessoas, no planejamento da aposentadoria e nos pedidos junto ao INSS.</p>
+  <p class="t">Em comum, a convicção de que um bom atendimento jurídico é feito de escuta atenta, linguagem clara e acompanhamento de perto.</p>
+  <div class="socias">
+   <div class="socia"><div class="mono" data-ini="P"></div><b>Dra. Patricia Martins Palmeira</b><span>Sócia · OAB/SP a preencher</span><p>Área de atuação a definir.</p></div>
+   <div class="socia"><div class="mono" data-ini="S"></div><b>Dra. Stella Martins Palmeira</b><span>Sócia · OAB/SP a preencher</span><p>Área de atuação a definir.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.como{background:var(--tint)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.step{background:var(--paper);border-top:1px solid var(--m2);padding:30px 26px 32px}
+.step .n{font:400 13px Jost,sans-serif;letter-spacing:.3em;color:var(--m3)}.step .n::before{content:"PASSO ";}.step h3{font-size:25px;margin:18px 0 8px}.step p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:940px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="band como" id="como"><div class="wrap">
+ <div class="head"><div><p class="eyebrow">Atendimento</p><h2>Simples, <em>transparente</em> e próximo</h2></div><p>Do primeiro contato à solução, você sabe exatamente em que etapa o seu caso está.</p></div>
+ <div class="steps">
+  <div class="step"><div class="n">01</div><h3>Primeira conversa</h3><p>Você nos conta o seu caso pelo WhatsApp ou pelo formulário, com total sigilo.</p></div>
+  <div class="step"><div class="n">02</div><h3>Análise</h3><p>Estudamos os documentos: contratos, holerites, carteira de trabalho ou CNIS.</p></div>
+  <div class="step"><div class="n">03</div><h3>Orientação</h3><p>Apresentamos os caminhos possíveis, os prazos e os honorários, com clareza.</p></div>
+  <div class="step"><div class="n">04</div><h3>Acompanhamento</h3><p>Você recebe notícias de cada etapa, presencialmente ou online.</p></div>
+ </div>
+</div></section>
+
+<style>
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,100px)}
+details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font:500 24px/1.3 "Cormorant Garamond",serif;min-height:48px}
+summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--m3),var(--m3)) center/14px 1px no-repeat,linear-gradient(var(--m3),var(--m3)) center/1px 14px no-repeat;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}details p{margin:0 0 24px;color:var(--mut);max-width:40em}
+@media(max-width:880px){.faq .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band faq" id="duvidas"><div class="wrap">
+ <div><p class="eyebrow">Dúvidas frequentes</p><h2>Perguntas que <em>sempre</em> nos fazem</h2><p style="color:var(--mut);margin:22px 0 0">Respostas gerais. Cada caso é analisado individualmente.</p></div>
+ <div>
+  <details><summary>Vale a pena revisar minha aposentadoria?</summary><p>Pode valer. Erros de cálculo, períodos não considerados ou uma regra mais vantajosa podem mudar o valor do benefício. A análise dos documentos mostra se há o que revisar.</p></details>
+  <details><summary>Quais documentos preciso para a primeira análise?</summary><p>Para aposentadoria: documento com foto, carteira de trabalho e o extrato do CNIS, que pode ser baixado no Meu INSS. Para empresas: contratos, holerites e a notificação ou o processo recebido, se houver.</p></details>
+  <details><summary>Quanto tempo leva um processo previdenciário?</summary><p>Depende do caso e do caminho escolhido. Pedidos e recursos no INSS costumam ser mais rápidos; ações na Justiça podem levar mais tempo. Na primeira conversa explicamos os prazos do seu caso.</p></details>
+  <details><summary>A empresa pode contratar uma consultoria só para prevenção?</summary><p>Sim. A consultoria preventiva revisa rotinas de RH, contratos e políticas internas para reduzir riscos antes que virem processos.</p></details>
+  <details><summary>O atendimento pode ser totalmente online?</summary><p>Sim. Reuniões por vídeo, envio de documentos digitais e acompanhamento pelo WhatsApp, para clientes de qualquer cidade.</p></details>
+ </div>
+</div></section>
+
+<style>
+.ct{background:var(--tint)}.ct .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,100px);align-items:start}
+.ct p.t{color:var(--mut);font-size:17px;margin:22px 0 0}
+.info{margin-top:40px;display:grid}.info div{padding:18px 0;border-top:1px solid var(--line)}
+.info small{display:block;font:400 11.5px Jost;letter-spacing:.28em;text-transform:uppercase;color:var(--m3);margin-bottom:2px}.info span,.info a{font:400 18px/1.5 Jost,sans-serif;letter-spacing:.02em;font-variant-numeric:lining-nums;color:var(--ink);text-decoration:none}
+form{background:var(--card);border:1px solid var(--line);padding:clamp(26px,3.5vw,46px);display:grid;gap:22px;box-shadow:0 40px 70px -60px #00000059}
+form h3{font-size:30px}
+label{display:grid;gap:4px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--m3)}
+input,select,textarea{font:300 16.5px Jost,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;min-height:46px;width:100%;border-radius:0;letter-spacing:0;text-transform:none}
+textarea{min-height:90px;resize:vertical}input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--m2)}
+input::placeholder,textarea::placeholder{color:#b3aca3}
+form .btn{justify-self:start}#ok{display:none;font-size:15px;border-left:2px solid var(--m2);padding:6px 0 6px 14px}#ok a{color:var(--brand)}
+@media(max-width:880px){.ct .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band ct" id="contato"><div class="wrap">
+ <div><p class="eyebrow">Contato</p><h2>Agende uma <em>conversa</em></h2><p class="t">Conte brevemente o seu caso. Retornamos em até um dia útil, com total sigilo.</p>
+  <div class="info"><div><small>WhatsApp</small><a class="wa-link" href="#contato">(19) 99246-9619</a></div><div><small>Endereço</small><span>Campinas · SP (a definir)</span></div><div><small>Horário</small><span>Segunda a sexta, das 9h às 18h</span></div></div>
+ </div>
+ <form id="f" novalidate>
+  <h3>Fale com uma advogada</h3>
+  <label>Nome<input id="fn" autocomplete="name" placeholder="Seu nome completo"></label>
+  <label>Assunto<select id="fs"><option>Empresa: consultoria trabalhista</option><option>Empresa: reclamação trabalhista</option><option>Planejamento de aposentadoria</option><option>Benefício negado pelo INSS</option><option>Revisão de benefício</option><option>Outro assunto</option></select></label>
+  <label>Mensagem<textarea id="fm" placeholder="Conte um pouco sobre o seu caso"></textarea></label>
+  <button class="btn solid" type="submit"><svg><use href="#wa"/></svg>Enviar pelo WhatsApp</button>
+  <div id="ok" role="status"></div>
+ </form>
+</div></section>
+
+<style>
+.cfg .lg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}@media(max-width:900px){.cfg .lg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.cfg .lg{grid-template-columns:1fr}}
+.opt{background:var(--card);border:1px solid var(--line);padding:22px 18px 20px;display:grid;gap:12px;justify-items:center;text-align:center;cursor:pointer;font:inherit;color:inherit;transition:border-color .3s,box-shadow .3s}
+.opt.on{border-color:var(--m2);box-shadow:0 0 0 1px var(--m2),0 30px 50px -40px #0000004d}
+.opt .pv{width:100%;aspect-ratio:5/6;background:radial-gradient(120% 80% at 50% 0%,var(--card),var(--tint));display:grid;place-items:center;padding:10%}.opt .pv svg{width:100%;height:auto}
+.opt b{font:500 22px "Cormorant Garamond",serif}.opt span{color:var(--mut);font-size:14px;line-height:1.55}
+.pals{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.pal{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);padding:10px 18px 10px 12px;cursor:pointer;font:inherit;font-size:14.5px;color:var(--ink);min-height:48px}
+.pal.on{border-color:var(--m2);box-shadow:0 0 0 1px var(--m2)}.pal i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002;background:linear-gradient(135deg,var(--c) 50%,var(--cm,#cfa24f) 50%)}
+.namebox{margin-top:34px;max-width:460px}
+
+</style>
+<section class="band cfg" id="logos"><div class="wrap">
+ <div class="head"><div><p class="eyebrow">Para as sócias</p><h2>Escolha o <em>logo</em> e as cores</h2></div><p>Toque numa proposta de logo e numa paleta: o site inteiro muda na hora. Dá para testar outro nome também.</p></div>
+ <div class="lg" id="lgrid"></div>
+ <p class="eyebrow" style="margin:44px 0 0">Paletas de cores · ★ = meio-termo recomendado</p><div class="pals" id="pals" style="margin-top:18px"></div><p class="eyebrow" style="margin:36px 0 0">Fundos escuros (opcional)</p><div class="pals" id="palsd" style="margin-top:18px"></div>
+ <p class="eyebrow" style="margin:44px 0 0">Tipo de letra do nome e dos títulos</p><div class="pals" id="fhs" style="margin-top:18px"></div>
+ <p class="eyebrow" style="margin:44px 0 0">Letras dos títulos: estilo e cor</p><div class="pals" id="tits" style="margin-top:18px"></div><div class="pals" id="tcs" style="margin-top:14px"></div>
+ <div class="namebox"><label>Nome do escritório<input id="nm" value="Martins &amp; Martins" maxlength="32"></label></div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:56px max(6vw,20px) 40px}
+footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:24px 48px;align-items:center}
+footer .fl{width:190px}footer .fl svg{width:100%;height:auto;display:block}
+footer p{margin:0;color:var(--mut);font-size:14px}footer b{font-weight:500;color:var(--ink)}
+@media(max-width:780px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer><div class="wrap">
+ <div class="fl" id="ftLogo"></div>
+ <p>Direito do Trabalho Empresarial e Direito Previdenciário<br>Site em conformidade com o Código de Ética da OAB.</p>
+ <p>Site desenvolvido by <b>DayIA</b></p>
+</div></footer>
+
+<script>
+{
+const FONE='5519992469619';
+const wa=m=>'https://wa.me/'+FONE+'?text='+encodeURIComponent(m||'Olá! Gostaria de agendar uma conversa.');
+document.querySelectorAll('.wa-link').forEach(a=>{a.href=wa(a.dataset.msg);a.target='_blank';a.rel='noopener'});
+
+const EMP=[['Consultoria preventiva','Segurança nas rotinas antes que virem processos.',['Rotinas de RH e jornada','Banco de horas e políticas internas','Treinamento de gestores']],
+ ['Contratos e desligamentos','Cada etapa da relação de trabalho bem documentada.',['Admissão e home office','Terceirização','Rescisões e acordos']],
+ ['Defesa em reclamações','Condução completa do processo trabalhista.',['Análise de risco','Audiências e recursos','Cálculos conferidos']]];
+const PREV=[['Aposentadorias','A melhor regra e o melhor momento para o pedido.',['Planejamento previdenciário','Aposentadoria especial','Regras de transição']],
+ ['Revisão de benefícios','Conferência do valor e dos períodos considerados.',['Erros de cálculo','Períodos não computados','Valores retroativos']],
+ ['Benefícios e pensões','Acompanhamento junto ao INSS e na Justiça.',['Benefício negado','Auxílio por incapacidade','Pensão por morte e BPC/LOAS']]];
+const card=(a,k)=>`<article class="card"><span class="n">0${k+1}</span><h3>${a[0]}</h3><p>${a[1]}</p><ul>${a[2].map(x=>`<li>${x}</li>`).join('')}</ul></article>`;
+document.getElementById('gEmp').innerHTML=EMP.map(card).join('');document.getElementById('gPrev').innerHTML=PREV.map(card).join('');
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F=x=>(+x).toFixed(1);
+const parts=n=>{const p=n.split(/\s*(?:&|\be\b)\s*/i).filter(Boolean);return p.length>1?[p[0],p.slice(1).join(' ')]:[n]};
+const ini=n=>parts(n).map(w=>w.trim()[0]||'').join('').toUpperCase().slice(0,2)||'M';
+const G='fill="url(#foil)"',S='stroke="url(#foil)"',INK='style="fill:var(--ink)"';
+// raminho de louro delicado
+function sprig(x,y,ang,len,n,mir){let s=`<path d="M0 0Q${F(len*.5)} ${F(-len*.12)} ${len} 0" fill="none" ${S} stroke-width="1"/>`;
+ for(let k=1;k<=n;k++){const t=k/(n+.6),px=len*t,L=11*(1-.35*t),W=L*.28;
+  for(const sd of[-1,1])s+=`<path transform="translate(${F(px)} ${F(-len*.12*4*t*(1-t)*.5)}) rotate(${sd*-38-8})" d="M0 0C${F(L*.3)} ${F(-W)} ${F(L*.72)} ${F(-W)} ${F(L)} 0C${F(L*.72)} ${F(W)} ${F(L*.3)} ${F(W)} 0 0Z" ${G}/>`}
+ s+=`<path transform="translate(${len} 0)" d="M0 0C3 -3 7 -3 10 0C7 3 3 3 0 0Z" ${G}/>`;
+ return `<g transform="translate(${x} ${y}) ${mir?'scale(-1 1) ':''}rotate(${ang})">${s}</g>`}
+// MM entrelaçado desenhado à mão (contraste fino/grosso, estilo Bodoni)
+const mmLig=(cx,cy,h)=>{const w=h*.72,t=h*.022,T=h*.085,x0=cx-w,x1=cx+w,y0=cy-h/2,y1=cy+h/2,v1=cx-w/2,v2=cx+w/2;
+ const q=(ax,ay,bx,by,wd)=>{const dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy),nx=-dy/l*wd/2,ny=dx/l*wd/2;return `<path d="M${F(ax+nx)} ${F(ay+ny)}L${F(bx+nx)} ${F(by+ny)}L${F(bx-nx)} ${F(by-ny)}L${F(ax-nx)} ${F(ay-ny)}Z" ${G}/>`};
+ const ser=(x,y,wd)=>`<rect x="${F(x-wd/2)}" y="${F(y-.6)}" width="${F(wd)}" height="1.4" ${G}/>`;
+ return q(x0,y0,x0,y1,t*1.6)+q(x0,y0,v1,y1,T)+q(v1,y1,cx,y0,t*1.6)+q(cx,y0,cx,y1,T*.9)+q(x1,y0,x1,y1,t*1.6)+q(x1,y0,v2,y1,T)+q(v2,y1,cx,y0,t*1.6)
+  +ser(x0,y1,h*.2)+ser(x1,y1,h*.2)+ser(cx,y1,h*.24)+ser(x0-h*.03,y0,h*.14)+ser(x1+h*.03,y0,h*.14)};
+const word=(n,y)=>{const N=esc(n.toUpperCase()),fs=Math.min(23,250/(n.length*.86));
+ return `<text x="150" y="${y}" text-anchor="middle" font-weight="500" font-size="${F(fs)}" letter-spacing="${F(fs*.22)}" style="fill:var(--ink);font-family:var(--fh,'Cormorant Garamond')">${N}</text>
+ <rect x="84" y="${y+19.6}" width="44" height=".8" ${G}/><rect x="172" y="${y+19.6}" width="44" height=".8" ${G}/><path d="M150 ${y+15}l5 5-5 5-5-5z" ${G}/>
+ <text x="150" y="${y+46}" text-anchor="middle" font-family="Jost" font-weight="400" font-size="10.5" letter-spacing="6.5" ${INK} opacity=".75">ADVOCACIA</text>`};
+const amp=(x,y,fs)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Bodoni Moda" font-style="italic" font-size="${fs}" ${G}>&amp;</text>`;
+const beads=(cx,cy,r,n)=>{let s='';for(let k=0;k<n;k++){const a=k/n*Math.PI*2;s+=`<circle cx="${F(cx+r*Math.cos(a))}" cy="${F(cy+r*Math.sin(a))}" r=".9" ${G}/>`}return s};
+// balança da Justiça geométrica, simétrica e organizada (base 300x220)
+const balanca=()=>{const pan=x=>`<path d="M${x} 67L${x-27} 130M${x} 67L${x+27} 130" ${S} stroke-width="1.3" stroke-linecap="round"/><path d="M${x-30} 130H${x+30}A30 21 0 0 1 ${x-30} 130Z" ${G}/>`;
+ return `<g><path d="M150 18l7 7-7 7-7-7z" ${G}/>
+ <rect x="148.4" y="34" width="3.2" height="152" rx="1.6" ${G}/>
+ <rect x="64" y="62.4" width="172" height="3.2" rx="1.6" ${G}/>
+ <circle cx="150" cy="64" r="7.5" ${G}/><circle cx="66" cy="64" r="4" ${G}/><circle cx="234" cy="64" r="4" ${G}/>
+ ${pan(66)}${pan(234)}
+ <path d="M130 186H170L180 198H120Z" ${G}/><rect x="102" y="203.8" width="96" height="2.4" rx="1.2" ${G}/></g>`};
+// coroa de louros completa e delicada
+function wreath(cx,cy,R,n){const side=(mir)=>{let g='';const a0=100*Math.PI/180,a1=262*Math.PI/180;
+  g+=`<path d="M${F(cx+R*Math.cos(a0))} ${F(cy+R*Math.sin(a0))}A${R} ${R} 0 0 1 ${F(cx+R*Math.cos(a1))} ${F(cy+R*Math.sin(a1))}" fill="none" ${S} stroke-width="1.1" stroke-linecap="round"/>`;
+  for(let k=0;k<n;k++){const t=k/(n-1),a=a0+(a1-a0)*t,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),dir=Math.atan2(Math.cos(a),-Math.sin(a))*180/Math.PI,L=R*.2*(1-.45*t),W=L*.27;
+   for(const sd of[-1,1]){const rot=dir+sd*40;g+=`<path transform="translate(${F(x)} ${F(y)}) rotate(${F(rot)})" d="M0 0C${F(L*.3)} ${F(-W)} ${F(L*.72)} ${F(-W)} ${F(L)} 0C${F(L*.72)} ${F(W)} ${F(L*.3)} ${F(W)} 0 0Z" ${G}/>`}
+   }
+  const ex=cx+R*Math.cos(a1),ey=cy+R*Math.sin(a1),dir=Math.atan2(Math.cos(a1),-Math.sin(a1))*180/Math.PI,L=R*.13;
+  g+=`<path transform="translate(${F(ex)} ${F(ey)}) rotate(${F(dir)})" d="M0 0C${F(L*.3)} ${F(-L*.26)} ${F(L*.72)} ${F(-L*.26)} ${F(L)} 0C${F(L*.72)} ${F(L*.26)} ${F(L*.3)} ${F(L*.26)} 0 0Z" ${G}/>`;
+  return mir?`<g transform="translate(${2*cx} 0) scale(-1 1)">${g}</g>`:g};
+ const by=cy+R*Math.sin(100*Math.PI/180);
+ return side(false)+side(true)+`<path d="M${cx} ${F(by-5)}l5 5-5 5-5-5z" ${G}/>`}
+const swash=(y)=>`<rect x="84" y="${y-.4}" width="52" height=".8" ${G}/><rect x="164" y="${y-.4}" width="52" height=".8" ${G}/><path d="M150 ${y-5}l5 5-5 5-5-5z" ${G}/>`;
+const scriptMM=(i,cx,cy,fs)=>{const a=esc(i[0]||'M'),b=esc(i[1]||'');return `<text x="${cx}" y="${cy}" text-anchor="middle" font-family="Pinyon Script" font-size="${fs}" ${G}>${a}${b?`<tspan font-family="Bodoni Moda" font-style="italic" font-size="${F(fs*.38)}" dx="${F(fs*.04)}" dy="${F(-fs*.06)}">&amp;</tspan><tspan dx="${F(fs*.04)}" dy="${F(fs*.06)}">${b}</tspan>`:''}</text>`};
+const crestFull=(i,n)=>{const N=esc(n.toUpperCase()),fs=Math.min(22,250/(n.length*.9));return `<svg viewBox="0 0 300 340">
+ ${wreath(150,118,96,13)}
+ <circle cx="150" cy="118" r="62" fill="none" ${S} stroke-width="1.3"/><circle cx="150" cy="118" r="57" fill="none" ${S} stroke-width=".45"/>${beads(150,118,52,64)}
+ ${scriptMM(i,150,138,58)}
+ 
+ <text x="150" y="262" text-anchor="middle" font-weight="500" font-size="${F(fs)}" letter-spacing="${F(fs*.24)}" style="fill:var(--ink);font-family:var(--fh,'Cinzel')">${N}</text>
+ ${swash(284)}
+ <text x="150" y="314" text-anchor="middle" font-family="Cinzel" font-size="11" letter-spacing="7" ${INK} opacity=".75">ADVOCACIA</text></svg>`};
+// frontão clássico com duas colunas (as duas sócias)
+const templo=(i,showIni)=>{let d='';for(let x=60;x<=236;x+=8)d+=`<rect x="${x}" y="99" width="4.2" height="4.6" ${G}/>`;
+ const col=x=>`<rect x="${x-18}" y="110" width="36" height="4" ${G}/><circle cx="${x-13}" cy="119" r="4.2" fill="none" ${S} stroke-width="1.6"/><circle cx="${x+13}" cy="119" r="4.2" fill="none" ${S} stroke-width="1.6"/><path d="M${x-13} 115h26v6h-26z" ${G}/>
+  <path d="M${x-10} 125h20l-1.6 71h-16.8z" ${G}/>${[-5,-1.7,1.7,5].map(o=>`<path d="M${x+o} 128V193" stroke="#fff" stroke-opacity=".42" stroke-width=".7"/>`).join('')}
+  <rect x="${x-13}" y="196" width="26" height="4" rx="2" ${G}/><rect x="${x-16}" y="200.5" width="32" height="4" ${G}/>`;
+ return `<g><path d="M58 92L150 33L242 92Z" fill="none" ${S} stroke-width="2.4" stroke-linejoin="round"/><path d="M80 87.5L150 44.5L220 87.5Z" fill="none" ${S} stroke-width=".6"/>
+ <circle cx="150" cy="71" r="7" fill="none" ${S} stroke-width=".9"/><circle cx="150" cy="71" r="2.2" ${G}/>
+ <path d="M150 22l5 6-5 6-5-6zM58 84l4 4-4 4-4-4zM242 84l4 4-4 4-4-4z" ${G}/>
+ <rect x="52" y="92.5" width="196" height="5" ${G}/>${d}<rect x="56" y="105" width="188" height="2.4" ${G}/>
+ ${col(96)}${col(204)}
+ ${showIni?`<text x="150" y="172" text-anchor="middle" font-family="Cinzel" font-weight="500" font-size="${i.length>1?28:38}" ${G}>${esc(i[0])}${i[1]?`<tspan font-family="Bodoni Moda" font-style="italic" font-size="20" dx="1" dy="-2">&amp;</tspan><tspan dx="1" dy="2">${esc(i[1])}</tspan>`:''}</text>`:''}
+ <rect x="58" y="206" width="184" height="4" ${G}/><rect x="48" y="212" width="204" height="4" ${G}/><rect x="38" y="218" width="224" height="4.5" ${G}/></g>`};
+// medalhão gravado (raios finos como uma moeda/joia), sem folhas
+const rays=(cx,cy,r1,r2,n)=>{let d='';for(let k=0;k<n;k++){const a=k/n*Math.PI*2,c=Math.cos(a),s2=Math.sin(a);d+=`M${F(cx+r1*c)} ${F(cy+r1*s2)}L${F(cx+r2*c)} ${F(cy+r2*s2)}`}return `<path d="${d}" ${S} stroke-width=".55"/>`};
+const medalhao=(i,cx,cy,R,fs)=>`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" ${S} stroke-width="1.6"/><circle cx="${cx}" cy="${cy}" r="${F(R*.95)}" fill="none" ${S} stroke-width=".5"/>${rays(cx,cy,R*.8,R*.92,120)}<circle cx="${cx}" cy="${cy}" r="${F(R*.77)}" fill="none" ${S} stroke-width="1.1"/><circle cx="${cx}" cy="${cy}" r="${F(R*.72)}" fill="none" ${S} stroke-width=".45"/>${[0,90,180,270].map(a=>{const r=a*Math.PI/180,x=cx+R*.86*Math.cos(r),y=cy+R*.86*Math.sin(r);return `<circle cx="${F(x)}" cy="${F(y)}" r="${F(R*.05)}" style="fill:var(--paper)"/><path d="M${F(x)} ${F(y-R*.04)}l${F(R*.04)} ${F(R*.04)}-${F(R*.04)} ${F(R*.04)}-${F(R*.04)}-${F(R*.04)}z" ${G}/>`}).join('')}${scriptMM(i,cx,cy+fs*.28,fs)}`;
+// palácio com cúpula
+const palacio=(ini)=>{let d='';for(let x=72;x<=226;x+=8)d+=`<rect x="${x}" y="105" width="4" height="4" ${G}/>`;
+ const col=x=>`<rect x="${x-9}" y="114" width="18" height="3.4" ${G}/><path d="M${x-5.5} 119h11l-1 64h-9z" ${G}/>${[-2.2,0,2.2].map(o=>`<rect x="${x+o-.3}" y="121" width=".6" height="60" style="fill:var(--paper)" opacity=".5"/>`).join('')}<rect x="${x-9}" y="183" width="18" height="3.4" ${G}/>`;
+ return `<g><path d="M150 14l5 6-5 6-5-6z" ${G}/><rect x="146" y="27" width="8" height="9" ${G}/>
+ <path d="M104 74A46 46 0 0 1 196 74Z" fill="none" ${S} stroke-width="2.2"/><path d="M150 36Q124 48 120 74M150 36Q176 48 180 74M150 36V74" fill="none" ${S} stroke-width=".8"/>
+ <rect x="98" y="74" width="104" height="4" ${G}/><rect x="102" y="80" width="96" height="12" fill="none" ${S} stroke-width="1"/>${[112,126,140,154,168,182].map(x=>`<rect x="${x}" y="83" width="6" height="6" rx="3" ${G}/>`).join('')}
+ <rect x="64" y="94" width="172" height="5" ${G}/><rect x="68" y="100" width="164" height="2" ${G}/>${d}<rect x="68" y="110" width="164" height="2.4" ${G}/>
+ ${[84,117,183,216].map(col).join('')}
+ ${ini?`<text x="150" y="160" text-anchor="middle" font-family="Cinzel" font-weight="500" font-size="${ini.length>1?17:24}" ${G}>${esc(ini[0])}${ini[1]?`<tspan font-family="Bodoni Moda" font-style="italic" font-size="12" dy="-2">&amp;</tspan><tspan dy="2">${esc(ini[1])}</tspan>`:''}</text>`:''}
+ <rect x="60" y="189" width="180" height="4" ${G}/><rect x="50" y="195" width="200" height="4" ${G}/><rect x="40" y="201" width="220" height="4.5" ${G}/></g>`};
+// escudo heráldico sóbrio
+const escudo=(i)=>`<g><path d="M150 26L224 48V112C224 158 194 190 150 210C106 190 76 158 76 112V48Z" fill="none" ${S} stroke-width="2.4" stroke-linejoin="round"/>
+ <path d="M150 37L214 56V112C214 152 188 180 150 198C112 180 86 152 86 112V56Z" fill="none" ${S} stroke-width=".6"/>
+ <rect x="104" y="72" width="92" height="1" ${G}/><path d="M150 64l5 5-5 5-5-5z" ${G}/>
+ <text x="150" y="134" text-anchor="middle" font-family="Cinzel" font-weight="500" font-size="${i.length>1?34:46}" ${G}>${esc(i[0])}${i[1]?`<tspan font-family="Bodoni Moda" font-style="italic" font-size="24" dx="2" dy="-3">&amp;</tspan><tspan dx="2" dy="3">${esc(i[1])}</tspan>`:''}</text>
+ <rect x="112" y="150" width="76" height="1" ${G}/><rect x="124" y="156" width="52" height="1" ${G}/><path d="M150 166l4 4-4 4-4-4z" ${G}/></g>`;
+// losango art déco
+const deco=(i)=>{let st='';for(let k=0;k<4;k++){const w=34-k*8,y=116+k*0;st+=`<rect x="${52-k*0+ (k*6)}" y="${110+k*6}" width="${w}" height="1.2" ${G}/><rect x="${248-(k*6)-w}" y="${110+k*6}" width="${w}" height="1.2" ${G}/>`}
+ return `<g><path d="M150 20L250 120L150 220L50 120Z" fill="none" ${S} stroke-width="2.4" stroke-linejoin="miter"/><path d="M150 34L236 120L150 206L64 120Z" fill="none" ${S} stroke-width=".6"/>
+ <path d="M150 48L222 120L150 192L78 120Z" fill="none" ${S} stroke-width="1"/>
+ <rect x="20" y="119.4" width="26" height="1.2" ${G}/><rect x="254" y="119.4" width="26" height="1.2" ${G}/><path d="M150 8l5 5-5 5-5-5zM150 222l5 5-5 5-5-5z" ${G}/>
+ <text x="150" y="${i.length>1?136:142}" text-anchor="middle" font-family="Bodoni Moda" font-size="${i.length>1?40:56}" ${G}>${esc(i[0])}${i[1]?`<tspan font-style="italic" font-size="24" dx="1" dy="-4">&amp;</tspan><tspan dx="1" dy="4">${esc(i[1])}</tspan>`:''}</text></g>`};
+// martelo de juiz
+const martelo=()=>`<g><g transform="translate(160 92) rotate(-32)"><rect x="-6" y="14" width="12" height="104" rx="6" ${G}/><rect x="-9" y="104" width="18" height="16" rx="8" ${G}/>
+ <rect x="-58" y="-20" width="116" height="40" rx="9" ${G}/><rect x="-66" y="-24" width="14" height="48" rx="5" ${G}/><rect x="52" y="-24" width="14" height="48" rx="5" ${G}/>
+ <rect x="-40" y="-20" width="2" height="40" style="fill:var(--paper)" opacity=".5"/><rect x="38" y="-20" width="2" height="40" style="fill:var(--paper)" opacity=".5"/></g>
+ <rect x="52" y="176" width="112" height="18" rx="5" ${G}/><rect x="42" y="194" width="132" height="8" rx="3" ${G}/><rect x="60" y="182" width="96" height="1.2" style="fill:var(--paper)" opacity=".5"/></g>`;
+// livro aberto com o símbolo de parágrafo §
+const livro=()=>{let l='';for(let k=0;k<5;k++){const y=104+k*13;l+=`<path d="M78 ${y}C100 ${y-5} 122 ${y-4} 142 ${y+2}M158 ${y+2}C178 ${y-4} 200 ${y-5} 222 ${y}" fill="none" ${S} stroke-width=".7"/>`}
+ return `<g><text x="150" y="70" text-anchor="middle" font-family="Bodoni Moda" font-size="52" ${G}>§</text>
+ <path d="M150 92C124 80 92 78 62 86V184C92 176 124 178 150 190Z" fill="none" ${S} stroke-width="2"/><path d="M150 92C176 80 208 78 238 86V184C208 176 176 178 150 190Z" fill="none" ${S} stroke-width="2"/>
+ <path d="M150 92V190" ${S} stroke-width="1.6"/><path d="M54 92V194C88 186 122 188 150 200C178 188 212 186 246 194V92" fill="none" ${S} stroke-width="1"/>${l}</g>`};
+// pena e tinteiro
+const pena=()=>{let b='';for(let k=0;k<16;k++){const t=k/15,y=30+t*118,w=26*Math.sin(Math.PI*Math.min(1,t*1.15))+2,x=184-t*44;b+=`<path d="M${F(x)} ${F(y)}l${F(-w)} ${F(10)}M${F(x)} ${F(y)}l${F(w*.55)} ${F(8)}" ${S} stroke-width=".7"/>`}
+ return `<g><path d="M186 24C206 60 196 116 140 160C150 112 160 72 186 24Z" ${G} opacity=".9"/><path d="M186 24C176 70 158 118 132 176" fill="none" ${S} stroke-width="1.6"/>${b}
+ <path d="M98 168h76l8 28H90z" ${G}/><rect x="104" y="158" width="64" height="10" rx="3" ${G}/><rect x="84" y="196" width="104" height="6" rx="2" ${G}/><rect x="100" y="178" width="72" height="1.2" style="fill:var(--paper)" opacity=".5"/></g>`};
+// pilha de livros da lei
+const livros=()=>{const bk=(x,y,w,h,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" ${G}/><rect x="${x+10}" y="${y+3}" width="1.2" height="${h-6}" style="fill:var(--paper)" opacity=".55"/><rect x="${x+w-11}" y="${y+3}" width="1.2" height="${h-6}" style="fill:var(--paper)" opacity=".55"/>${t?`<text x="${x+w/2}" y="${y+h/2+4.5}" text-anchor="middle" font-family="Cinzel" font-size="12" letter-spacing="3" style="fill:var(--paper)">${t}</text>`:''}`;
+ return `<g>${bk(70,166,160,28,'CÓDIGO')}${bk(82,136,136,26,'LEX')}${bk(94,108,112,24,'JUS')}<rect x="54" y="196" width="192" height="4" rx="2" ${G}/>
+ <text x="150" y="92" text-anchor="middle" font-family="Bodoni Moda" font-size="46" ${G}>§</text></g>`};
+// --- logos modernos ---
+const iniTxt=(i,x,y,fs,style)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Cinzel" font-weight="500" font-size="${i.length>1?fs:fs*1.3}" ${style||G}>${esc(i[0])}${i[1]?`<tspan font-family="Bodoni Moda" font-style="italic" font-size="${F(fs*.62)}" dy="${F(-fs*.08)}">&amp;</tspan><tspan dy="${F(fs*.08)}">${esc(i[1])}</tspan>`:''}</text>`;
+const solido=i=>`<g><rect x="92" y="34" width="116" height="160" ${G}/><rect x="100" y="42" width="100" height="144" fill="none" style="stroke:var(--paper)" stroke-width=".8" opacity=".7"/>
+ ${iniTxt(i,150,124,36,'style="fill:var(--paper)"')}<rect x="126" y="140" width="48" height=".9" style="fill:var(--paper)" opacity=".8"/><text x="150" y="160" text-anchor="middle" font-family="Jost" font-size="8.5" letter-spacing="4" style="fill:var(--paper)" opacity=".9">ADVOCACIA</text></g>`;
+const arcos=i=>`<g><path d="M78 196V112A42 42 0 0 1 162 112V196" fill="none" ${S} stroke-width="2.4"/><path d="M138 196V112A42 42 0 0 1 222 112V196" fill="none" ${S} stroke-width="2.4"/>
+ <path d="M88 196V113A32 32 0 0 1 152 113V196" fill="none" ${S} stroke-width=".6"/><path d="M148 196V113A32 32 0 0 1 212 113V196" fill="none" ${S} stroke-width=".6"/>
+ <rect x="62" y="196" width="176" height="2.6" ${G}/><path d="M150 46l6 6-6 6-6-6z" ${G}/></g>`;
+const colunasMod=i=>{const hs=[46,78,104,78,46];return `<g><circle cx="150" cy="116" r="88" fill="none" ${S} stroke-width="1.6"/><circle cx="150" cy="116" r="81" fill="none" ${S} stroke-width=".5"/>
+ ${hs.map((h,k)=>`<rect x="${F(101+k*22)}" y="${176-h}" width="10" height="${h}" ${G}/><path d="M${F(106+k*22)} ${170-h}l4 4-4 4-4-4z" ${G}/>`).join('')}<rect x="92" y="178" width="116" height="3" ${G}/></g>`};
+const balMin=i=>`<g><circle cx="150" cy="116" r="88" fill="none" ${S} stroke-width="1.6"/>
+ <rect x="148.8" y="56" width="2.4" height="122" ${G}/><rect x="86" y="88" width="128" height="2.4" ${G}/><circle cx="150" cy="89" r="5" ${G}/>
+ <path d="M92 90L80 132M92 90L104 132M208 90L196 132M208 90L220 132" ${S} stroke-width=".9"/>
+ <path d="M76 132H108A16 13 0 0 1 76 132ZM192 132H224A16 13 0 0 1 192 132Z" ${G}/><rect x="124" y="178" width="52" height="3" ${G}/></g>`;
+const octo=i=>{const pts=r=>Array.from({length:8},(_,k)=>{const a=(k*45+22.5)*Math.PI/180;return `${F(150+r*Math.cos(a))},${F(116+r*Math.sin(a))}`}).join(' ');
+ return `<g><polygon points="${pts(92)}" fill="none" ${S} stroke-width="2.2"/><polygon points="${pts(83)}" fill="none" ${S} stroke-width=".6"/>
+ ${iniTxt(i,150,128,38)}<rect x="112" y="146" width="76" height="1" ${G}/><text x="150" y="164" text-anchor="middle" font-family="Jost" font-size="8.5" letter-spacing="4" style="fill:var(--ink)" opacity=".7">ADVOCACIA</text><path d="M150 82l4 4-4 4-4-4z" ${G}/></g>`};
+const portico=i=>`<g><rect x="70" y="52" width="160" height="7" ${G}/><rect x="78" y="62" width="144" height="1.5" ${G}/>
+ <rect x="84" y="68" width="14" height="120" ${G}/><rect x="202" y="68" width="14" height="120" ${G}/><rect x="80" y="188" width="22" height="4" ${G}/><rect x="198" y="188" width="22" height="4" ${G}/>
+ ${iniTxt(i,150,140,32)}<rect x="62" y="196" width="176" height="2.4" ${G}/></g>`;
+let U=0;
+const LOGOS=[
+ {n:'Frontão e colunas',d:'A fachada de um palácio da Justiça: frontão, duas colunas (as duas sócias) e as iniciais no centro. Imponente.',
+  icon:i=>`<svg viewBox="30 14 240 220">${templo(i,false)}</svg>`,
+  full:(i,n)=>`<svg viewBox="0 0 300 330">${templo(i,true)}${word(n,262)}</svg>`},
+ {n:'Palácio com cúpula',d:'A fachada completa de um palácio da Justiça: cúpula, quatro colunas e as iniciais no centro. Grandioso.',
+  icon:i=>`<svg viewBox="30 6 240 210">${palacio()}</svg>`,
+  full:(i,n)=>`<svg viewBox="0 0 300 330">${palacio(i)}${word(n,258)}</svg>`},
+ {n:'Escudo',d:'Um escudo clássico de linhas duplas com as iniciais ao centro. Força e proteção.',
+  icon:i=>`<svg viewBox="60 18 180 200">${escudo(i)}</svg>`,
+  full:(i,n)=>`<svg viewBox="0 0 300 330">${escudo(i)}${word(n,258)}</svg>`},
+ {n:'Losango Art Déco',d:'Moldura em losango com linhas escalonadas no estilo dos grandes hotéis e joalherias dos anos 1920.',
+  icon:i=>`<svg viewBox="10 0 280 240">${deco(i)}</svg>`,
+  full:(i,n)=>`<svg viewBox="0 0 300 330">${deco(i)}${word(n,262)}</svg>`},
+ {n:'Selo dourado',d:'Um bloco dourado maciço com as iniciais vazadas, como etiqueta de grife. Moderno e marcante.',
+  icon:i=>`<svg viewBox="70 26 160 176">${solido(i)}</svg>`,
+  full:(i,n)=>`<svg viewBox="0 0 300 330">${solido(i)}${word(n,250)}</svg>`},
+ {n:'Arcos gêmeos',d:'Dois arcos entrelaçados, um para cada irmã, em traço fino. Arquitetura moderna.',
+  icon:i=>`<svg viewBox="50 30 200 176">${arcos(i)}</svg>`,
+  full:(i,n)=>`<svg viewBox="0 0 300 330">${arcos(i)}${word(n,250)}</svg>`},
+ {n:'Colunas modernas',d:'Cinco colunas estilizadas dentro de um círculo, como uma galeria. Contemporâneo.',
+  icon:i=>`<svg viewBox="56 22 188 188">${colunasMod(i)}</svg>`,
+  full:(i,n)=>`<svg viewBox="0 0 300 330">${colunasMod(i)}${word(n,250)}</svg>`},
+ {n:'Balança minimalista',d:'A balança da Justiça reduzida a linhas puras dentro de um círculo. Limpa e atual.',
+  icon:i=>`<svg viewBox="56 22 188 188">${balMin(i)}</svg>`,
+  full:(i,n)=>`<svg viewBox="0 0 300 330">${balMin(i)}${word(n,250)}</svg>`},
+ {n:'Octógono',d:'Moldura de oito lados com as iniciais, como uma joia lapidada. Geométrico e nobre.',
+  icon:i=>`<svg viewBox="52 18 196 196">${octo(i)}</svg>`,
+  full:(i,n)=>`<svg viewBox="0 0 300 330">${octo(i)}${word(n,250)}</svg>`},
+ {n:'Pórtico',d:'Duas colunas retas e uma viga, com as iniciais entre elas. Minimalismo arquitetônico.',
+  icon:i=>`<svg viewBox="50 36 200 172">${portico(i)}</svg>`,
+  full:(i,n)=>`<svg viewBox="0 0 300 330">${portico(i)}${word(n,250)}</svg>`},
+ {n:'Martelo do juiz',d:'O martelo da Justiça sobre a base, em dourado maciço. Autoridade e decisão.',
+  icon:i=>`<svg viewBox="30 10 240 210">${martelo()}</svg>`,
+  full:(i,n)=>`<svg viewBox="0 0 300 330">${martelo()}${word(n,258)}</svg>`},
+ {n:'Livro da lei',d:'Um livro aberto com o símbolo § dos artigos de lei. Conhecimento e estudo.',
+  icon:i=>`<svg viewBox="40 10 220 210">${livro()}</svg>`,
+  full:(i,n)=>`<svg viewBox="0 0 300 330">${livro()}${word(n,258)}</svg>`},
+ {n:'Livros da lei',d:'Pilha de livros de Direito com gravações douradas na lombada. Tradição e solidez.',
+  icon:i=>`<svg viewBox="40 20 220 200">${livros()}</svg>`,
+  full:(i,n)=>`<svg viewBox="0 0 300 330">${livros()}${word(n,258)}</svg>`},
+ {n:'Pena e tinteiro',d:'A pena de escrever e o tinteiro, símbolo clássico de quem redige contratos e petições.',
+  icon:i=>`<svg viewBox="40 14 220 200">${pena()}</svg>`,
+  full:(i,n)=>`<svg viewBox="0 0 300 330">${pena()}${word(n,258)}</svg>`},
+ {n:'Medalhão',d:'Um medalhão gravado em fios finos, como uma joia ou moeda antiga, com as iniciais em caligrafia e brilho dourado.',
+  icon:i=>`<svg viewBox="0 0 120 120">${medalhao(i,60,60,56,24)}</svg>`,
+  full:(i,n)=>`<svg viewBox="0 0 300 330">${medalhao(i,150,112,96,42)}${word(n,262)}</svg>`},
+ {n:'Assinatura',d:'O nome em letras clássicas com um grande “&” em itálico dourado. Elegante como uma grife.',
+  icon:i=>`<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="none" ${S} stroke-width="1.2"/><circle cx="60" cy="60" r="52" fill="none" ${S} stroke-width=".5"/>${amp(60,86,74)}</svg>`,
+  full:(i,n)=>{const p=parts(n),a=esc((p[0]||'').toUpperCase()),b=esc((p[1]||'').toUpperCase()),fa=Math.min(40,230/((p[0]||'x').length*.9)),fb=Math.min(40,230/((p[1]||'x').length*.9));
+   return `<svg viewBox="0 0 300 330"><text x="150" y="${b?112:150}" text-anchor="middle" font-family="Cormorant Garamond" font-weight="500" font-size="${F(fa)}" letter-spacing="${F(fa*.2)}" ${INK}>${a}</text>${b?amp(150,206,96)+`<text x="150" y="${F(250)}" text-anchor="middle" font-family="Cormorant Garamond" font-weight="500" font-size="${F(fb)}" letter-spacing="${F(fb*.2)}" ${INK}>${b}</text>`:''}<rect x="84" y="277.6" width="44" height=".8" ${G}/><rect x="172" y="277.6" width="44" height=".8" ${G}/><path d="M150 273l5 5-5 5-5-5z" ${G}/><text x="150" y="306" text-anchor="middle" font-family="Jost" font-size="10.5" letter-spacing="6.5" ${INK} opacity=".75">ADVOCACIA</text></svg>`}},
+ {n:'Arco clássico',d:'O arco de um prédio histórico com as iniciais. Tradição e solidez.',
+  icon:i=>`<svg viewBox="0 0 120 120"><path d="M24 104V54A36 36 0 0 1 96 54V104Z" fill="none" ${S} stroke-width="1.2"/><path d="M30 104V55A30 30 0 0 1 90 55V104" fill="none" ${S} stroke-width=".5"/><path d="M16 104h88" ${S} stroke-width="1.2"/><text x="60" y="86" text-anchor="middle" font-family="Bodoni Moda" font-size="${i.length>1?22:34}" ${G}>${esc(i[0])}${i[1]?`<tspan font-style="italic" font-size="13">&amp;</tspan>${esc(i[1])}`:''}</text></svg>`,
+  full:(i,n)=>`<svg viewBox="0 0 300 330"><path d="M86 196V96A64 64 0 0 1 214 96V196Z" fill="none" ${S} stroke-width="1.3"/><path d="M94 196V97A56 56 0 0 1 206 97V196" fill="none" ${S} stroke-width=".5"/><path d="M64 196h172" ${S} stroke-width="1.3"/><path d="M74 201h152" ${S} stroke-width=".5"/><text x="150" y="160" text-anchor="middle" font-family="Bodoni Moda" font-size="${i.length>1?32:52}" ${G}>${esc(i[0])}${i[1]?`<tspan font-style="italic" font-size="22" dy="-3">&amp;</tspan><tspan dy="3">${esc(i[1])}</tspan>`:''}</text><path d="M150 52l4 4-4 4-4-4z" ${G}/>${word(n,250)}</svg>`},
+ {n:'Balança da Justiça',d:'A balança, símbolo do Direito, em traço fino de ourivesaria: equilíbrio entre as duas sócias e as duas áreas.',
+  icon:i=>`<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="none" ${S} stroke-width="1.2"/><circle cx="60" cy="60" r="52" fill="none" ${S} stroke-width=".5"/><g transform="translate(60 61) scale(.36) translate(-150 -106)">${balanca()}</g></svg>`,
+  full:(i,n)=>`<svg viewBox="0 0 300 330"><g transform="translate(0 4)">${balanca()}</g>${word(n,250)}</svg>`},
+ {n:'Selo',d:'Um selo redondo com o nome gravado ao redor, como um carimbo de cartório antigo.',
+  icon:i=>`<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="57" fill="none" ${S} stroke-width="1.2"/><circle cx="60" cy="60" r="40" fill="none" ${S} stroke-width=".6"/>${amp(60,79,52)}${beads(60,60,48,40)}</svg>`,
+  full:(i,n)=>{const id='sl'+(U++),N=esc(n.toUpperCase()),fs=Math.min(15,330/(n.length*1.0));return `<svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="136" fill="none" ${S} stroke-width="1.4"/><circle cx="150" cy="150" r="130" fill="none" ${S} stroke-width=".5"/><circle cx="150" cy="150" r="86" fill="none" ${S} stroke-width="1"/><circle cx="150" cy="150" r="81" fill="none" ${S} stroke-width=".5"/>
+   <path id="${id}a" d="M42 150A108 108 0 0 1 258 150" fill="none"/><path id="${id}b" d="M38 150A112 112 0 0 0 262 150" fill="none"/>
+   <text font-family="Cormorant Garamond" font-weight="500" font-size="${F(fs+4)}" letter-spacing="${F(fs*.3)}" ${INK}><textPath href="#${id}a" startOffset="50%" text-anchor="middle">${N}</textPath></text>
+   <text font-family="Jost" font-size="11" letter-spacing="7" ${INK} opacity=".75"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">ADVOCACIA</textPath></text>
+   <path d="M32 146l4 4-4 4-4-4zM268 146l4 4-4 4-4-4z" ${G}/>${amp(150,186,104)}</svg>`}}
+];
+const PALS=[['equilibrio','★ Meio-termo: areia & azul','#1f3a5f','#d4a347'],['equilibrio2','★ Meio-termo: rosé & bordô','#6b2a35','#d4a347'],['equilibrio3','★ Meio-termo: sálvia & verde','#22513d','#d4a347'],['champanhe','Branco & ouro','#fff6e6'],['dourado','Dourado','#f0d9a6'],['marinho','Azul real','#173a7a'],['salvia','Verde esmeralda','#22634a'],['vinho','Bordô','#8c1f3c'],['taupe','Areia dourada','#dbc6a8'],['rose','Rosé champanhe','#f1d7cd'],['cinza','Cinza elegante','#dcdee0'],['fcinza','Fundo cinza','#cdd0d4'],['cinzaprata','Cinza & prata','#d3d6da','#8d97a3'],['agua','Verde-água','#d6eae3'],['marfim','Marfim & preto','#111111'],['prata','Prata','#e1e5ea','#9aa3ae'],['rosegold','Ouro rosé','#f4dad1','#c98a72'],['bronze','Bronze','#ead8c3','#9a6230'],['lavanda','Lavanda','#e5dff3'],['ceu','Azul-céu','#dce9f6'],['pessego','Pêssego','#f9dcc8'],['terracota','Terracota suave','#9c4a2c'],['menta','Menta','#d5eedf'],['mostarda','Mostarda','#f5e3b1'],['champmedio','Fundo champanhe','#dcc8a6'],['caramelo','Fundo caramelo','#d5bc9c'],['greige','Fundo greige','#d0c9bf'],['roseantigo','Fundo rosé antigo','#d8bdb2','#c08b6d'],['salviamedia','Fundo sálvia','#c6d3c2'],['azulcinza','Fundo azul-acinzentado','#c3ced8']];
+const PALSD=[['d_marinho','Azul-marinho profundo','#1b2a40'],['d_grafite','Grafite','#2d2c2a'],['d_verde','Verde inglês','#1f3a2e'],['d_vinho','Vinho profundo','#3a1c24'],['d_cafe','Café','#2f241c']];
+let sel=0,pal='equilibrio',tit='duas';try{tit=localStorage.getItem('mm_tit')||'duas'}catch(e){}
+const TCS=[['','Cor padrão','#23211e'],['#111111','Preto','#111111'],['#3a3d42','Grafite','#3a3d42'],['#1c2f55','Azul-marinho','#1c2f55'],['#4a3324','Café','#4a3324'],['#24493a','Verde inglês','#24493a'],['#6e2235','Bordô','#6e2235']];let tc='';try{tc=localStorage.getItem('mm_tc')||''}catch(e){}
+const FONTS=[['','Clássica','Cormorant Garamond'],['Cinzel','Romana (maiúsculas)','Cinzel'],['Bodoni Moda','Moderna de grife','Bodoni Moda'],['Playfair Display','Editorial','Playfair Display'],['Marcellus','Elegante fina','Marcellus'],['Libre Baskerville','Tradicional','Libre Baskerville'],['Montserrat','Moderna sem serifa','Montserrat']];let fh='';try{fh=localStorage.getItem('mm_fh')||''}catch(e){}
+const TITS=[['duas','Com destaque colorido (como está)'],['uma','Tudo numa cor só, com itálico'],['reta','Tudo numa cor só, sem itálico']];try{sel=+(localStorage.getItem('mm_logo5')??0);pal=localStorage.getItem('mm_pal2')||pal}catch(e){}
+if(!LOGOS[sel])sel=0;
+const nm=document.getElementById('nm'),root=document.documentElement;
+function paint(){const n=(nm.value.trim()||'Martins & Martins').replace(/\s*advocacia\s*$/i,''),i=ini(n);
+ root.dataset.pal=pal;root.dataset.tit=tit;tc?root.style.setProperty('--tc',tc):root.style.removeProperty('--tc');
+ document.getElementById('tcs').innerHTML=TCS.map(t=>`<button class="pal ${t[0]===tc?'on':''}" data-c="${t[0]}" style="--c:${t[2]};--cm:${t[2]}" aria-pressed="${t[0]===tc}"><i></i>${t[1]}</button>`).join('');
+ document.getElementById('tits').innerHTML=TITS.map(t=>`<button class="pal ${t[0]===tit?'on':''}" data-t="${t[0]}" aria-pressed="${t[0]===tit}">${t[1]}</button>`).join('');
+ document.getElementById('lgrid').innerHTML=LOGOS.map((l,k)=>`<button class="opt ${k===sel?'on':''}" data-k="${k}" aria-pressed="${k===sel}"><div class="pv">${l.full(i,n)}</div><b>${l.n}</b><span>${l.d}</span></button>`).join('');
+ document.getElementById('palsd').innerHTML=PALSD.map(p=>`<button class="pal ${p[0]===pal?'on':''}" data-p="${p[0]}" style="--c:${p[2]}" aria-pressed="${p[0]===pal}"><i></i>${p[1]}</button>`).join('');
+ document.getElementById('pals').innerHTML=PALS.map(p=>`<button class="pal ${p[0]===pal?'on':''}" data-p="${p[0]}" style="--c:${p[2]};${p[3]?`--cm:${p[3]}`:''}" aria-pressed="${p[0]===pal}"><i></i>${p[1]}</button>`).join('');
+ document.getElementById('navIc').innerHTML=LOGOS[sel].icon(i);
+ document.getElementById('heroEm').innerHTML=LOGOS[sel].full(i,n);
+ document.getElementById('ftLogo').innerHTML=LOGOS[sel].full(i,n);
+ document.querySelectorAll('.socia .mono').forEach(m=>m.innerHTML=`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="none" ${S} stroke-width="1"/><text x="32" y="43" text-anchor="middle" font-family="Bodoni Moda" font-style="italic" font-size="30" ${G}>${m.dataset.ini}</text></svg>`);
+ document.getElementById('navName').textContent=n;document.getElementById('qName').textContent=n+' Advocacia';document.title=n+' Advocacia';
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sel=+b.dataset.k;try{localStorage.setItem('mm_logo5',sel)}catch(e){}paint();window.scrollTo({top:0,behavior:'smooth'})});
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{fh=b.dataset.f;try{localStorage.setItem('mm_fh',fh)}catch(e){}paint()});
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{tc=b.dataset.c;try{localStorage.setItem('mm_tc',tc)}catch(e){}paint()});
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tit=b.dataset.t;try{localStorage.setItem('mm_tit',tit)}catch(e){}paint()});
+ document.querySelectorAll('.pal[data-p]').forEach(b=>b.onclick=()=>{pal=b.dataset.p;try{localStorage.setItem('mm_pal2',pal)}catch(e){}paint()})}
+nm.addEventListener('input',paint);paint();
+
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('fn').value.trim(),s=document.getElementById('fs').value,m=document.getElementById('fm').value.trim(),ok=document.getElementById('ok');
+ ok.style.display='block';if(!n){ok.textContent='Escreva seu nome para continuar.';return}
+ ok.innerHTML='Sua mensagem está pronta. <a target="_blank" rel="noopener">Toque aqui para enviar pelo WhatsApp</a>.';ok.querySelector('a').href=wa(`Olá, meu nome é ${n}. Gostaria de falar sobre: ${s.replace(/^[^:]*:\s*/,'').toLowerCase()}.${m?'\n\n'+m:''}`)});
+}
+</script>
+</body>
+</html>

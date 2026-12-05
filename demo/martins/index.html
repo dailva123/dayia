@@ -19,6 +19,15 @@
 :root[data-pal=vinho]{--brand:#8c1f3c;--tint:#fbf0f2;--tint2:#f5dfe4;--line:#eed8dd}
 :root[data-pal=taupe]{--paper:#efe3d1;--tint:#e6d5bd;--tint2:#dbc6a8;--card:#f8f0e4;--ink:#2d241c;--mut:#5e4f40;--line:#d8c4a6;--brand:#7a4d22}
 select option{color:#222;background:#fff}
+:root[data-pal=c_azul]{--paper:#e7f0fa;--tint:#d6e6f6;--tint2:#c4d9ef;--card:#f7fbff;--ink:#13223a;--mut:#3f5068;--line:#c6d8ec;--brand:#b4532a}
+:root[data-pal=c_rosa]{--paper:#fbe8ee;--tint:#f5d6e0;--tint2:#edc2d1;--card:#fff6f9;--ink:#2a1720;--mut:#5e4450;--line:#eec7d4;--brand:#1d5c4a}
+:root[data-pal=c_vermelho]{--paper:#f9e3e0;--tint:#f2cfca;--tint2:#e9bab3;--card:#fff5f3;--ink:#2b1513;--mut:#5f413d;--line:#ebc3bd;--brand:#1e3a5f}
+:root[data-pal=c_preto]{--paper:#d6d7d9;--tint:#cacbce;--tint2:#bdbfc3;--card:#e8e9ea;--ink:#0f1012;--mut:#3b3e43;--line:#b9bcc0;--brand:#8a1c2b}
+:root[data-pal=c_cinza]{--paper:#eeeff1;--tint:#e2e4e7;--tint2:#d4d7db;--card:#fbfbfc;--ink:#15171a;--mut:#4a4e55;--line:#d3d6da;--brand:#1f4e79}
+:root[data-pal=c_amarelo]{--paper:#fbf4d8;--tint:#f5eac0;--tint2:#ecdca3;--card:#fffcef;--ink:#231d0c;--mut:#57502f;--line:#e8dca8;--brand:#1f3a5f}
+:root[data-pal=c_lilas]{--paper:#f0eafa;--tint:#e4dbf5;--tint2:#d6caee;--card:#faf7ff;--ink:#1f1830;--mut:#4f4565;--line:#d9cfee;--brand:#8a5a00}
+:root[data-pal=c_verde]{--paper:#e6f4ec;--tint:#d3eadc;--tint2:#bfdfcb;--card:#f5fbf7;--ink:#132519;--mut:#3d5545;--line:#c4e0ce;--brand:#8a1c2b}
+
 :root[data-pal=equilibrio]{--paper:#f6eee2;--tint:#ecdfcb;--tint2:#e0ccad;--card:#fdf9f3;--ink:#1e1915;--mut:#574a3e;--line:#e2d1b6;--brand:#1f3a5f;--m1:#f8e1a8;--m2:#d4a347;--m3:#9c6d1a}
 :root[data-pal=equilibrio2]{--paper:#f3ece4;--tint:#e8dccf;--tint2:#dccab8;--card:#fbf7f2;--ink:#1e1916;--mut:#574b42;--line:#dfcfbf;--brand:#6b2a35;--m1:#f8e1a8;--m2:#d4a347;--m3:#9c6d1a}
 :root[data-pal=equilibrio3]{--paper:#eff1ec;--tint:#e1e6dc;--tint2:#d0d9c9;--card:#f8faf6;--ink:#1b211c;--mut:#4d574e;--line:#d2dacb;--brand:#22513d;--m1:#f8e1a8;--m2:#d4a347;--m3:#9c6d1a}
@@ -261,7 +270,7 @@ form .btn{justify-self:start}#ok{display:none;font-size:15px;border-left:2px sol
 <section class="band cfg" id="logos"><div class="wrap">
  <div class="head"><div><p class="eyebrow">Para as sócias</p><h2>Escolha o <em>logo</em> e as cores</h2></div><p>Toque numa proposta de logo e numa paleta: o site inteiro muda na hora. Dá para testar outro nome também.</p></div>
  <div class="lg" id="lgrid"></div>
- <p class="eyebrow" style="margin:44px 0 0">Paletas de cores · ★ = meio-termo recomendado</p><div class="pals" id="pals" style="margin-top:18px"></div><p class="eyebrow" style="margin:36px 0 0">Fundos escuros (opcional)</p><div class="pals" id="palsd" style="margin-top:18px"></div>
+ <p class="eyebrow" style="margin:44px 0 0">Paletas de cores · ★ = meio-termo recomendado</p><div class="pals" id="pals" style="margin-top:18px"></div><p class="eyebrow" style="margin:36px 0 0">Fundos coloridos clarinhos, com cor de contraste</p><div class="pals" id="palsc" style="margin-top:18px"></div><p class="eyebrow" style="margin:36px 0 0">Fundos escuros (opcional) · letras claras</p><div class="pals" id="palsd" style="margin-top:18px"></div>
  <p class="eyebrow" style="margin:44px 0 0">Brilho do dourado</p><div class="pals" id="shs" style="margin-top:18px"></div>
  <p class="eyebrow" style="margin:44px 0 0">Tipo de letra do nome e dos títulos</p><div class="pals" id="fhs" style="margin-top:18px"></div>
  <p class="eyebrow" style="margin:44px 0 0">Letras dos títulos: estilo e cor</p><div class="pals" id="tits" style="margin-top:18px"></div><div class="pals" id="tcs" style="margin-top:14px"></div>
@@ -502,6 +511,7 @@ const LOGOS=[
    <path d="M32 146l4 4-4 4-4-4zM268 146l4 4-4 4-4-4z" ${G}/>${amp(150,186,104)}</svg>`}}
 ];
 const PALS=[['equilibrio','★ Meio-termo: areia & azul','#1f3a5f','#d4a347'],['equilibrio2','★ Meio-termo: rosé & bordô','#6b2a35','#d4a347'],['equilibrio3','★ Meio-termo: sálvia & verde','#22513d','#d4a347'],['champanhe','Branco & ouro','#fff6e6'],['dourado','Dourado','#f0d9a6'],['marinho','Azul real','#173a7a'],['salvia','Verde esmeralda','#22634a'],['vinho','Bordô','#8c1f3c'],['taupe','Areia dourada','#dbc6a8'],['rose','Rosé champanhe','#f1d7cd'],['cinza','Cinza elegante','#dcdee0'],['fcinza','Fundo cinza','#cdd0d4'],['cinzaprata','Cinza & prata','#d3d6da','#8d97a3'],['agua','Verde-água','#d6eae3'],['marfim','Marfim & preto','#111111'],['prata','Prata','#e1e5ea','#9aa3ae'],['rosegold','Ouro rosé','#f4dad1','#c98a72'],['bronze','Bronze','#ead8c3','#9a6230'],['lavanda','Lavanda','#e5dff3'],['ceu','Azul-céu','#dce9f6'],['pessego','Pêssego','#f9dcc8'],['terracota','Terracota suave','#9c4a2c'],['menta','Menta','#d5eedf'],['mostarda','Mostarda','#f5e3b1'],['champmedio','Fundo champanhe','#dcc8a6'],['caramelo','Fundo caramelo','#d5bc9c'],['greige','Fundo greige','#d0c9bf'],['roseantigo','Fundo rosé antigo','#d8bdb2','#c08b6d'],['salviamedia','Fundo sálvia','#c6d3c2'],['azulcinza','Fundo azul-acinzentado','#c3ced8']];
+const PALSC=[['c_azul','Azul clarinho + terracota','#c4d9ef','#b4532a'],['c_rosa','Rosa clarinho + verde','#edc2d1','#1d5c4a'],['c_vermelho','Vermelho clarinho + marinho','#e9bab3','#1e3a5f'],['c_preto','Grafite clarinho + bordô','#bdbfc3','#8a1c2b'],['c_cinza','Cinza clarinho + azul','#d4d7db','#1f4e79'],['c_amarelo','Amarelo clarinho + marinho','#ecdca3','#1f3a5f'],['c_lilas','Lilás clarinho + dourado','#d6caee','#8a5a00'],['c_verde','Verde clarinho + bordô','#bfdfcb','#8a1c2b']];
 const PALSD=[['d_marinho','Azul-marinho profundo','#1b2a40'],['d_grafite','Grafite','#2d2c2a'],['d_verde','Verde inglês','#1f3a2e'],['d_vinho','Vinho profundo','#3a1c24'],['d_cafe','Café','#2f241c']];
 let sel=0,pal='equilibrio',tit='duas';try{tit=localStorage.getItem('mm_tit')||'duas'}catch(e){}
 const TCS=[['','Cor padrão','#23211e'],['#111111','Preto','#111111'],['#3a3d42','Grafite','#3a3d42'],['#1c2f55','Azul-marinho','#1c2f55'],['#4a3324','Café','#4a3324'],['#24493a','Verde inglês','#24493a'],['#6e2235','Bordô','#6e2235']];let tc='';try{tc=localStorage.getItem('mm_tc')||''}catch(e){}
@@ -518,6 +528,7 @@ function paint(){const n=(nm.value.trim()||'Martins & Martins').replace(/\s*advo
  document.getElementById('tcs').innerHTML=TCS.map(t=>`<button class="pal ${t[0]===tc?'on':''}" data-c="${t[0]}" style="--c:${t[2]};--cm:${t[2]}" aria-pressed="${t[0]===tc}"><i></i>${t[1]}</button>`).join('');
  document.getElementById('tits').innerHTML=TITS.map(t=>`<button class="pal ${t[0]===tit?'on':''}" data-t="${t[0]}" aria-pressed="${t[0]===tit}">${t[1]}</button>`).join('');
  document.getElementById('lgrid').innerHTML=LOGOS.map((l,k)=>`<button class="opt ${k===sel?'on':''}" data-k="${k}" aria-pressed="${k===sel}"><div class="pv">${l.full(i,n)}</div><b>${l.n}</b><span>${l.d}</span></button>`).join('');
+ document.getElementById('palsc').innerHTML=PALSC.map(p=>`<button class="pal ${p[0]===pal?'on':''}" data-p="${p[0]}" style="--c:${p[2]};--cm:${p[3]}" aria-pressed="${p[0]===pal}"><i></i>${p[1]}</button>`).join('');
  document.getElementById('palsd').innerHTML=PALSD.map(p=>`<button class="pal ${p[0]===pal?'on':''}" data-p="${p[0]}" style="--c:${p[2]}" aria-pressed="${p[0]===pal}"><i></i>${p[1]}</button>`).join('');
  document.getElementById('pals').innerHTML=PALS.map(p=>`<button class="pal ${p[0]===pal?'on':''}" data-p="${p[0]}" style="--c:${p[2]};${p[3]?`--cm:${p[3]}`:''}" aria-pressed="${p[0]===pal}"><i></i>${p[1]}</button>`).join('');
  document.getElementById('navIc').innerHTML=LOGOS[sel].icon(i);

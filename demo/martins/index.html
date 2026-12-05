@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Martins &amp; Martins Advocacia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Marcellus&family=Libre+Baskerville:ital@0;1&family=Montserrat:wght@300;400;500&family=Cinzel:wght@400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Serif+Display:ital@0;1&family=Prata&family=Italiana&family=Gilda+Display&family=Forum&family=Tenor+Sans&family=Josefin+Sans:wght@300;400;500&family=Raleway:wght@300;400;500&family=Lato:wght@300;400&family=Nunito+Sans:wght@300;400;500&family=Poppins:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Marcellus&family=Libre+Baskerville:ital@0;1&family=Montserrat:wght@300;400;500&family=Cinzel:wght@400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: discreto, sofisticado, limpo — "luxo silencioso" de um escritório de alto padrão.
    IDEA: papel de carta timbrado: muito branco, filetes finos, um toque de ouro champanhe e arcos clássicos.
@@ -77,13 +77,13 @@ select option{color:#222;background:#fff}
 :root[data-pal=agua]{--paper:#f8fbfa;--tint:#e8f3ef;--tint2:#d6eae3;--card:#fff;--line:#d3e5de;--brand:#2b6e5e}
 
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-variant-numeric:lining-nums;margin:0;background:var(--paper);color:var(--ink);font:300 16.5px/1.8 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{font-variant-numeric:lining-nums;margin:0;background:var(--paper);color:var(--ink);font:300 calc(16.5px*var(--fz,1))/1.8 var(--fb,Jost),system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--fh,"Cormorant Garamond"),Garamond,Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance;color:var(--tc,var(--ink))}
-h2{font-size:clamp(38px,4.6vw,58px)}h2 em,h1 em{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;color:var(--brand)}
+h2{font-size:calc(clamp(38px,4.6vw,58px)*var(--ft,1))}h2 em,h1 em{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:400;color:var(--brand)}
 .band{padding:clamp(70px,9vw,140px) max(6vw,20px)}.wrap{max-width:1200px;margin:0 auto}
-.eyebrow{display:flex;align-items:center;gap:14px;font:400 12px Jost,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--m3);margin:0 0 24px}
+.eyebrow{display:flex;align-items:center;gap:14px;font:400 12px var(--fb,Jost),sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--m3);margin:0 0 24px}
 .eyebrow::before{content:"";width:36px;height:1px;background:var(--m2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 34px;font:400 12.5px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--brand);cursor:pointer;transition:background .35s,color .35s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 34px;font:400 12.5px var(--fb,Jost),sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--brand);cursor:pointer;transition:background .35s,color .35s}
 .btn.solid{background:linear-gradient(135deg,color-mix(in srgb,var(--m2) 85%,#fff) 0%,var(--m2) 45%,var(--m3) 100%);color:var(--btxt,#fff);border-color:var(--m2);text-shadow:0 1px 1px #0000001f;box-shadow:0 14px 30px -16px #9b7b4b80}.btn.solid:hover{filter:brightness(1.07)}
 .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--m2)}.btn.ghost:hover{background:var(--tint)}
 .btn svg{width:17px;height:17px}
@@ -104,7 +104,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
 .brand .ic{width:50px;height:50px;flex:none}.brand .ic svg{width:100%;height:100%;display:block}
 .brand b{display:block;font:500 19px/1 var(--fh,"Cormorant Garamond"),serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
-.brand small{display:block;font:400 10.5px Jost,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--m3);margin-top:6px}
+.brand small{display:block;font:400 10.5px var(--fb,Jost),sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--m3);margin-top:6px}
 .links{display:flex;gap:26px;margin-left:auto}.links a{white-space:nowrap;color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;position:relative}
 .links a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--m2);transition:right .35s}.links a:hover::after{right:0}
 .nav .btn{min-height:46px;padding:0 22px;white-space:nowrap;flex:none}
@@ -124,8 +124,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <style>
 .hero{padding-top:clamp(50px,7vw,100px);padding-bottom:clamp(50px,7vw,100px);background:linear-gradient(180deg,var(--paper),var(--tint) 140%)}
 .hero .wrap:first-child{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(36px,6vw,96px);align-items:center}
-.hero h1{font-size:clamp(46px,5.8vw,82px);font-weight:400}
-.hero .lead{font-size:18px;color:var(--mut);max-width:31em;margin:30px 0 40px}
+.hero h1{font-size:calc(clamp(46px,5.8vw,82px)*var(--ft,1));font-weight:400}
+.hero .lead{font-size:calc(18px*var(--fz,1));color:var(--mut);max-width:31em;margin:30px 0 40px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
 .arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 0 0;background:radial-gradient(120% 70% at 50% 0%,var(--card) 0%,var(--tint) 55%,var(--tint2) 100%);box-shadow:0 50px 80px -60px #0000004d;display:grid;place-items:center;padding:16% 14% 12%;overflow:hidden}
 .arch::before{content:"";position:absolute;inset:14px;border:1px solid color-mix(in srgb,var(--m2) 55%,transparent);border-radius:999px 999px 0 0;pointer-events:none}
@@ -133,7 +133,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .arch .em{width:100%;position:relative;z-index:1}.arch .em svg{width:100%;height:auto;display:block}
 .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--line)}
 .pillars div{padding:28px 28px 0 0}.pillars div+div{padding-left:28px;border-left:1px solid var(--line)}
-.pillars b{display:block;font:500 25px/1.2 "Cormorant Garamond",serif;margin-bottom:6px}.pillars span{color:var(--mut);font-size:15px}
+.pillars b{display:block;font:500 calc(25px*var(--fz,1))/1.2 "Cormorant Garamond",serif;margin-bottom:6px}.pillars span{color:var(--mut);font-size:calc(15px*var(--fz,1))}
 @media(max-width:880px){.hero .wrap:first-child{grid-template-columns:1fr}.arch{max-width:400px;width:100%;margin:0 auto}.pillars{grid-template-columns:1fr}.pillars div,.pillars div+div{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}}
 </style>
 <header class="hero band" id="topo"><div class="wrap">
@@ -150,17 +150,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <style>
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(44px,5vw,70px)}
-.head p{color:var(--mut);font-size:17.5px;margin:0}
+.head p{color:var(--mut);font-size:calc(17.5px*var(--fz,1));margin:0}
 .group{display:flex;align-items:baseline;gap:18px;margin:clamp(40px,5vw,64px) 0 26px}
-.group span{font:400 12px Jost;letter-spacing:.3em;text-transform:uppercase;color:var(--m3);white-space:nowrap}.group i{flex:1;height:1px;background:var(--line)}
-.group strong{font:italic 400 26px "Bodoni Moda",serif;color:var(--brand);white-space:nowrap}
+.group span{font:400 12px var(--fb,Jost);letter-spacing:.3em;text-transform:uppercase;color:var(--m3);white-space:nowrap}.group i{flex:1;height:1px;background:var(--line)}
+.group strong{font:italic 400 calc(26px*var(--fz,1)) "Bodoni Moda",serif;color:var(--brand);white-space:nowrap}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .card{background:var(--card);border:1px solid var(--line);padding:clamp(28px,3vw,40px);position:relative;transition:border-color .35s,transform .35s,box-shadow .35s}
 .card:hover{border-color:var(--m2);transform:translateY(-3px);box-shadow:0 30px 50px -40px #0000004d}
-.card .n{font:400 13px Jost;letter-spacing:.2em;color:var(--m3)}
-.card h3{font-size:30px;margin:14px 0 10px}.card p{margin:0 0 18px;color:var(--mut);font-size:15.5px}
+.card .n{font:400 calc(13px*var(--fz,1)) var(--fb,Jost);letter-spacing:.2em;color:var(--m3)}
+.card h3{font-size:calc(30px*var(--fz,1));margin:14px 0 10px}.card p{margin:0 0 18px;color:var(--mut);font-size:calc(15.5px*var(--fz,1))}
 .card ul{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
-.card li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;font-size:15px}.card li::before{content:"";height:1px;background:var(--m2);margin-top:13px}
+.card li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;font-size:calc(15px*var(--fz,1))}.card li::before{content:"";height:1px;background:var(--m2);margin-top:13px}
 @media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.head{grid-template-columns:1fr}}@media(max-width:640px){.cards{grid-template-columns:1fr}.group{flex-wrap:wrap}.group i{display:none}}
 </style>
 <section class="band" id="areas"><div class="wrap">
@@ -172,7 +172,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <style>
 .quote{background:var(--tint);text-align:center}
 .quote blockquote{margin:0 auto;max-width:920px;font:italic 400 clamp(30px,3.8vw,50px)/1.3 "Cormorant Garamond",serif;color:var(--ink)}
-.quote .orn{width:120px;margin:0 auto 30px;display:block}.quote cite{display:block;margin-top:28px;font:400 12px Jost;font-style:normal;letter-spacing:.3em;text-transform:uppercase;color:var(--m3)}
+.quote .orn{width:120px;margin:0 auto 30px;display:block}.quote cite{display:block;margin-top:28px;font:400 calc(12px*var(--fz,1)) var(--fb,Jost);font-style:normal;letter-spacing:.3em;text-transform:uppercase;color:var(--m3)}
 </style>
 <section class="band quote"><div class="wrap">
  <svg class="orn" viewBox="0 0 120 20" aria-hidden="true"><path d="M0 10h48M72 10h48" stroke="url(#foil)" stroke-width="1"/><path d="M60 2l8 8-8 8-8-8z" fill="none" stroke="url(#foil)" stroke-width="1.2"/><circle cx="60" cy="10" r="2" fill="url(#foil)"/></svg>
@@ -182,11 +182,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 <style>
 .esc .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,100px)}
-.esc p.t{color:var(--mut);font-size:17px;margin:0 0 18px}
+.esc p.t{color:var(--mut);font-size:calc(17px*var(--fz,1));margin:0 0 18px}
 .socias{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:36px}
 .socia{border:1px solid var(--line);background:var(--card);padding:30px 26px;display:grid;gap:4px;justify-items:start}
 .socia .mono{width:64px;height:64px;margin-bottom:14px}.socia .mono svg{width:100%;height:100%}
-.socia b{font:500 25px/1.2 "Cormorant Garamond",serif}.socia span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--m3)}.socia p{margin:8px 0 0;color:var(--mut);font-size:15px}
+.socia b{font:500 calc(25px*var(--fz,1))/1.2 "Cormorant Garamond",serif}.socia span{font-size:calc(13px*var(--fz,1));letter-spacing:.14em;text-transform:uppercase;color:var(--m3)}.socia p{margin:8px 0 0;color:var(--mut);font-size:calc(15px*var(--fz,1))}
 @media(max-width:880px){.esc .wrap{grid-template-columns:1fr}}@media(max-width:560px){.socias{grid-template-columns:1fr}}
 </style>
 <section class="band esc" id="escritorio"><div class="wrap">
@@ -205,7 +205,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .como{background:var(--tint)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
 .step{background:var(--paper);border-top:1px solid var(--m2);padding:30px 26px 32px}
-.step .n{font:400 13px Jost,sans-serif;letter-spacing:.3em;color:var(--m3)}.step .n::before{content:"PASSO ";}.step h3{font-size:25px;margin:18px 0 8px}.step p{margin:0;color:var(--mut);font-size:15px}
+.step .n{font:400 calc(13px*var(--fz,1)) var(--fb,Jost),sans-serif;letter-spacing:.3em;color:var(--m3)}.step .n::before{content:"PASSO ";}.step h3{font-size:calc(25px*var(--fz,1));margin:18px 0 8px}.step p{margin:0;color:var(--mut);font-size:calc(15px*var(--fz,1))}
 @media(max-width:940px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.steps{grid-template-columns:1fr}}
 </style>
 <section class="band como" id="como"><div class="wrap">
@@ -221,7 +221,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <style>
 .faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,100px)}
 details{border-bottom:1px solid var(--line)}details:first-child{border-top:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font:500 24px/1.3 "Cormorant Garamond",serif;min-height:48px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:24px 0;font:500 calc(24px*var(--fz,1))/1.3 "Cormorant Garamond",serif;min-height:48px}
 summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--m3),var(--m3)) center/14px 1px no-repeat,linear-gradient(var(--m3),var(--m3)) center/1px 14px no-repeat;transition:transform .3s}
 details[open] summary::after{transform:rotate(45deg)}details p{margin:0 0 24px;color:var(--mut);max-width:40em}
 @media(max-width:880px){.faq .wrap{grid-template-columns:1fr}}
@@ -239,16 +239,16 @@ details[open] summary::after{transform:rotate(45deg)}details p{margin:0 0 24px;c
 
 <style>
 .ct{background:var(--tint)}.ct .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,100px);align-items:start}
-.ct p.t{color:var(--mut);font-size:17px;margin:22px 0 0}
+.ct p.t{color:var(--mut);font-size:calc(17px*var(--fz,1));margin:22px 0 0}
 .info{margin-top:40px;display:grid}.info div{padding:18px 0;border-top:1px solid var(--line)}
-.info small{display:block;font:400 11.5px Jost;letter-spacing:.28em;text-transform:uppercase;color:var(--m3);margin-bottom:2px}.info span,.info a{font:400 18px/1.5 Jost,sans-serif;letter-spacing:.02em;font-variant-numeric:lining-nums;color:var(--ink);text-decoration:none}
+.info small{display:block;font:400 11.5px var(--fb,Jost);letter-spacing:.28em;text-transform:uppercase;color:var(--m3);margin-bottom:2px}.info span,.info a{font:400 calc(18px*var(--fz,1))/1.5 var(--fb,Jost),sans-serif;letter-spacing:.02em;font-variant-numeric:lining-nums;color:var(--ink);text-decoration:none}
 form{background:var(--card);border:1px solid var(--line);padding:clamp(26px,3.5vw,46px);display:grid;gap:22px;box-shadow:0 40px 70px -60px #00000059}
-form h3{font-size:30px}
+form h3{font-size:calc(30px*var(--fz,1))}
 label{display:grid;gap:4px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--m3)}
-input,select,textarea{font:300 16.5px Jost,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;min-height:46px;width:100%;border-radius:0;letter-spacing:0;text-transform:none}
+input,select,textarea{font:300 calc(16.5px*var(--fz,1)) var(--fb,Jost),sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;min-height:46px;width:100%;border-radius:0;letter-spacing:0;text-transform:none}
 textarea{min-height:90px;resize:vertical}input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--m2)}
 input::placeholder,textarea::placeholder{color:#b3aca3}
-form .btn{justify-self:start}#ok{display:none;font-size:15px;border-left:2px solid var(--m2);padding:6px 0 6px 14px}#ok a{color:var(--brand)}
+form .btn{justify-self:start}#ok{display:none;font-size:calc(15px*var(--fz,1));border-left:2px solid var(--m2);padding:6px 0 6px 14px}#ok a{color:var(--brand)}
 @media(max-width:880px){.ct .wrap{grid-template-columns:1fr}}
 </style>
 <section class="band ct" id="contato"><div class="wrap">
@@ -283,6 +283,9 @@ form .btn{justify-self:start}#ok{display:none;font-size:15px;border-left:2px sol
  <p class="eyebrow" style="margin:44px 0 0">Paletas de cores · ★ = meio-termo recomendado</p><div class="pals" id="pals" style="margin-top:18px"></div><p class="eyebrow" style="margin:36px 0 0">Fundos coloridos clarinhos, com cor de contraste</p><div class="pals" id="palsc" style="margin-top:18px"></div><p class="eyebrow" style="margin:36px 0 0">Fundos médios · meio-termo, nem claro nem escuro · letras claras</p><div class="pals" id="palsm" style="margin-top:18px"></div><p class="eyebrow" style="margin:36px 0 0">Fundos escuros (opcional) · letras claras</p><div class="pals" id="palsd" style="margin-top:18px"></div>
  <p class="eyebrow" style="margin:44px 0 0">Brilho do dourado</p><div class="pals" id="shs" style="margin-top:18px"></div>
  <p class="eyebrow" style="margin:44px 0 0">Tipo de letra do nome e dos títulos</p><div class="pals" id="fhs" style="margin-top:18px"></div>
+ <p class="eyebrow" style="margin:44px 0 0">Tipo de letra dos textos</p><div class="pals" id="fbs" style="margin-top:18px"></div>
+ <p class="eyebrow" style="margin:44px 0 0">Tamanho das letras dos textos</p><div class="pals" id="fzs" style="margin-top:18px"></div>
+ <p class="eyebrow" style="margin:44px 0 0">Tamanho dos títulos</p><div class="pals" id="fts" style="margin-top:18px"></div>
  <p class="eyebrow" style="margin:44px 0 0">Letras dos títulos: estilo e cor</p><div class="pals" id="tits" style="margin-top:18px"></div><div class="pals" id="tcs" style="margin-top:14px"></div>
  <div class="namebox"><label>Nome do escritório<input id="nm" value="Martins &amp; Martins" maxlength="32"></label></div>
 </div></section>
@@ -291,7 +294,7 @@ form .btn{justify-self:start}#ok{display:none;font-size:15px;border-left:2px sol
 footer{border-top:1px solid var(--line);padding:56px max(6vw,20px) 40px}
 footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:24px 48px;align-items:center}
 footer .fl{width:190px}footer .fl svg{width:100%;height:auto;display:block}
-footer p{margin:0;color:var(--mut);font-size:14px}footer b{font-weight:500;color:var(--ink)}
+footer p{margin:0;color:var(--mut);font-size:calc(14px*var(--fz,1))}footer b{font-weight:500;color:var(--ink)}
 @media(max-width:780px){footer .wrap{grid-template-columns:1fr}}
 </style>
 <footer><div class="wrap">
@@ -526,7 +529,10 @@ const PALSM=[['m_azul','Azul aço','#4e6580'],['m_vinho','Vinho suave','#7a3d4a'
 const PALSD=[['d_marinho','Azul-marinho profundo','#1b2a40'],['d_grafite','Grafite','#2d2c2a'],['d_verde','Verde inglês','#1f3a2e'],['d_vinho','Vinho profundo','#3a1c24'],['d_cafe','Café','#2f241c']];
 let sel=0,pal='equilibrio',tit='duas';try{tit=localStorage.getItem('mm_tit')||'duas'}catch(e){}
 const TCS=[['','Cor padrão','#23211e'],['#111111','Preto','#111111'],['#3a3d42','Grafite','#3a3d42'],['#1c2f55','Azul-marinho','#1c2f55'],['#4a3324','Café','#4a3324'],['#24493a','Verde inglês','#24493a'],['#6e2235','Bordô','#6e2235']];let tc='';try{tc=localStorage.getItem('mm_tc')||''}catch(e){}
-const FONTS=[['','Clássica','Cormorant Garamond'],['Cinzel','Romana (maiúsculas)','Cinzel'],['Bodoni Moda','Moderna de grife','Bodoni Moda'],['Playfair Display','Editorial','Playfair Display'],['Marcellus','Elegante fina','Marcellus'],['Libre Baskerville','Tradicional','Libre Baskerville'],['Montserrat','Moderna sem serifa','Montserrat']];let fh='';try{fh=localStorage.getItem('mm_fh')||''}catch(e){}
+const FONTS=[['','Clássica','Cormorant Garamond'],['Cinzel','Romana (maiúsculas)','Cinzel'],['Bodoni Moda','Moderna de grife','Bodoni Moda'],['Playfair Display','Editorial','Playfair Display'],['Marcellus','Elegante fina','Marcellus'],['Libre Baskerville','Tradicional','Libre Baskerville'],['EB Garamond','Livro antigo','EB Garamond'],['Lora','Suave e legível','Lora'],['DM Serif Display','Revista de luxo','DM Serif Display'],['Prata','Joalheria','Prata'],['Gilda Display','Delicada','Gilda Display'],['Forum','Monumental','Forum'],['Italiana','Fina e alta','Italiana'],['Tenor Sans','Moderna elegante','Tenor Sans'],['Josefin Sans','Geométrica','Josefin Sans'],['Montserrat','Moderna sem serifa','Montserrat'],['Raleway','Leve e moderna','Raleway'],['Poppins','Arredondada moderna','Poppins']];let fh='';try{fh=localStorage.getItem('mm_fh')||''}catch(e){}
+const FBS=[['','Jost (padrão)','Jost'],['Lato','Lato','Lato'],['Nunito Sans','Nunito Sans','Nunito Sans'],['Raleway','Raleway','Raleway'],['Montserrat','Montserrat','Montserrat'],['Poppins','Poppins','Poppins'],['Lora','Lora (com serifa)','Lora'],['EB Garamond','Garamond (com serifa)','EB Garamond']];let fb='';try{fb=localStorage.getItem('mm_fb')||''}catch(e){}
+const FZS=[['.92','Pequena'],['1','Normal'],['1.1','Grande'],['1.2','Bem grande']];let fz='1';try{fz=localStorage.getItem('mm_fz')||'1'}catch(e){}
+const FTS=[['.86','Menores'],['1','Normais'],['1.12','Maiores']];let ft='1';try{ft=localStorage.getItem('mm_ft')||'1'}catch(e){}
 let shine='on';try{shine=localStorage.getItem('mm_shine')||'on'}catch(e){}
 const SHINES=[['on','Dourado com brilho em movimento'],['off','Dourado fixo, sem movimento']];
 const TITS=[['duas','Com destaque colorido (como está)'],['uma','Tudo numa cor só, com itálico'],['reta','Tudo numa cor só, sem itálico']];try{sel=+(localStorage.getItem('mm_logo5')??0);pal=localStorage.getItem('mm_pal2')||pal}catch(e){}
@@ -549,6 +555,13 @@ function paint(){const n=(nm.value.trim()||'Martins & Martins').replace(/\s*advo
  document.querySelectorAll('.socia .mono').forEach(m=>m.innerHTML=`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="none" ${S} stroke-width="1"/><text x="32" y="43" text-anchor="middle" font-family="Bodoni Moda" font-style="italic" font-size="30" ${G}>${m.dataset.ini}</text></svg>`);
  document.getElementById('navName').textContent=n;document.getElementById('qName').textContent=n+' Advocacia';document.title=n+' Advocacia';
  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sel=+b.dataset.k;try{localStorage.setItem('mm_logo5',sel)}catch(e){}paint();window.scrollTo({top:0,behavior:'smooth'})});
+ fb?root.style.setProperty('--fb',`"${fb}"`):root.style.removeProperty('--fb');root.style.setProperty('--fz',fz);root.style.setProperty('--ft',ft);
+ document.getElementById('fbs').innerHTML=FBS.map(f=>`<button class="pal ${f[0]===fb?'on':''}" data-fb="${f[0]}" style="font-family:'${f[2]}',sans-serif">${f[1]}</button>`).join('');
+ document.getElementById('fzs').innerHTML=FZS.map(f=>`<button class="pal ${f[0]===fz?'on':''}" data-fz="${f[0]}">${f[1]}</button>`).join('');
+ document.getElementById('fts').innerHTML=FTS.map(f=>`<button class="pal ${f[0]===ft?'on':''}" data-ft="${f[0]}">${f[1]}</button>`).join('');
+ document.querySelectorAll('[data-fb]').forEach(b=>b.onclick=()=>{fb=b.dataset.fb;try{localStorage.setItem('mm_fb',fb)}catch(e){}paint()});
+ document.querySelectorAll('[data-fz]').forEach(b=>b.onclick=()=>{fz=b.dataset.fz;try{localStorage.setItem('mm_fz',fz)}catch(e){}paint()});
+ document.querySelectorAll('[data-ft]').forEach(b=>b.onclick=()=>{ft=b.dataset.ft;try{localStorage.setItem('mm_ft',ft)}catch(e){}paint()});
  document.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{shine=b.dataset.sh;try{localStorage.setItem('mm_shine',shine)}catch(e){}paint()});
  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{fh=b.dataset.f;try{localStorage.setItem('mm_fh',fh)}catch(e){}paint()});
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{tc=b.dataset.c;try{localStorage.setItem('mm_tc',tc)}catch(e){}paint()});

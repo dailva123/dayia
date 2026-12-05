@@ -19,6 +19,16 @@
 :root[data-pal=vinho]{--brand:#8c1f3c;--tint:#fbf0f2;--tint2:#f5dfe4;--line:#eed8dd}
 :root[data-pal=taupe]{--paper:#efe3d1;--tint:#e6d5bd;--tint2:#dbc6a8;--card:#f8f0e4;--ink:#2d241c;--mut:#5e4f40;--line:#d8c4a6;--brand:#7a4d22}
 select option{color:#222;background:#fff}
+:root[data-pal^=m_],:root[data-pal^=d_]{--btxt:#2a1d10}
+:root[data-pal^=m_] .btn.solid,:root[data-pal^=d_] .btn.solid{text-shadow:none;font-weight:500}
+:root[data-pal=m_azul]{--paper:#4e6580;--tint:#465b74;--tint2:#3f5268;--card:#57708d;--ink:#fbf7ef;--mut:#dbe3ec;--line:#6a8099;--brand:#f3d9a4;--m1:#fbe9c2;--m2:#e2c07f;--m3:#c49a52}
+:root[data-pal=m_vinho]{--paper:#7a3d4a;--tint:#6f3743;--tint2:#64313c;--card:#854654;--ink:#fbf7ef;--mut:#ecd8dc;--line:#93596a;--brand:#f3d9a4;--m1:#fbe9c2;--m2:#e2c07f;--m3:#c49a52}
+:root[data-pal=m_musgo]{--paper:#566a52;--tint:#4e604a;--tint2:#465642;--card:#60755b;--ink:#fbf7ef;--mut:#dde5d9;--line:#71856b;--brand:#f3d9a4;--m1:#fbe9c2;--m2:#e2c07f;--m3:#c49a52}
+:root[data-pal=m_terracota]{--paper:#97573f;--tint:#8a4f39;--tint2:#7d4733;--card:#a26248;--ink:#fbf7ef;--mut:#f3ddd2;--line:#ad735b;--brand:#fbe3b4;--m1:#fbe9c2;--m2:#e2c07f;--m3:#c49a52}
+:root[data-pal=m_chumbo]{--paper:#5b5f65;--tint:#53575c;--tint2:#4b4f54;--card:#65696f;--ink:#fbf7ef;--mut:#e2e4e7;--line:#75797f;--brand:#f3d9a4;--m1:#fbe9c2;--m2:#e2c07f;--m3:#c49a52}
+:root[data-pal=m_petroleo]{--paper:#3f6b72;--tint:#396168;--tint2:#33575d;--card:#46767e;--ink:#fbf7ef;--mut:#d8e8ea;--line:#5a858c;--brand:#f6dcaa;--m1:#fbe9c2;--m2:#e2c07f;--m3:#c49a52}
+:root[data-pal=m_ameixa]{--paper:#66506e;--tint:#5c4864;--tint2:#52405a;--card:#715a7a;--ink:#fbf7ef;--mut:#e6dcea;--line:#82698b;--brand:#f3d9a4;--m1:#fbe9c2;--m2:#e2c07f;--m3:#c49a52}
+
 :root[data-pal=c_azul]{--paper:#e7f0fa;--tint:#d6e6f6;--tint2:#c4d9ef;--card:#f7fbff;--ink:#13223a;--mut:#3f5068;--line:#c6d8ec;--brand:#b4532a}
 :root[data-pal=c_rosa]{--paper:#fbe8ee;--tint:#f5d6e0;--tint2:#edc2d1;--card:#fff6f9;--ink:#2a1720;--mut:#5e4450;--line:#eec7d4;--brand:#1d5c4a}
 :root[data-pal=c_vermelho]{--paper:#f9e3e0;--tint:#f2cfca;--tint2:#e9bab3;--card:#fff5f3;--ink:#2b1513;--mut:#5f413d;--line:#ebc3bd;--brand:#1e3a5f}
@@ -74,7 +84,7 @@ h2{font-size:clamp(38px,4.6vw,58px)}h2 em,h1 em{font-family:"Bodoni Moda",serif;
 .eyebrow{display:flex;align-items:center;gap:14px;font:400 12px Jost,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--m3);margin:0 0 24px}
 .eyebrow::before{content:"";width:36px;height:1px;background:var(--m2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 34px;font:400 12.5px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid var(--brand);cursor:pointer;transition:background .35s,color .35s}
-.btn.solid{background:linear-gradient(135deg,color-mix(in srgb,var(--m2) 85%,#fff) 0%,var(--m2) 45%,var(--m3) 100%);color:#fff;border-color:var(--m2);text-shadow:0 1px 1px #0000001f;box-shadow:0 14px 30px -16px #9b7b4b80}.btn.solid:hover{filter:brightness(1.07)}
+.btn.solid{background:linear-gradient(135deg,color-mix(in srgb,var(--m2) 85%,#fff) 0%,var(--m2) 45%,var(--m3) 100%);color:var(--btxt,#fff);border-color:var(--m2);text-shadow:0 1px 1px #0000001f;box-shadow:0 14px 30px -16px #9b7b4b80}.btn.solid:hover{filter:brightness(1.07)}
 .btn.ghost{background:var(--card);color:var(--ink);border-color:var(--m2)}.btn.ghost:hover{background:var(--tint)}
 .btn svg{width:17px;height:17px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--m2);outline-offset:3px}
@@ -270,7 +280,7 @@ form .btn{justify-self:start}#ok{display:none;font-size:15px;border-left:2px sol
 <section class="band cfg" id="logos"><div class="wrap">
  <div class="head"><div><p class="eyebrow">Para as sócias</p><h2>Escolha o <em>logo</em> e as cores</h2></div><p>Toque numa proposta de logo e numa paleta: o site inteiro muda na hora. Dá para testar outro nome também.</p></div>
  <div class="lg" id="lgrid"></div>
- <p class="eyebrow" style="margin:44px 0 0">Paletas de cores · ★ = meio-termo recomendado</p><div class="pals" id="pals" style="margin-top:18px"></div><p class="eyebrow" style="margin:36px 0 0">Fundos coloridos clarinhos, com cor de contraste</p><div class="pals" id="palsc" style="margin-top:18px"></div><p class="eyebrow" style="margin:36px 0 0">Fundos escuros (opcional) · letras claras</p><div class="pals" id="palsd" style="margin-top:18px"></div>
+ <p class="eyebrow" style="margin:44px 0 0">Paletas de cores · ★ = meio-termo recomendado</p><div class="pals" id="pals" style="margin-top:18px"></div><p class="eyebrow" style="margin:36px 0 0">Fundos coloridos clarinhos, com cor de contraste</p><div class="pals" id="palsc" style="margin-top:18px"></div><p class="eyebrow" style="margin:36px 0 0">Fundos médios · meio-termo, nem claro nem escuro · letras claras</p><div class="pals" id="palsm" style="margin-top:18px"></div><p class="eyebrow" style="margin:36px 0 0">Fundos escuros (opcional) · letras claras</p><div class="pals" id="palsd" style="margin-top:18px"></div>
  <p class="eyebrow" style="margin:44px 0 0">Brilho do dourado</p><div class="pals" id="shs" style="margin-top:18px"></div>
  <p class="eyebrow" style="margin:44px 0 0">Tipo de letra do nome e dos títulos</p><div class="pals" id="fhs" style="margin-top:18px"></div>
  <p class="eyebrow" style="margin:44px 0 0">Letras dos títulos: estilo e cor</p><div class="pals" id="tits" style="margin-top:18px"></div><div class="pals" id="tcs" style="margin-top:14px"></div>
@@ -512,6 +522,7 @@ const LOGOS=[
 ];
 const PALS=[['equilibrio','★ Meio-termo: areia & azul','#1f3a5f','#d4a347'],['equilibrio2','★ Meio-termo: rosé & bordô','#6b2a35','#d4a347'],['equilibrio3','★ Meio-termo: sálvia & verde','#22513d','#d4a347'],['champanhe','Branco & ouro','#fff6e6'],['dourado','Dourado','#f0d9a6'],['marinho','Azul real','#173a7a'],['salvia','Verde esmeralda','#22634a'],['vinho','Bordô','#8c1f3c'],['taupe','Areia dourada','#dbc6a8'],['rose','Rosé champanhe','#f1d7cd'],['cinza','Cinza elegante','#dcdee0'],['fcinza','Fundo cinza','#cdd0d4'],['cinzaprata','Cinza & prata','#d3d6da','#8d97a3'],['agua','Verde-água','#d6eae3'],['marfim','Marfim & preto','#111111'],['prata','Prata','#e1e5ea','#9aa3ae'],['rosegold','Ouro rosé','#f4dad1','#c98a72'],['bronze','Bronze','#ead8c3','#9a6230'],['lavanda','Lavanda','#e5dff3'],['ceu','Azul-céu','#dce9f6'],['pessego','Pêssego','#f9dcc8'],['terracota','Terracota suave','#9c4a2c'],['menta','Menta','#d5eedf'],['mostarda','Mostarda','#f5e3b1'],['champmedio','Fundo champanhe','#dcc8a6'],['caramelo','Fundo caramelo','#d5bc9c'],['greige','Fundo greige','#d0c9bf'],['roseantigo','Fundo rosé antigo','#d8bdb2','#c08b6d'],['salviamedia','Fundo sálvia','#c6d3c2'],['azulcinza','Fundo azul-acinzentado','#c3ced8']];
 const PALSC=[['c_azul','Azul clarinho + terracota','#c4d9ef','#b4532a'],['c_rosa','Rosa clarinho + verde','#edc2d1','#1d5c4a'],['c_vermelho','Vermelho clarinho + marinho','#e9bab3','#1e3a5f'],['c_preto','Grafite clarinho + bordô','#bdbfc3','#8a1c2b'],['c_cinza','Cinza clarinho + azul','#d4d7db','#1f4e79'],['c_amarelo','Amarelo clarinho + marinho','#ecdca3','#1f3a5f'],['c_lilas','Lilás clarinho + dourado','#d6caee','#8a5a00'],['c_verde','Verde clarinho + bordô','#bfdfcb','#8a1c2b']];
+const PALSM=[['m_azul','Azul aço','#4e6580'],['m_vinho','Vinho suave','#7a3d4a'],['m_musgo','Verde musgo','#566a52'],['m_terracota','Terracota','#97573f'],['m_chumbo','Cinza chumbo','#5b5f65'],['m_petroleo','Petróleo suave','#3f6b72'],['m_ameixa','Ameixa','#66506e']];
 const PALSD=[['d_marinho','Azul-marinho profundo','#1b2a40'],['d_grafite','Grafite','#2d2c2a'],['d_verde','Verde inglês','#1f3a2e'],['d_vinho','Vinho profundo','#3a1c24'],['d_cafe','Café','#2f241c']];
 let sel=0,pal='equilibrio',tit='duas';try{tit=localStorage.getItem('mm_tit')||'duas'}catch(e){}
 const TCS=[['','Cor padrão','#23211e'],['#111111','Preto','#111111'],['#3a3d42','Grafite','#3a3d42'],['#1c2f55','Azul-marinho','#1c2f55'],['#4a3324','Café','#4a3324'],['#24493a','Verde inglês','#24493a'],['#6e2235','Bordô','#6e2235']];let tc='';try{tc=localStorage.getItem('mm_tc')||''}catch(e){}
@@ -529,6 +540,7 @@ function paint(){const n=(nm.value.trim()||'Martins & Martins').replace(/\s*advo
  document.getElementById('tits').innerHTML=TITS.map(t=>`<button class="pal ${t[0]===tit?'on':''}" data-t="${t[0]}" aria-pressed="${t[0]===tit}">${t[1]}</button>`).join('');
  document.getElementById('lgrid').innerHTML=LOGOS.map((l,k)=>`<button class="opt ${k===sel?'on':''}" data-k="${k}" aria-pressed="${k===sel}"><div class="pv">${l.full(i,n)}</div><b>${l.n}</b><span>${l.d}</span></button>`).join('');
  document.getElementById('palsc').innerHTML=PALSC.map(p=>`<button class="pal ${p[0]===pal?'on':''}" data-p="${p[0]}" style="--c:${p[2]};--cm:${p[3]}" aria-pressed="${p[0]===pal}"><i></i>${p[1]}</button>`).join('');
+ document.getElementById('palsm').innerHTML=PALSM.map(p=>`<button class="pal ${p[0]===pal?'on':''}" data-p="${p[0]}" style="--c:${p[2]};--cm:#e2c07f" aria-pressed="${p[0]===pal}"><i></i>${p[1]}</button>`).join('');
  document.getElementById('palsd').innerHTML=PALSD.map(p=>`<button class="pal ${p[0]===pal?'on':''}" data-p="${p[0]}" style="--c:${p[2]}" aria-pressed="${p[0]===pal}"><i></i>${p[1]}</button>`).join('');
  document.getElementById('pals').innerHTML=PALS.map(p=>`<button class="pal ${p[0]===pal?'on':''}" data-p="${p[0]}" style="--c:${p[2]};${p[3]?`--cm:${p[3]}`:''}" aria-pressed="${p[0]===pal}"><i></i>${p[1]}</button>`).join('');
  document.getElementById('navIc').innerHTML=LOGOS[sel].icon(i);

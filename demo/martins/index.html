@@ -262,6 +262,7 @@ form .btn{justify-self:start}#ok{display:none;font-size:15px;border-left:2px sol
  <div class="head"><div><p class="eyebrow">Para as sócias</p><h2>Escolha o <em>logo</em> e as cores</h2></div><p>Toque numa proposta de logo e numa paleta: o site inteiro muda na hora. Dá para testar outro nome também.</p></div>
  <div class="lg" id="lgrid"></div>
  <p class="eyebrow" style="margin:44px 0 0">Paletas de cores · ★ = meio-termo recomendado</p><div class="pals" id="pals" style="margin-top:18px"></div><p class="eyebrow" style="margin:36px 0 0">Fundos escuros (opcional)</p><div class="pals" id="palsd" style="margin-top:18px"></div>
+ <p class="eyebrow" style="margin:44px 0 0">Brilho do dourado</p><div class="pals" id="shs" style="margin-top:18px"></div>
  <p class="eyebrow" style="margin:44px 0 0">Tipo de letra do nome e dos títulos</p><div class="pals" id="fhs" style="margin-top:18px"></div>
  <p class="eyebrow" style="margin:44px 0 0">Letras dos títulos: estilo e cor</p><div class="pals" id="tits" style="margin-top:18px"></div><div class="pals" id="tcs" style="margin-top:14px"></div>
  <div class="namebox"><label>Nome do escritório<input id="nm" value="Martins &amp; Martins" maxlength="32"></label></div>
@@ -491,11 +492,15 @@ const PALSD=[['d_marinho','Azul-marinho profundo','#1b2a40'],['d_grafite','Grafi
 let sel=0,pal='equilibrio',tit='duas';try{tit=localStorage.getItem('mm_tit')||'duas'}catch(e){}
 const TCS=[['','Cor padrão','#23211e'],['#111111','Preto','#111111'],['#3a3d42','Grafite','#3a3d42'],['#1c2f55','Azul-marinho','#1c2f55'],['#4a3324','Café','#4a3324'],['#24493a','Verde inglês','#24493a'],['#6e2235','Bordô','#6e2235']];let tc='';try{tc=localStorage.getItem('mm_tc')||''}catch(e){}
 const FONTS=[['','Clássica','Cormorant Garamond'],['Cinzel','Romana (maiúsculas)','Cinzel'],['Bodoni Moda','Moderna de grife','Bodoni Moda'],['Playfair Display','Editorial','Playfair Display'],['Marcellus','Elegante fina','Marcellus'],['Libre Baskerville','Tradicional','Libre Baskerville'],['Montserrat','Moderna sem serifa','Montserrat']];let fh='';try{fh=localStorage.getItem('mm_fh')||''}catch(e){}
+let shine='on';try{shine=localStorage.getItem('mm_shine')||'on'}catch(e){}
+const SHINES=[['on','Dourado com brilho em movimento'],['off','Dourado fixo, sem movimento']];
 const TITS=[['duas','Com destaque colorido (como está)'],['uma','Tudo numa cor só, com itálico'],['reta','Tudo numa cor só, sem itálico']];try{sel=+(localStorage.getItem('mm_logo5')??0);pal=localStorage.getItem('mm_pal2')||pal}catch(e){}
 if(!LOGOS[sel])sel=0;
 const nm=document.getElementById('nm'),root=document.documentElement;
 function paint(){const n=(nm.value.trim()||'Martins & Martins').replace(/\s*advocacia\s*$/i,''),i=ini(n);
- root.dataset.pal=pal;root.dataset.tit=tit;tc?root.style.setProperty('--tc',tc):root.style.removeProperty('--tc');
+ root.dataset.pal=pal;
+ {const g=document.getElementById('foil'),an=g.querySelector('animateTransform');if(shine==='off'&&an){g._an=an;an.remove();g.removeAttribute('gradientTransform')}else if(shine==='on'&&!an&&g._an){g.appendChild(g._an)}}
+ document.getElementById('shs').innerHTML=SHINES.map(t=>`<button class="pal ${t[0]===shine?'on':''}" data-sh="${t[0]}" aria-pressed="${t[0]===shine}">${t[1]}</button>`).join('');root.dataset.tit=tit;tc?root.style.setProperty('--tc',tc):root.style.removeProperty('--tc');
  document.getElementById('tcs').innerHTML=TCS.map(t=>`<button class="pal ${t[0]===tc?'on':''}" data-c="${t[0]}" style="--c:${t[2]};--cm:${t[2]}" aria-pressed="${t[0]===tc}"><i></i>${t[1]}</button>`).join('');
  document.getElementById('tits').innerHTML=TITS.map(t=>`<button class="pal ${t[0]===tit?'on':''}" data-t="${t[0]}" aria-pressed="${t[0]===tit}">${t[1]}</button>`).join('');
  document.getElementById('lgrid').innerHTML=LOGOS.map((l,k)=>`<button class="opt ${k===sel?'on':''}" data-k="${k}" aria-pressed="${k===sel}"><div class="pv">${l.full(i,n)}</div><b>${l.n}</b><span>${l.d}</span></button>`).join('');
@@ -507,6 +512,7 @@ function paint(){const n=(nm.value.trim()||'Martins & Martins').replace(/\s*advo
  document.querySelectorAll('.socia .mono').forEach(m=>m.innerHTML=`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="none" ${S} stroke-width="1"/><text x="32" y="43" text-anchor="middle" font-family="Bodoni Moda" font-style="italic" font-size="30" ${G}>${m.dataset.ini}</text></svg>`);
  document.getElementById('navName').textContent=n;document.getElementById('qName').textContent=n+' Advocacia';document.title=n+' Advocacia';
  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{sel=+b.dataset.k;try{localStorage.setItem('mm_logo5',sel)}catch(e){}paint();window.scrollTo({top:0,behavior:'smooth'})});
+ document.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{shine=b.dataset.sh;try{localStorage.setItem('mm_shine',shine)}catch(e){}paint()});
  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{fh=b.dataset.f;try{localStorage.setItem('mm_fh',fh)}catch(e){}paint()});
  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{tc=b.dataset.c;try{localStorage.setItem('mm_tc',tc)}catch(e){}paint()});
  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tit=b.dataset.t;try{localStorage.setItem('mm_tit',tit)}catch(e){}paint()});

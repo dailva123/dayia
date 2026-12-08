@@ -250,7 +250,7 @@ window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();PED
 (function(){
   try{
     var pasta=location.origin+location.pathname.replace(/[^\/]*$/,""),ini=location.href.split("#")[0];
-    var m={name:"Divulga Fácil",short_name:"Divulga Fácil",id:pasta,start_url:ini,scope:pasta,display:"standalone",orientation:"portrait",background_color:"#0E2238",theme_color:"#0E2238",lang:"pt-BR",
+    var m={name:"Divulga Fácil",short_name:"Divulga Fácil",id:pasta,start_url:ini,scope:pasta,display:"standalone",orientation:"portrait",background_color:"#FAF8F4",theme_color:"#FAF8F4",lang:"pt-BR",
       icons:[{src:pasta+"icon-192.png",sizes:"192x192",type:"image/png",purpose:"any"},{src:pasta+"icon-512.png",sizes:"512x512",type:"image/png",purpose:"any"},{src:pasta+"icon-512.png",sizes:"512x512",type:"image/png",purpose:"maskable"}]};
     var l=document.createElement("link");l.rel="manifest";l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));document.head.appendChild(l);
   }catch(e){}

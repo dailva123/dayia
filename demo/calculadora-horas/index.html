@@ -130,6 +130,9 @@ footer img{height:22px}
         <div><label for="heSal">Salário mensal (R$)</label><input id="heSal" inputmode="decimal" placeholder="3.000,00"></div>
         <div><label for="heDiv">Jornada contratual</label><select id="heDiv"><option value="220">44h por semana (divisor 220)</option><option value="200">40h por semana (divisor 200)</option><option value="180">36h por semana (divisor 180)</option><option value="150">30h por semana (divisor 150)</option></select></div>
         <div><label for="heJor">Horas por dia</label><input id="heJor" type="time" value="08:00"></div>
+        <div><label for="pHe">Hora extra (dias normais)</label><select id="pHe"><option value="50">50%</option><option value="60">60%</option><option value="70">70%</option><option value="75">75%</option><option value="100">100%</option></select></div>
+        <div><label for="pDom">Domingos e feriados</label><select id="pDom"><option value="100">100%</option><option value="150">150%</option></select></div>
+        <div><label for="pNot">Adicional noturno</label><select id="pNot"><option value="20">20%</option><option value="25">25%</option><option value="30">30%</option><option value="40">40%</option><option value="50">50%</option></select><div class="dica">Mude se a convenção coletiva for diferente.</div></div>
         <div class="modo-rap"><label for="heMeses">Período (meses)</label><input id="heMeses" type="number" min="1" max="60" value="12"><div class="dica">Até 60 meses (5 anos).</div></div>
       </div>
     </div>
@@ -220,7 +223,7 @@ footer img{height:22px}
     <div class="card">
       <div class="rel-cab"><b>Relatório de horas e honorários</b><div id="relInfoHon" style="font-size:13px;color:#555"></div></div>
       <h2>Resumo por cliente</h2>
-      <p class="sub so-tela">Defina o valor da hora de cada cliente. Pode ser diferente para cada um.</p>
+      <p class="sub so-tela">✏️ Toque no <b>valor da hora</b> para mudar. Cada cliente pode ter um valor diferente.</p>
       <div class="grid so-tela" style="margin:0 0 12px"><div><label for="fMes">Período</label><select id="fMes"></select></div></div>
       <div class="scroll"><table class="resp">
         <thead><tr><th>Cliente / caso</th><th class="n">Valor da hora</th><th class="n">Horas</th><th class="n">Honorários</th></tr></thead>
@@ -279,7 +282,7 @@ footer img{height:22px}
   }});
 
   /* ========== HORAS EXTRAS ========== */
-  var campos={heEmp:'emp',heNome:'nome',heSal:'sal',heDiv:'div',heJor:'jor',heMeses:'meses',rEnt:'ent',rSai:'sai',rInt:'int',rDias:'dias',rDom:'dom'};
+  var campos={pHe:'pHe',pDom:'pDom',pNot:'pNot',heEmp:'emp',heNome:'nome',heSal:'sal',heDiv:'div',heJor:'jor',heMeses:'meses',rEnt:'ent',rSai:'sai',rInt:'int',rDias:'dias',rDom:'dom'};
   Object.keys(campos).forEach(function(id){var k=campos[id];if(D.he[k]!=null&&D.he[k]!=='')$(id).value=D.he[k];$(id).oninput=function(){D.he[k]=$(id).value;salvar();calcHe()}});
   $('oReflexos').checked=D.he.refl!==false;$('oMulta').checked=!!D.he.multa;
   $('oReflexos').onchange=function(){D.he.refl=this.checked;salvar();calcHe()};
@@ -307,10 +310,11 @@ footer img{height:22px}
       D.he.lista.forEach(function(x,i){
         var c=calcDia(x.ent,x.sai,x.int,x.dom);if(x.dom)h100+=c.ext;else h50+=c.ext;hn+=c.not;
         var txt=dataBR(x.data);if(q&&txt.indexOf(q)<0)return;
-        h.push('<tr><td data-l="Data">'+txt+(x.dom?' <span class="tag">100%</span>':'')+'</td><td data-l="Horário">'+x.ent+' às '+x.sai+(x.int?' <small style="color:var(--mut)">(−'+x.int+'min)</small>':'')+'</td><td class="n" data-l="Trabalhado">'+hm(c.trab)+'</td><td class="n" data-l="Extras">'+hm(c.ext)+'</td><td class="n" data-l="Noturnas">'+hm(c.not)+'</td><td class="n x"><button class="del" data-i="'+i+'">Excluir</button></td></tr>');
+        h.push('<tr><td data-l="Data">'+txt+(x.dom?' <span class="tag">100%</span>':'')+'</td><td data-l="Horário">'+x.ent+' às '+x.sai+(x.int?' <small style="color:var(--mut)">(−'+x.int+'min)</small>':'')+'</td><td class="n" data-l="Trabalhado">'+hm(c.trab)+'</td><td class="n" data-l="Extras">'+hm(c.ext)+'</td><td class="n" data-l="Noturnas">'+hm(c.not)+'</td><td class="n x"><button class="del ed" data-e="'+i+'" style="color:var(--brand);margin-right:10px">Editar</button><button class="del" data-i="'+i+'">Excluir</button></td></tr>');
       });
       $('tbHe').innerHTML=h.join('');$('vazioHe').style.display=D.he.lista.length?'none':'block';
-      $('tbHe').querySelectorAll('.del').forEach(function(b){b.onclick=function(){D.he.lista.splice(+b.dataset.i,1);salvar();calcHe()}});
+      $('tbHe').querySelectorAll('.del[data-i]').forEach(function(b){b.onclick=function(){D.he.lista.splice(+b.dataset.i,1);salvar();calcHe()}});
+      $('tbHe').querySelectorAll('.ed').forEach(function(b){b.onclick=function(){var x=D.he.lista[+b.dataset.e];editHe=+b.dataset.e;$('dData').value=x.data;$('dEnt').value=x.ent;$('dSai').value=x.sai;$('dInt').value=x.int;$('dDom').checked=!!x.dom;$('addDia').textContent='💾 Salvar alteração';$('dData').scrollIntoView({behavior:'smooth',block:'center'})}});
       if(D.he.lista.length)periodo='Cartão de ponto: '+dataBR(D.he.lista[0].data)+' a '+dataBR(D.he.lista[D.he.lista.length-1].data)+' ('+D.he.lista.length+' dias)';
     }else{
       var meses=Math.min(60,Math.max(1,+D.he.meses||1)),dias=+D.he.dias||6,semMes=30/7;
@@ -322,8 +326,9 @@ footer img{height:22px}
       hn=c.not*(dias*semMes+domMes)*meses;
       periodo='Estimativa: '+meses+' '+(meses>1?'meses':'mês')+', das '+D.he.ent+' às '+D.he.sai+', '+dias+' dias por semana';
     }
-    var v50=vh*1.5*h50/60,v100=vh*2*h100/60,vn=vh*0.2*hn/60,base=v50+v100+vn;
-    var linhas=[['Horas extras 50%',hm(h50),v50],['Horas extras 100% (domingos e feriados)',hm(h100),v100],['Adicional noturno 20%',hm(hn),vn]];
+    var pH=(+D.he.pHe||50),pD=(+D.he.pDom||100),pN=(+D.he.pNot||20);
+    var v50=vh*(1+pH/100)*h50/60,v100=vh*(1+pD/100)*h100/60,vn=vh*pN/100*hn/60,base=v50+v100+vn;
+    var linhas=[['Horas extras '+pH+'%',hm(h50),v50],['Horas extras '+pD+'% (domingos e feriados)',hm(h100),v100],['Adicional noturno '+pN+'%',hm(hn),vn]];
     var tot=base;
     if(D.he.refl!==false){
       var dsr=base/6,b2=base+dsr,dec=b2/12,fer=b2/12*4/3,fgts=(b2+dec)*0.08;
@@ -335,8 +340,11 @@ footer img{height:22px}
     $('kHora').textContent=brl(vh);$('kHoras').textContent=hm(h50+h100);$('kNot').textContent=hm(hn);$('kTot').textContent=brl(tot);
     $('relInfo').innerHTML=(D.he.emp?'Cliente: <b>'+esc(D.he.emp)+'</b> · ':'')+(D.he.nome?'Trabalhador: <b>'+esc(D.he.nome)+'</b> · ':'')+'Salário: '+brl(num(D.he.sal))+'<br>'+esc(periodo)+' · Emitido em '+dataBR(hoje());
   }
+  var editHe=-1;
   $('addDia').onclick=function(){
     if(!$('dData').value||!$('dEnt').value||!$('dSai').value){toast('Preencha data, entrada e saída.');return}
+    var novo={data:$('dData').value,ent:$('dEnt').value,sai:$('dSai').value,int:+$('dInt').value||0,dom:$('dDom').checked};
+    if(editHe>=0){D.he.lista[editHe]=novo;editHe=-1;$('addDia').textContent='+ Lançar dia';$('dDom').checked=false;salvar();calcHe();toast('Alteração salva ✓');return}
     D.he.lista.push({data:$('dData').value,ent:$('dEnt').value,sai:$('dSai').value,int:+$('dInt').value||0,dom:$('dDom').checked});
     var d=new Date($('dData').value+'T12:00');d.setDate(d.getDate()+1);$('dData').value=d.toISOString().slice(0,10);$('dDom').checked=false;
     salvar();calcHe();toast('Dia lançado ✓');
@@ -360,7 +368,7 @@ footer img{height:22px}
       var m=minDur(x),v=valorCli(x.cli)*m/60;tm+=m;tv+=v;
       por[x.cli]=por[x.cli]||{m:0,v:0};por[x.cli].m+=m;por[x.cli].v+=v;
       if(q&&(x.cli+' '+(x.desc||'')).toLowerCase().indexOf(q)<0)return;
-      h.push('<tr><td data-l="Data">'+dataBR(x.data)+'</td><td data-l="Cliente">'+esc(x.cli)+'</td><td data-l="Atividade">'+esc(x.desc||'—')+'</td><td class="n" data-l="Tempo">'+hm(m)+'</td><td class="n" data-l="Valor">'+brl(v)+'</td><td class="n x"><button class="del" data-i="'+i+'">Excluir</button></td></tr>');
+      h.push('<tr><td data-l="Data">'+dataBR(x.data)+'</td><td data-l="Cliente">'+esc(x.cli)+'</td><td data-l="Atividade">'+esc(x.desc||'—')+'</td><td class="n" data-l="Tempo">'+hm(m)+'</td><td class="n" data-l="Valor">'+brl(v)+'</td><td class="n x"><button class="del ed" data-e="'+i+'" style="color:var(--brand);margin-right:10px">Editar</button><button class="del" data-i="'+i+'">Excluir</button></td></tr>');
     });
     $('tbHon').innerHTML=h.join('');$('vazioHon').style.display=h.length?'none':'block';
     var cl=Object.keys(por).sort();
@@ -371,10 +379,13 @@ footer img{height:22px}
     var todos={};D.hon.itens.forEach(function(x){todos[x.cli]=1});
     $('listaCli').innerHTML=Object.keys(todos).sort().map(function(k){return '<option value="'+esc(k)+'">'}).join('');
     $('relInfoHon').textContent='Período: '+(f==='*'?'todos os meses':rotMes(f))+' · Emitido em '+dataBR(hoje());
-    $('tbHon').querySelectorAll('.del').forEach(function(b){b.onclick=function(){D.hon.itens.splice(+b.dataset.i,1);salvar();montaMeses();calcHon()}});
+    $('tbHon').querySelectorAll('.del[data-i]').forEach(function(b){b.onclick=function(){D.hon.itens.splice(+b.dataset.i,1);salvar();montaMeses();calcHon()}});
+    $('tbHon').querySelectorAll('.ed').forEach(function(b){b.onclick=function(){var x=D.hon.itens[+b.dataset.e];editHon=+b.dataset.e;$('tCli').value=x.cli;$('tData').value=x.data;$('tIni').value=x.ini||'';$('tFim').value=x.fim||'';$('tDesc').value=x.desc||'';$('addTempo').textContent='💾 Salvar alteração';$('tCli').scrollIntoView({behavior:'smooth',block:'center'})}});
   }
+  var editHon=-1;
   $('addTempo').onclick=function(){
     var c=$('tCli').value.trim();if(!c||!$('tData').value){toast('Preencha o cliente e a data.');return}
+    if(editHon>=0){D.hon.itens[editHon]={cli:c,data:$('tData').value,ini:$('tIni').value,fim:$('tFim').value,desc:$('tDesc').value.trim()};editHon=-1;$('addTempo').textContent='+ Registrar';$('tDesc').value='';salvar();montaMeses();calcHon();toast('Alteração salva ✓');return}
     D.hon.itens.push({cli:c,data:$('tData').value,ini:$('tIni').value,fim:$('tFim').value,desc:$('tDesc').value.trim()});
     $('tDesc').value='';salvar();montaMeses();$('fMes').value=$('tData').value.slice(0,7);calcHon();
     toast(valorCli(c)?'Registrado ✓':'Registrado ✓ Coloque o valor da hora deste cliente no resumo.');

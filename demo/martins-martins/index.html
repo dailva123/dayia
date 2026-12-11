@@ -395,6 +395,14 @@ h1,h2,h3,.marca b,.passos b,.mod-cx h3,.foto,.sub-tit h3,.card h3,.adv h3,.resul
 .marca b,.marca small,footer .marca b{color:#C6A66B!important}
 .hc{border-color:#C6A66B}
 .hlinks small{color:#A39C90}
+
+.faq{max-width:820px;border-top:1px solid var(--linha)}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:600;font-size:16px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'+';position:absolute;right:6px;top:14px;font-size:22px;font-weight:300;color:var(--ouroEsc)}
+.faq details[open] summary:after{content:'–'}
+.faq details p{margin:0 0 18px;color:var(--mut);max-width:700px}
 </style>
 </head>
 <body>
@@ -407,6 +415,7 @@ h1,h2,h3,.marca b,.passos b,.mod-cx h3,.foto,.sub-tit h3,.card h3,.adv h3,.resul
     <a href="#simuladores">Simuladores</a>
     <a href="#advogadas">Advogadas</a>
     <a href="#escritorio">Escritório</a>
+    <a href="#duvidas">Dúvidas</a>
     <a href="#contato">Contato</a>
     <a href="#portal" class="cli" data-acao="login">Área do cliente</a>
   </nav>
@@ -613,6 +622,13 @@ h1,h2,h3,.marca b,.passos b,.mod-cx h3,.foto,.sub-tit h3,.card h3,.adv h3,.resul
   </div>
 </div></section>
 
+<!-- DÚVIDAS -->
+<section class="sec" id="duvidas" style="background:var(--branco)"><div class="c">
+  <div class="eyebrow">Dúvidas frequentes</div>
+  <h2>Perguntas comuns</h2>
+  <div class="faq"><details><summary>Preciso pagar para usar os simuladores?</summary><p>Não. Os simuladores são gratuitos e informativos. Eles mostram uma estimativa com base nos dados informados e não substituem a análise do seu caso.</p></details><details><summary>Os simuladores garantem que eu tenho direito?</summary><p>Não. O resultado é uma estimativa. O direito depende da análise dos documentos, como o CNIS, holerites e TRCT, feita pela advogada.</p></details><details><summary>Quais documentos devo separar para a aposentadoria?</summary><p>Documento com foto, CPF, comprovante de endereço, carteiras de trabalho e o extrato do CNIS, que você baixa no Meu INSS. A advogada orienta o que mais for necessário.</p></details><details><summary>Quais documentos devo separar para uma rescisão?</summary><p>Contrato ou carteira de trabalho, holerites, TRCT (termo de rescisão) e extrato do FGTS. Se não tiver algum, a advogada orienta como conseguir.</p></details><details><summary>O atendimento pode ser on-line?</summary><p>Sim. O atendimento pode ser presencial ou por vídeo. Você escolhe no agendamento.</p></details><details><summary>Vocês pedem a minha senha do Meu INSS?</summary><p>Não. O escritório nunca pede a sua senha do Meu INSS.</p></details><details><summary>Como acompanho o meu processo?</summary><p>Depois da contratação, você recebe acesso à Área do cliente, onde vê a etapa atual, a data e a origem de cada atualização e as próximas providências.</p></details><details><summary>A empresa pode contratar uma consultoria preventiva?</summary><p>Sim. A Dra. Patrícia atende empresas com orientação no dia a dia, revisão de documentos, advertências, desligamentos e auditoria trabalhista.</p></details></div>
+</div></section>
+
 <!-- CONTATO -->
 <section class="sec escuro" id="contato"><div class="c contato">
   <div>
@@ -623,7 +639,7 @@ h1,h2,h3,.marca b,.passos b,.mod-cx h3,.foto,.sub-tit h3,.card h3,.adv h3,.resul
   </div>
   <div>
     <a class="canal" href="#contato" data-acao="zap"><i>✆</i><div><b>WhatsApp</b><span>(19) 99246-9619</span></div></a>
-    <a class="canal" href="#contato" data-acao="msg"><i>✉</i><div><b>E-mail</b><span>contato@escritorio.adv.br</span></div></a>
+    <a class="canal" href="#contato" data-acao="msg"><i>✉</i><div><b>E-mail</b><span>patricia@martinsemartinsadv.adv.br<br>stella@martinsemartinsadv.adv.br</span></div></a>
     <a class="canal" href="#contato" data-acao="end"><i>⌖</i><div><b>Endereço</b><span>A informar</span></div></a>
     <a class="canal" href="#contato" data-acao="redes"><i>◎</i><div><b>Redes sociais</b><span>Instagram · Facebook · LinkedIn</span></div></a>
   </div>

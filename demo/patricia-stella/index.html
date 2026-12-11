@@ -298,6 +298,35 @@ footer .marca b{color:#EDE6DA}
 .resp-tag,.resp-tag b{color:var(--ouroEsc)!important}
 .escuro .resp-tag,.escuro .resp-tag b{color:var(--ouro)!important}
 .resp-tag b{font-weight:600}
+
+/* ===== janelas ===== */
+.mod{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px}
+.mod[hidden]{display:none}
+.mod-bg{position:absolute;inset:0;background:rgba(10,10,10,.62)}
+.mod-cx{position:relative;background:#fff;color:#1E1E1E;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;border-top:2px solid var(--ouro);padding:30px 28px 26px}
+.mod-x{position:absolute;right:12px;top:8px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#6E6A64;padding:6px}
+.mod-cx h3{font:500 26px 'Playfair Display',serif;color:var(--ouroEsc);margin:0 0 4px}
+.mod-cx .mut{color:#6E6A64;font-size:14px;margin:0 0 18px}
+.mod-cx .grupo{margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--linha);background:#fff;padding:9px 13px;font-size:13.5px;cursor:pointer;min-height:40px}
+.chips button.on{background:#141414;border-color:#141414;color:#fff}
+.chips button:disabled{color:#BDB8B0;text-decoration:line-through;cursor:not-allowed}
+.chips small{display:block;font-size:11px;color:inherit;opacity:.75}
+.mod-cx .linha2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.mod-cx .linha2{grid-template-columns:1fr}.mod-cx{padding:26px 18px 20px}}
+.aceite{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#5E5A54;margin:6px 0 16px}
+.aceite input{width:18px;height:18px;margin-top:2px;flex:none}
+.erro{color:#A2452F;font-size:13px;min-height:18px;margin-bottom:8px}
+.resumo{background:var(--claro);border-left:2px solid var(--ouro);padding:14px 16px;font-size:14.5px;margin:14px 0}
+.resumo div{padding:3px 0}.resumo b{display:inline-block;min-width:92px;color:#6E6A64;font-weight:500}
+.bolha{background:#F3F0EA;padding:14px 16px;font-size:14.5px;white-space:pre-wrap;margin:12px 0}
+.demo-nota{font-size:12px;color:#8A857C;border-top:1px solid var(--claro2);padding-top:12px;margin-top:16px}
+.exemplos{display:grid;gap:8px;margin-top:8px}
+.exemplos button{text-align:left;border:1px solid var(--linha);background:#fff;padding:12px 14px;cursor:pointer;font-size:14px}
+.exemplos button:hover{border-color:var(--ouro)}
+.exemplos small{display:block;color:#7A766F;font-size:12.5px}
+textarea{width:100%;border:1px solid var(--linha);padding:11px 12px;font:inherit;min-height:96px;border-radius:0}
 </style>
 </head>
 <body>
@@ -311,7 +340,7 @@ footer .marca b{color:#EDE6DA}
     <a href="#advogadas">Advogadas</a>
     <a href="#escritorio">Escritório</a>
     <a href="#contato">Contato</a>
-    <a href="#portal" class="cli">Área do cliente</a>
+    <a href="#portal" class="cli" data-acao="login">Área do cliente</a>
   </nav>
   <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
 </div></header>
@@ -341,7 +370,7 @@ footer .marca b{color:#EDE6DA}
     <a href="#simuladores" data-sim="apos"><i>+</i><b>Simulador previdenciário</b><span>Requisitos de aposentadoria</span></a>
     <a href="#simuladores" data-sim="resc"><i>+</i><b>Simulador de rescisão</b><span>Estimativa de verbas</span></a>
     <a href="#simuladores" data-sim="custo"><i>+</i><b>Custo de desligamento</b><span>Para empresas</span></a>
-    <a href="#portal"><i>→</i><b>Área do cliente</b><span>Acompanhe o seu caso</span></a>
+    <a href="#portal" data-acao="login"><i>→</i><b>Área do cliente</b><span>Acompanhe o seu caso</span></a>
   </div>
 </div></section>
 
@@ -436,7 +465,7 @@ footer .marca b{color:#EDE6DA}
         <div><label for="rFer">Férias vencidas</label><select id="rFer"><option value="0">Não tenho</option><option value="1">1 período</option></select></div>
         <div class="full"><label for="rFgts">Saldo do FGTS (opcional)</label><input id="rFgts" inputmode="decimal" placeholder="Se não souber, estimamos"></div>
       </div>
-      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="btnResc">Simular</button><button class="btn linha" type="button" id="btnTrct" style="color:var(--tx)">📎 Enviar TRCT para conferência</button></div>
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="btnResc">Simular</button><button class="btn linha" type="button" id="btnTrct" style="color:var(--tx)">Enviar TRCT para conferência</button><input type="file" id="fTrct" accept=".pdf,image/*" hidden></div>
     </div>
     <div class="resultado" id="rResc"><h3>Estimativa de verbas</h3><p class="vazio">Saldo de salário, férias, 13º, aviso-prévio e FGTS, conforme os dados informados.</p></div>
   </div>
@@ -517,26 +546,27 @@ footer .marca b{color:#EDE6DA}
     <div class="eyebrow">Contato</div>
     <h2 style="color:#F3EEE6">Fale com o escritório</h2>
     <p class="lead">Agende um atendimento presencial ou on-line. Para evitar conflito de interesses, na triagem pedimos o nome da outra parte envolvida.</p>
-    <a class="btn ouro" href="#contato">Agendar atendimento</a>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ouro" href="#contato" data-acao="agendar">Agendar atendimento</a><a class="btn linha" href="#contato" data-acao="zap" style="color:#EDE6DA!important;border-color:#4A463F">Falar pelo WhatsApp</a></div>
   </div>
   <div>
-    <a class="canal" href="#contato"><i>✆</i><div><b>WhatsApp</b><span>(00) 00000-0000</span></div></a>
-    <a class="canal" href="#contato"><i>✉</i><div><b>E-mail</b><span>contato@escritorio.adv.br</span></div></a>
-    <a class="canal" href="#contato"><i>⌖</i><div><b>Endereço</b><span>A informar</span></div></a>
-    <a class="canal" href="#contato"><i>◎</i><div><b>Redes sociais</b><span>Instagram · Facebook · LinkedIn</span></div></a>
+    <a class="canal" href="#contato" data-acao="zap"><i>✆</i><div><b>WhatsApp</b><span>(19) 99246-9619</span></div></a>
+    <a class="canal" href="#contato" data-acao="msg"><i>✉</i><div><b>E-mail</b><span>contato@escritorio.adv.br</span></div></a>
+    <a class="canal" href="#contato" data-acao="end"><i>⌖</i><div><b>Endereço</b><span>A informar</span></div></a>
+    <a class="canal" href="#contato" data-acao="redes"><i>◎</i><div><b>Redes sociais</b><span>Instagram · Facebook · LinkedIn</span></div></a>
   </div>
 </div></section>
 
 <footer><div class="c">
   <div class="linha1">
     <div class="marca" style="color:var(--ouro)"><b>PATRÍCIA E STELLA</b><small>ADVOCACIA</small></div>
-    <div>Política de privacidade · Termos de uso</div>
+    <div><a href="#" data-acao="priv" style="color:inherit">Política de privacidade</a> · <a href="#" data-acao="termos" style="color:inherit">Termos de uso</a></div>
     <a class="dayia" href="https://dayia.com.br" target="_blank" rel="noopener">Desenvolvido por Day<em>IA</em></a>
   </div>
   <p class="etica">As informações deste site têm caráter informativo e não constituem parecer jurídico. Os simuladores apresentam estimativas com base nos dados informados e não garantem direito ou resultado. Conteúdo em conformidade com o Estatuto da Advocacia, o Código de Ética e Disciplina da OAB, o Provimento 205/2021 e a LGPD.</p>
 </div></footer>
 
-<a class="zap" href="#contato" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/></svg></a>
+<div class="mod" id="mod" hidden><div class="mod-bg" data-fecha></div><div class="mod-cx" role="dialog" aria-modal="true"><button class="mod-x" data-fecha aria-label="Fechar">×</button><div id="modC"></div></div></div>
+<a class="zap" href="#contato" data-acao="zap" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/></svg></a>
 
 <script>
 (function(){
@@ -561,7 +591,7 @@ document.querySelectorAll('#perguntas .sn button').forEach(function(b){b.onclick
   b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
   var resp=R.filter(function(x){return x!==undefined}).length,nao=[];R.forEach(function(v,j){if(v===false)nao.push(P[j][1])});
   if(resp<P.length){$('chkRes').innerHTML='<span style="color:#958E82">'+resp+' de '+P.length+' respondidas</span>';return}
-  $('chkRes').innerHTML=nao.length?'<b style="color:var(--ouro2)">'+nao.length+' ponto'+(nao.length>1?'s':'')+' de atenção:</b><ul style="margin:8px 0 12px;padding-left:18px">'+nao.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul><a class="btn ouro" href="#contato">Agendar uma conversa</a>':'<b style="color:#9CCBA8">Ótimo sinal!</b> Mesmo assim, uma revisão periódica ajuda a manter a empresa protegida. <a href="#contato" style="color:var(--ouro2)">Fale com o escritório</a>';
+  $('chkRes').innerHTML=nao.length?'<b style="color:var(--ouro2)">'+nao.length+' ponto'+(nao.length>1?'s':'')+' de atenção:</b><ul style="margin:8px 0 12px;padding-left:18px">'+nao.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul><a class="btn ouro" href="#contato" data-acao="agendar">Agendar uma conversa</a>':'<b style="color:#9CCBA8">Ótimo sinal!</b> Mesmo assim, uma revisão periódica ajuda a manter a empresa protegida. <a href="#contato" style="color:var(--ouro2)">Fale com o escritório</a>';
 }});
 
 /* ===== abas simuladores ===== */
@@ -634,7 +664,7 @@ $('btnResc').onclick=function(){
   h+='<p class="nota">Memória de cálculo: salário ÷ 30 por dia; aviso-prévio de 30 dias + 3 por ano completo (até 90), projetado para 13º e férias quando indenizado; meses com 15 dias ou mais contam como inteiros; FGTS estimado em 8% do salário por mês, com 13º, quando não informado. Não inclui descontos de INSS e IR, horas extras, adicionais nem regras de convenção coletiva. Resultado informativo, sem conclusão jurídica sobre o seu caso.</p>'+fale;
   $('rResc').innerHTML=h;
 };
-$('btnTrct').onclick=function(){alertaSimples('Na versão final, o TRCT é enviado por um canal seguro e conferido pela advogada. Nenhum parecer é gerado automaticamente.')};
+$('btnTrct').onclick=function(){$('fTrct').click()};
 function alertaSimples(m){var x=document.createElement('div');x.textContent=m;x.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1B1A18;color:#EDE8E0;border:1px solid #B59A6A;padding:12px 16px;border-radius:14px;font-size:14px;z-index:60;max-width:88vw;text-align:center';document.body.appendChild(x);setTimeout(function(){x.remove()},4200)}
 
 /* ===== custo para a empresa ===== */
@@ -667,6 +697,87 @@ function portal(k){document.querySelectorAll('#abasPortal button').forEach(funct
   $('tela').innerHTML=h}
 document.querySelectorAll('#abasPortal button').forEach(function(b){b.onclick=function(){portal(b.dataset.p)}});
 portal('apos');
+
+/* ===== janelas e botões ===== */
+var ZAP='5519992469619'; // número do escritório com DDD, ex.: 5519999999999 (a informar)
+function abre(h){$('modC').innerHTML=h;$('mod').hidden=false;document.body.style.overflow='hidden';var f=$('modC').querySelector('input,button');if(f)try{f.focus()}catch(e){}}
+function fecha(){$('mod').hidden=true;document.body.style.overflow=''}
+document.querySelectorAll('[data-fecha]').forEach(function(b){b.onclick=fecha});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('mod').hidden)fecha()});
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var nota='<div class="demo-nota">Demonstração: nenhum dado é enviado. Na versão final, o pedido chega para a advogada responsável.</div>';
+function chips(id,arr,sel){return '<div class="chips" id="'+id+'">'+arr.map(function(x){var v=typeof x==='string'?x:x.v;return '<button type="button" data-v="'+esc(v)+'"'+(x.off?' disabled':'')+(v===sel?' class="on"':'')+'>'+(x.h||esc(v))+'</button>'}).join('')+'</div>'}
+function ligaChips(id,cb){var c=$(id);if(!c)return;c.onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;c.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});c.dataset.v=b.dataset.v;if(cb)cb(b.dataset.v)}}
+function dias(){var out=[],d=new Date(),sem=['dom','seg','ter','qua','qui','sex','sáb'];d.setDate(d.getDate()+1);while(out.length<8){if(d.getDay()%6){out.push({v:d.getDate()+'/'+(d.getMonth()+1),h:sem[d.getDay()]+'<small>'+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'</small>'})}d.setDate(d.getDate()+1)}return out}
+function horas(dia){var hs=['09:00','10:00','11:00','14:00','15:00','16:00','17:00'],n=0;for(var i=0;i<dia.length;i++)n+=dia.charCodeAt(i);return hs.map(function(h,i){return {v:h,off:(i*7+n)%5===0}})}
+
+function agendar(pre){
+  var ds=dias();
+  abre('<h3>Agendar atendimento</h3><p class="mut">Escolha o assunto, o formato e o melhor horário.</p>'+
+  '<div class="grupo"><label>Assunto</label>'+chips('gA',['Aposentadoria e INSS','Direitos do trabalhador','Para minha empresa'],pre||'')+'</div>'+
+  '<div class="grupo"><label>Formato</label>'+chips('gF',['Presencial','On-line (vídeo)'],'On-line (vídeo)')+'</div>'+
+  '<div class="grupo"><label>Dia</label>'+chips('gD',ds,'')+'</div>'+
+  '<div class="grupo" id="boxH"><label>Horário</label><div class="mut" style="margin:0">Escolha um dia primeiro.</div></div>'+
+  '<div class="linha2"><div class="grupo"><label for="aNome">Seu nome</label><input id="aNome" autocomplete="name"></div><div class="grupo"><label for="aTel">WhatsApp</label><input id="aTel" inputmode="tel" placeholder="(00) 00000-0000"></div></div>'+
+  '<div class="grupo"><label for="aParte">Nome da outra parte (empresa ou pessoa)</label><input id="aParte" placeholder="Ex.: nome do empregador"><div class="dica">Usamos só para verificar conflito de interesses.</div></div>'+
+  '<label class="aceite"><input type="checkbox" id="aOk"> Autorizo o uso destes dados para o agendamento, conforme a Política de privacidade (LGPD).</label>'+
+  '<div class="erro" id="aErr"></div><button class="btn" id="aEnv" type="button">Solicitar agendamento</button>'+nota);
+  $('gF').dataset.v='On-line (vídeo)';if(pre)$('gA').dataset.v=pre;
+  ligaChips('gA');ligaChips('gF');
+  ligaChips('gD',function(d){$('boxH').innerHTML='<label>Horário</label>'+chips('gH',horas(d),'');ligaChips('gH')});
+  $('aEnv').onclick=function(){
+    var A=$('gA').dataset.v,F=$('gF').dataset.v,D=$('gD').dataset.v,H=$('gH')&&$('gH').dataset.v,N=$('aNome').value.trim(),T=$('aTel').value.trim();
+    var falta=!A?'o assunto':!D?'o dia':!H?'o horário':!N?'seu nome':T.replace(/\D/g,'').length<10?'um WhatsApp com DDD':!$('aOk').checked?'a autorização (LGPD)':'';
+    if(falta){$('aErr').textContent='Falta informar '+falta+'.';return}
+    var resp=A==='Para minha empresa'?'Dra. Patrícia':'Dra. Stella';
+    abre('<h3>Pedido recebido</h3><p class="mut">Obrigada, '+esc(N.split(' ')[0])+'! A '+resp+' vai confirmar o horário pelo seu WhatsApp.</p><div class="resumo"><div><b>Assunto</b>'+esc(A)+'</div><div><b>Com</b>'+resp+'</div><div><b>Formato</b>'+esc(F)+'</div><div><b>Quando</b>'+esc(D)+' às '+esc(H)+'</div><div><b>WhatsApp</b>'+esc(T)+'</div></div><button class="btn" data-fecha2 type="button">Fechar</button>'+nota);
+    $('modC').querySelector('[data-fecha2]').onclick=fecha;
+  };
+}
+
+function zap(){
+  var A=['Aposentadoria e INSS','Rescisão e direitos do trabalhador','Assunto da minha empresa','Outro assunto'];
+  abre('<h3>Falar pelo WhatsApp</h3><p class="mut">Escolha o assunto e envie a mensagem pronta para o escritório.</p>'+chips('gZ',A,A[0])+'<div class="bolha" id="zMsg"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="zAbre" target="_blank" rel="noopener" href="#">Abrir o WhatsApp</a><button class="btn linha" id="zAg" type="button">Prefiro agendar</button></div><div class="demo-nota" id="zNota">'+(ZAP?'':'Demonstração: o número do escritório ainda será informado. Na versão final, este botão abre o WhatsApp com a mensagem pronta.')+'</div>');
+  function msg(a){return 'Olá! Vim pelo site do escritório Patrícia e Stella.\nGostaria de atendimento sobre: '+a+'.'}
+  $('gZ').dataset.v=A[0];$('zMsg').textContent=msg(A[0]);
+  ligaChips('gZ',function(a){$('zMsg').textContent=msg(a)});
+  function lk(){$('zAbre').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(msg($('gZ').dataset.v))}lk();$('gZ').addEventListener('click',function(){setTimeout(lk,0)});
+  $('zAbre').onclick=function(e){if(ZAP)return;e.preventDefault();{$('zNota').style.color='#8A6A2E';$('zNota').textContent='Pronto! Na versão final, o WhatsApp do escritório abre agora com esta mensagem. Falta só o número oficial.'}};
+  $('zAg').onclick=function(){agendar()};
+}
+
+function login(){
+  abre('<h3>Área do cliente</h3><p class="mut">Acesse para acompanhar o seu caso.</p>'+
+  '<div class="grupo"><label for="lE">E-mail</label><input id="lE" type="email" autocomplete="username"></div>'+
+  '<div class="grupo"><label for="lS">Senha</label><input id="lS" type="password" autocomplete="current-password"></div>'+
+  '<div class="erro" id="lErr"></div><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="btn" id="lEnt" type="button">Entrar</button><a href="#" id="lEsq" style="font-size:13.5px;color:#6E6A64">Esqueci minha senha</a></div>'+
+  '<div class="grupo" style="margin-top:22px"><label>Ou veja um exemplo de acesso</label><div class="exemplos">'+
+  '<button type="button" data-ex="apos">Cliente · Aposentadoria<small>Requerimento em análise no INSS</small></button>'+
+  '<button type="button" data-ex="trab">Cliente · Análise trabalhista<small>Caso em negociação com a empresa</small></button>'+
+  '<button type="button" data-ex="emp">Empresa · Painel da empresa<small>Todos os processos num só lugar</small></button></div></div>'+
+  '<div class="demo-nota">Demonstração com dados fictícios. Na versão final, cada cliente recebe o próprio acesso e vê só o seu caso.</div>');
+  function vai(k){fecha();portal(k);document.getElementById('portal').scrollIntoView({behavior:'smooth'});alertaSimples('Acesso de exemplo aberto: '+PORTAL[k].tit)}
+  $('modC').querySelectorAll('[data-ex]').forEach(function(b){b.onclick=function(){vai(b.dataset.ex)}});
+  $('lEnt').onclick=function(){var e=$('lE').value.trim();if(!/^\S+@\S+\.\S+$/.test(e)){$('lErr').textContent='Informe o seu e-mail.';return}if($('lS').value.length<6){$('lErr').textContent='A senha tem pelo menos 6 caracteres.';return}vai('apos')};
+  $('lEsq').onclick=function(e){e.preventDefault();$('lErr').style.color='#3E6B4B';$('lErr').textContent='Na versão final, enviamos um link para criar uma nova senha no seu e-mail.'};
+}
+
+function msgForm(){
+  abre('<h3>Enviar mensagem</h3><p class="mut">Responderemos pelo e-mail informado.</p><div class="linha2"><div class="grupo"><label for="mN">Nome</label><input id="mN"></div><div class="grupo"><label for="mE">E-mail</label><input id="mE" type="email"></div></div><div class="grupo"><label for="mT">Mensagem</label><textarea id="mT" placeholder="Conte em poucas palavras como podemos ajudar."></textarea></div><label class="aceite"><input type="checkbox" id="mOk"> Autorizo o uso destes dados para resposta, conforme a LGPD.</label><div class="erro" id="mErr"></div><button class="btn" id="mEnv" type="button">Enviar</button>'+nota);
+  $('mEnv').onclick=function(){var n=$('mN').value.trim(),e=$('mE').value.trim(),t=$('mT').value.trim();var f=!n?'seu nome':!/^\S+@\S+\.\S+$/.test(e)?'um e-mail válido':t.length<5?'a mensagem':!$('mOk').checked?'a autorização (LGPD)':'';if(f){$('mErr').textContent='Falta informar '+f+'.';return}
+    abre('<h3>Mensagem recebida</h3><p class="mut">Obrigada, '+esc(n.split(' ')[0])+'! O escritório responde em até 1 dia útil.</p><button class="btn" id="mF" type="button">Fechar</button>'+nota);$('mF').onclick=fecha};
+}
+function textoLegal(t){abre('<h3>'+t+'</h3><p class="mut">Texto definitivo a ser redigido e aprovado pelas advogadas.</p><p style="font-size:14.5px">'+(t==='Política de privacidade'?'Explica quais dados pessoais o escritório coleta (no agendamento, nos simuladores e na área do cliente), para que são usados, por quanto tempo ficam guardados e como pedir correção ou exclusão, conforme a LGPD. Os simuladores fazem as contas no próprio aparelho e não guardam os dados digitados.':'Explica que as informações e simuladores do site têm caráter informativo, não constituem parecer jurídico e não substituem a análise individual do caso pelas advogadas.')+'</p>')}
+
+$('fTrct').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var kb=Math.max(1,Math.round(f.size/1024));
+  abre('<h3>TRCT recebido</h3><p class="mut">O documento seria enviado com segurança para conferência da Dra. Stella.</p><div class="resumo"><div><b>Arquivo</b>'+esc(f.name)+'</div><div><b>Tamanho</b>'+kb+' KB</div></div><p style="font-size:14.5px">Na versão final, a advogada confere os valores e entra em contato. Nenhum parecer é gerado automaticamente.</p><button class="btn" id="tF" type="button">Fechar</button><div class="demo-nota">Demonstração: o arquivo não saiu do seu aparelho.</div>');$('tF').onclick=fecha;this.value=''};
+
+document.addEventListener('click',function(e){var a=e.target.closest('[data-acao]');if(!a)return;e.preventDefault();$('menu').classList.remove('aberto');
+  var k=a.dataset.acao;
+  if(k==='agendar')agendar();else if(k==='zap')zap();else if(k==='login')login();else if(k==='msg')msgForm();
+  else if(k==='end')alertaSimples('Endereço do escritório: a informar pelas advogadas.');
+  else if(k==='redes')alertaSimples('Links do Instagram, Facebook e LinkedIn do escritório: a informar.');
+  else if(k==='priv')textoLegal('Política de privacidade');else if(k==='termos')textoLegal('Termos de uso')});
 })();
 </script>
 </body>

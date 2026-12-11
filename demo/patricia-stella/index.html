@@ -178,6 +178,68 @@ footer .etica{margin-top:16px;line-height:1.6;max-width:820px}
 .zap{position:fixed;right:18px;bottom:18px;z-index:30;width:52px;height:52px;border-radius:50%;background:var(--preto);border:1px solid var(--ouro);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);text-decoration:none}
 .zap svg{width:24px;height:24px;color:var(--ouro2)}
 .demo-aviso{background:#2A2620;color:#D7C9AA;text-align:center;font-size:12.5px;padding:7px 12px}
+
+/* ===== versão sóbria ===== */
+:root{--claro:#FAF9F7;--claro2:#F1EEE9;--linha:#E3DFD8;--ouro:#A88B5A;--ouroEsc:#8A7046}
+body{background:#fff;color:#1E1E1E}
+.demo-aviso{background:#F1EEE9;color:#6E6A64}
+header{background:#fff;border-bottom:1px solid var(--linha);backdrop-filter:none}
+.marca{color:#141414}.marca b{font:500 18px 'Playfair Display',serif;letter-spacing:.08em}.marca small{color:var(--ouro);letter-spacing:.5em;font-size:9.5px;margin-top:3px}
+nav a{color:#3A3835;font-weight:500}nav a:hover{color:#000}
+nav a.cli{border:1px solid #141414;color:#141414;border-radius:0;padding:8px 16px}
+.burger{border-color:var(--linha);color:#141414;border-radius:0}
+@media (max-width:980px){nav{background:#fff;border-bottom:1px solid var(--linha)}nav a{border-bottom:1px solid var(--claro2)}}
+.hero{background:var(--claro);color:#141414;padding:88px 0 80px;border-bottom:1px solid var(--linha)}
+.hero h1{color:#141414;font-weight:500}
+.hero p.sub{color:#5E5A54}
+.porta{background:#fff;border:1px solid var(--linha);border-top:2px solid #141414;border-radius:0;padding:30px}
+.porta:hover{transform:none;border-color:var(--linha);border-top-color:var(--ouro);box-shadow:0 12px 30px rgba(0,0,0,.06)}
+.porta h3{color:#141414}.porta p{color:#5E5A54}.porta .quem{color:var(--ouroEsc)}.porta .ir{color:#141414}
+.porta .ic svg{color:#141414;width:26px;height:26px}
+.ferr{gap:0;border:1px solid var(--linha);background:#fff;margin-top:22px}
+.ferr a{border:0;border-right:1px solid var(--linha);border-radius:0;background:transparent;padding:18px 20px}
+.ferr a:last-child{border-right:0}
+.ferr a:hover{background:var(--claro)}
+.ferr b{color:#141414}.ferr span{color:#7A766F}.ferr i{display:none}
+@media (max-width:820px){.ferr a:nth-child(2n){border-right:0}.ferr a:nth-child(-n+2){border-bottom:1px solid var(--linha)}}
+.sec{padding:96px 0}
+.card{border-radius:0;border:1px solid var(--linha);border-top:2px solid #141414;padding:26px}
+.card .num{color:var(--ouro)}
+.resp-tag{border-radius:0;background:transparent;border-left:2px solid var(--ouro);padding:2px 12px}
+.escuro{background:#141414}
+#empresa .card{border-top-color:var(--ouro)!important}
+.check{border-radius:0;background:#1C1C1C;border:1px solid #2C2C2C}
+.sn button{border-radius:0}.sn button.on{background:#fff;border-color:#fff;color:#141414}
+.abas{gap:0;border-bottom:1px solid var(--linha)}
+.abas button{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;padding:12px 18px;margin-bottom:-1px}
+.abas button.on{background:transparent;color:#141414;border-bottom-color:#141414}
+.escuro .abas{border-bottom-color:#2F2F2F}
+.escuro .abas button{background:transparent;border:0;border-bottom:2px solid transparent;color:#9A958C}
+.escuro .abas button.on{background:transparent;color:#fff;border-bottom-color:var(--ouro)}
+.form{border-radius:0}
+input,select{border-radius:0;background:#fff}
+.btn{border-radius:0;background:#141414;color:#fff;letter-spacing:.04em}
+.btn.ouro{background:var(--ouro);color:#fff}
+.btn.linha{background:transparent;border:1px solid #141414;color:#141414!important}
+.resultado{background:#fff;color:#1E1E1E;border:1px solid var(--linha);border-top:2px solid var(--ouro);border-radius:0}
+.resultado h3{color:#141414}
+.resultado p[style]{color:#5E5A54!important}
+.resultado td{border-bottom:1px solid var(--claro2)}
+.resultado tr.tot td{color:#141414;border-top:1px solid #141414}
+.resultado .nota,.resultado .vazio{color:#7A766F}
+.regra{border-radius:0;border:1px solid var(--linha)}
+.regra b{color:#141414}.regra small{color:#7A766F}
+.regra.ok{background:#F3F7F4;border-color:#BFD3C5}.regra.ok .st{color:#3E6B4B}
+.regra .st.no{color:#8A6A2E}
+.cmp div{border-radius:0;border:1px solid var(--linha)}.cmp b{color:#141414}.cmp span{color:#7A766F}
+.fale{border-top:1px solid var(--claro2);color:#5E5A54}.fale a{color:#141414}
+#chkRes a{color:#fff!important}
+.tela{border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.st-pill{border-radius:2px}
+.tela .rod span{border-radius:0}
+.foto{border-radius:0;background:var(--claro2);color:#141414}
+.canal i{border-radius:0}
+.zap{border-radius:0;background:#141414;border-color:#141414}
 </style>
 </head>
 <body>
@@ -264,10 +326,10 @@ footer .etica{margin-top:16px;line-height:1.6;max-width:820px}
   <div class="resp-tag" style="background:#24221F;color:#A9A296">Responsável: <b style="color:#EEE8DE">Dra. Patrícia</b></div>
   <p class="lead">Orientação jurídica no dia a dia da empresa, para decidir com segurança e reduzir riscos antes que virem processos.</p>
   <div class="grid4">
-    <div class="card" style="background:#1B1A18;border-color:#34302A"><div class="num">01</div><h3 style="color:#F3EEE6">Consultoria preventiva</h3><p style="color:#A9A296">Contratos, jornada, banco de horas, home office e políticas internas.</p></div>
-    <div class="card" style="background:#1B1A18;border-color:#34302A"><div class="num">02</div><h3 style="color:#F3EEE6">Gestão de funcionários</h3><p style="color:#A9A296">Advertência e suspensão do jeito certo, documentação e desligamentos, inclusive por justa causa.</p></div>
-    <div class="card" style="background:#1B1A18;border-color:#34302A"><div class="num">03</div><h3 style="color:#F3EEE6">Auditoria e cálculos</h3><p style="color:#A9A296">Conferência de folha, holerites, horas extras e FGTS para corrigir antes de virar risco.</p></div>
-    <div class="card" style="background:#1B1A18;border-color:#34302A"><div class="num">04</div><h3 style="color:#F3EEE6">Defesa e acordos</h3><p style="color:#A9A296">Defesa em processos trabalhistas, audiências e negociação de acordos.</p></div>
+    <div class="card" style="background:transparent;border-color:#2F2F2F"><div class="num">01</div><h3 style="color:#F3EEE6">Consultoria preventiva</h3><p style="color:#A9A296">Contratos, jornada, banco de horas, home office e políticas internas.</p></div>
+    <div class="card" style="background:transparent;border-color:#2F2F2F"><div class="num">02</div><h3 style="color:#F3EEE6">Gestão de funcionários</h3><p style="color:#A9A296">Advertência e suspensão do jeito certo, documentação e desligamentos, inclusive por justa causa.</p></div>
+    <div class="card" style="background:transparent;border-color:#2F2F2F"><div class="num">03</div><h3 style="color:#F3EEE6">Auditoria e cálculos</h3><p style="color:#A9A296">Conferência de folha, holerites, horas extras e FGTS para corrigir antes de virar risco.</p></div>
+    <div class="card" style="background:transparent;border-color:#2F2F2F"><div class="num">04</div><h3 style="color:#F3EEE6">Defesa e acordos</h3><p style="color:#A9A296">Defesa em processos trabalhistas, audiências e negociação de acordos.</p></div>
   </div>
 
   <div class="check">
@@ -470,7 +532,7 @@ $('btnApos').onclick=function(){
     }else add('Regra geral (aposentadoria programada)',f?62:65,f?15:20,null,'');
   }
   var algum=regras.some(function(r){return r.ok});
-  var h='<h3>Estimativa de requisitos</h3><p style="color:#A9A296;font-size:14px;margin:0">'+(algum?'Pelos dados informados, <b style="color:#9CCBA8">há regra com requisitos gerais aparentemente preenchidos</b>. Confira abaixo.':'Pelos dados informados, ainda faltam requisitos. Veja o que falta em cada regra.')+'</p>';
+  var h='<h3>Estimativa de requisitos</h3><p style="color:#A9A296;font-size:14px;margin:0">'+(algum?'Pelos dados informados, <b style="color:#3E6B4B">há regra com requisitos gerais aparentemente preenchidos</b>. Confira abaixo.':'Pelos dados informados, ainda faltam requisitos. Veja o que falta em cada regra.')+'</p>';
   h+=regras.map(function(r){return '<div class="regra'+(r.ok?' ok':'')+'"><b>'+r.nome+'</b><div class="st'+(r.ok?'':' no')+'">'+(r.ok?'✓ Requisitos gerais preenchidos':'Falta: '+r.falta.join(', '))+'</div><small>'+r.req+(r.obs?' · '+r.obs:'')+'</small></div>'}).join('');
   if(antes&&cat==='urb')h+='<div class="regra"><b>Regras de pedágio (50% e 100%)</b><small>Dependem do tempo que você tinha em 13/11/2019. São avaliadas no atendimento.</small></div>';
   h+='<p class="nota">Hipóteses: regras gerais da Reforma da Previdência (EC 103/2019) para '+ano+'. Não considera atividade especial, pessoa com deficiência, períodos a comprovar nem o valor do benefício. O resultado é informativo e não afirma direito ao benefício: a análise depende do CNIS e dos documentos.</p>'+fale;

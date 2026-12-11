@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Patrícia &amp; Stella Advocacia · Direito Trabalhista e Previdenciário</title>
+<meta name="description" content="Direito Trabalhista e Previdenciário para você e para a sua empresa. Simuladores, atendimento humanizado e acompanhamento do seu caso.">
+<meta name="theme-color" content="#121212">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--preto:#121212;--preto2:#1B1A18;--preto3:#24221F;--ouro:#B59A6A;--ouro2:#CDB78E;--ouroEsc:#8C7448;--claro:#F6F3EE;--claro2:#EFEAE2;--branco:#fff;--tx:#262626;--mut:#6E6A64;--linha:#E4DDD2;--linhaE:#3A3631;--ok:#4E7D5B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Montserrat,system-ui,sans-serif;color:var(--tx);background:var(--claro);font-variant-numeric:lining-nums}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+.c{max-width:1140px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-height:1.18;margin:0}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro);font-weight:600}
+.sec{padding:84px 0}
+.sec h2{font-size:clamp(28px,4vw,40px);margin:10px 0 14px}
+.lead{color:var(--mut);max-width:640px;margin:0 0 34px}
+.escuro{background:var(--preto);color:#ECE7DF}
+.escuro .lead{color:#A9A296}
+/* topo */
+header{position:sticky;top:0;z-index:20;background:rgba(18,18,18,.96);backdrop-filter:blur(8px);border-bottom:1px solid #2A2723}
+.top{display:flex;align-items:center;gap:20px;height:72px}
+.marca{text-decoration:none;color:var(--ouro);line-height:1.05;flex:none}
+.marca b{display:block;font:600 19px Montserrat,sans-serif;letter-spacing:.06em}
+.marca small{display:block;font-size:10px;letter-spacing:.42em;color:var(--ouro2)}
+nav{margin-left:auto;display:flex;gap:22px;font-size:13.5px}
+nav a{text-decoration:none;color:#CFC8BC}
+nav a:hover{color:var(--ouro2)}
+nav a.cli{border:1px solid var(--ouro);color:var(--ouro2);padding:7px 14px;border-radius:999px}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--linhaE);color:#ddd;border-radius:10px;padding:8px 11px;cursor:pointer}
+@media (max-width:980px){nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--preto);border-bottom:1px solid #2A2723;padding:8px 22px 18px}nav.aberto{display:flex}nav a{padding:12px 0;border-bottom:1px solid #26231F}nav a.cli{border:0;padding:12px 0;border-radius:0}.burger{display:block}}
+/* hero */
+.hero{background:radial-gradient(ellipse at 80% 0%,#2A2620 0%,var(--preto) 55%);color:#F1ECE4;padding:70px 0 64px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);margin:14px 0 18px;max-width:780px}
+.hero p.sub{color:#B9B2A6;max-width:560px;font-size:17px;margin:0 0 38px}
+.portas{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.porta{display:block;text-decoration:none;border:1px solid #4A4237;border-radius:18px;padding:26px;background:linear-gradient(160deg,rgba(181,154,106,.08),rgba(181,154,106,0));transition:.25s}
+.porta:hover{border-color:var(--ouro);transform:translateY(-2px)}
+.porta .ic{font-size:26px}
+.porta h3{font-size:24px;color:#F3EEE6;margin:10px 0 6px}
+.porta p{margin:0 0 14px;color:#A9A296;font-size:14.5px}
+.porta .quem{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ouro2)}
+.porta .ir{color:var(--ouro);font-weight:600;font-size:14px}
+.ferr{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.ferr a{text-decoration:none;border:1px solid #34302A;border-radius:14px;padding:16px;background:#191816;transition:.2s}
+.ferr a:hover{border-color:var(--ouroEsc)}
+.ferr b{display:block;color:#EEE8DE;font-size:14.5px;font-weight:600}
+.ferr span{font-size:12.5px;color:#958E82}
+.ferr i{font-style:normal;color:var(--ouro);font-size:18px}
+@media (max-width:820px){.portas{grid-template-columns:1fr}.ferr{grid-template-columns:1fr 1fr}}
+/* cards */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:980px){.grid4{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr}}
+@media (max-width:640px){.grid4,.grid2{grid-template-columns:1fr}}
+.card{background:var(--branco);border:1px solid var(--linha);border-radius:18px;padding:24px}
+.card h3{font-size:20px;margin:6px 0 8px}
+.card p{margin:0;color:var(--mut);font-size:14.5px}
+.card .num{font:600 13px Montserrat;color:var(--ouro);letter-spacing:.12em}
+.card ul{margin:10px 0 0;padding-left:18px;color:var(--mut);font-size:14px}
+.card li{margin:3px 0}
+.sub-tit{display:flex;align-items:center;gap:12px;margin:38px 0 16px}
+.sub-tit h3{font-size:24px}
+.sub-tit span{flex:1;height:1px;background:var(--linha)}
+.resp-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);background:var(--claro2);border-radius:999px;padding:6px 14px;margin-bottom:6px}
+.resp-tag b{color:var(--tx)}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:p}
+.passos div{border-top:2px solid var(--ouro);padding-top:14px}
+.passos b{display:block;font-family:'Playfair Display';font-size:19px;font-weight:500}
+.passos span{color:var(--mut);font-size:14.5px}
+.passos small{display:block;font:600 12px Montserrat;color:var(--ouro);letter-spacing:.12em;margin-bottom:4px}
+@media (max-width:760px){.passos{grid-template-columns:1fr}}
+/* checklist empresa */
+.check{background:var(--preto2);color:#EDE8E0;border-radius:20px;padding:28px;margin-top:22px}
+.check h3{font-size:24px;color:#F3EEE6}
+.check p{color:#A9A296}
+.perg{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #2F2C27;font-size:14.5px}
+.sn{display:flex;gap:6px;flex:none}
+.sn button{border:1px solid #4A4237;background:transparent;color:#CFC8BC;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:13px}
+.sn button.on{background:var(--ouro);border-color:var(--ouro);color:#121212;font-weight:600}
+#chkRes{margin-top:16px;font-size:14.5px;color:#D9D2C6;min-height:24px}
+/* simuladores */
+.abas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.abas button{border:1px solid var(--linha);background:var(--branco);border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;cursor:pointer;color:var(--mut)}
+.abas button.on{background:var(--preto);border-color:var(--preto);color:var(--ouro2)}
+.escuro .abas button{background:transparent;border-color:#4A4237;color:#CFC8BC}
+.escuro .abas button.on{background:var(--ouro);border-color:var(--ouro);color:#121212}
+.porta .ic svg{width:30px;height:30px;color:var(--ouro)}
+.sim[hidden]{display:none!important}
+.sim{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;align-items:start}
+@media (max-width:860px){.sim{grid-template-columns:1fr}}
+.form{background:var(--branco);border:1px solid var(--linha);border-radius:18px;padding:24px}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.campos .full{grid-column:1/-1}
+@media (max-width:480px){.campos{grid-template-columns:1fr}}
+label{display:block;font-size:12.5px;font-weight:600;color:#4A463F;margin-bottom:5px}
+input,select{width:100%;border:1px solid var(--linha);border-radius:11px;padding:11px 12px;background:#FCFBF9;outline:none}
+input:focus,select:focus{border-color:var(--ouro);box-shadow:0 0 0 3px rgba(181,154,106,.18)}
+.dica{font-size:11.5px;color:var(--mut);margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 22px;font-weight:600;cursor:pointer;background:var(--preto);color:var(--ouro2);text-decoration:none;font-size:14.5px}
+.btn.ouro{background:var(--ouro);color:#121212}
+.btn.linha{background:transparent;border:1px solid currentColor}
+.resultado{background:var(--preto2);color:#ECE7DF;border-radius:18px;padding:24px;min-height:200px}
+.resultado h3{color:#F3EEE6;font-size:22px;margin-bottom:6px}
+.resultado .vazio{color:#8F887C;font-size:14.5px}
+.resultado table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.resultado td{padding:8px 0;border-bottom:1px solid #2F2C27}
+.resultado td.v{text-align:right;white-space:nowrap}
+.resultado tr.tot td{border-bottom:0;border-top:1px solid var(--ouro);color:var(--ouro2);font-weight:700;font-size:16px;padding-top:12px}
+.resultado .nota{font-size:12px;color:#8F887C;margin-top:14px;line-height:1.5}
+.regra{border:1px solid #34302A;border-radius:12px;padding:12px 14px;margin-top:10px}
+.regra b{display:block;color:#EEE8DE;font-size:14.5px}
+.regra .st{font-size:13px}
+.regra.ok{border-color:#3F5E47;background:rgba(78,125,91,.12)}
+.regra.ok .st{color:#9CCBA8}
+.regra .st.no{color:#D7B98A}
+.regra small{display:block;color:#958E82;font-size:12px;margin-top:2px}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.cmp div{border:1px solid #34302A;border-radius:12px;padding:12px}
+.cmp span{display:block;font-size:12px;color:#958E82}
+.cmp b{color:var(--ouro2);font-size:17px}
+@media (max-width:480px){.cmp{grid-template-columns:1fr}}
+.fale{margin-top:16px;padding-top:14px;border-top:1px solid #2F2C27;font-size:13.5px;color:#A9A296}
+.fale a{color:var(--ouro2);font-weight:600;text-decoration:none}
+/* portal */
+.portal{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:center}
+@media (max-width:860px){.portal{grid-template-columns:1fr}}
+.tela{background:var(--branco);border-radius:22px;padding:22px;color:var(--tx);box-shadow:0 30px 60px rgba(0,0,0,.35);max-width:440px;width:100%;margin:0 auto}
+.tela .cab{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut)}
+.tela .cab b{color:var(--tx)}
+.st-pill{background:#FBF3E3;color:#8C6A2A;border-radius:999px;padding:3px 10px;font-weight:600;font-size:12px}
+.tela h3{font-size:22px;margin:12px 0 2px}
+.atual{background:var(--claro);border-radius:14px;padding:12px 14px;margin:12px 0 14px;font-size:14px}
+.atual b{display:block}
+.trilha{list-style:none;margin:0;padding:0}
+.trilha li{position:relative;padding:0 0 16px 40px;font-size:14.5px}
+.trilha li:before{content:attr(data-n);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--claro2);color:var(--mut)}
+.trilha li:after{content:'';position:absolute;left:12.5px;top:28px;bottom:2px;width:1px;background:var(--linha)}
+.trilha li:last-child:after{display:none}
+.trilha li.ok:before{content:'✓';background:var(--ok);color:#fff}
+.trilha li.agora:before{background:var(--ouro);color:#121212}
+.trilha li small{display:block;color:var(--mut);font-size:12.5px}
+.trilha li.agora b{color:var(--ouroEsc)}
+.tela .rod{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tela .rod span{border:1px solid var(--linha);border-radius:999px;padding:6px 12px;font-size:12.5px}
+.tela .upd{font-size:11.5px;color:var(--mut);margin-top:12px}
+.proc{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.proc small{display:block;color:var(--mut);font-size:12px}
+.lista-ok{list-style:none;padding:0;margin:18px 0 0}
+.lista-ok li{padding:6px 0 6px 28px;position:relative;color:#CFC8BC;font-size:15px}
+.lista-ok li:before{content:'—';position:absolute;left:0;color:var(--ouro)}
+/* advogadas */
+.adv{display:flex;gap:18px;align-items:flex-start}
+.foto{width:96px;height:120px;border-radius:14px;background:linear-gradient(160deg,#2A2620,#121212);display:grid;place-items:center;color:var(--ouro);font:500 30px 'Playfair Display';flex:none}
+.adv h3{font-size:24px}
+.adv .area{color:var(--ouroEsc);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:4px 0 8px}
+.adv .oab{font-size:12.5px;color:var(--mut);margin-top:10px}
+/* contato */
+.contato{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+@media (max-width:860px){.contato{grid-template-columns:1fr}}
+.canal{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid #2F2C27;text-decoration:none}
+.canal i{font-style:normal;width:42px;height:42px;border-radius:50%;border:1px solid #4A4237;display:grid;place-items:center;color:var(--ouro);flex:none}
+.canal b{display:block;color:#EEE8DE;font-weight:600;font-size:15px}
+.canal span{font-size:13px;color:#958E82}
+footer{background:#0D0D0D;color:#8F887C;font-size:12.5px;padding:34px 0}
+footer .linha1{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .etica{margin-top:16px;line-height:1.6;max-width:820px}
+.dayia{display:inline-flex;align-items:center;gap:6px;color:#8F887C;text-decoration:none}
+.dayia em{font-style:normal;color:var(--ouro)}
+.zap{position:fixed;right:18px;bottom:18px;z-index:30;width:52px;height:52px;border-radius:50%;background:var(--preto);border:1px solid var(--ouro);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);text-decoration:none}
+.zap svg{width:24px;height:24px;color:var(--ouro2)}
+.demo-aviso{background:#2A2620;color:#D7C9AA;text-align:center;font-size:12.5px;padding:7px 12px}
+</style>
+</head>
+<body>
+<div class="demo-aviso">Demonstração · nome, textos, fotos e dados sujeitos à aprovação do escritório</div>
+<header><div class="c top">
+  <a class="marca" href="#inicio"><b>PATRÍCIA &amp; STELLA</b><small>ADVOCACIA</small></a>
+  <nav id="menu">
+    <a href="#voce">Para você</a>
+    <a href="#empresa">Para empresas</a>
+    <a href="#simuladores">Simuladores</a>
+    <a href="#advogadas">Advogadas</a>
+    <a href="#escritorio">Escritório</a>
+    <a href="#contato">Contato</a>
+    <a href="#portal" class="cli">Área do cliente</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+</div></header>
+
+<!-- HERO -->
+<section class="hero" id="inicio"><div class="c">
+  <div class="eyebrow">Direito Trabalhista e Previdenciário</div>
+  <h1>Conhecimento jurídico. Tecnologia. Atendimento humanizado.</h1>
+  <p class="sub">Informação, orientação e acompanhamento jurídico em cada etapa, para você e para a sua empresa.</p>
+  <div class="portas">
+    <a class="porta" href="#voce">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+      <h3>Para você</h3>
+      <p>Direitos do trabalhador, aposentadoria e benefícios do INSS.</p>
+      <div class="quem">Com a Dra. Stella</div>
+      <div class="ir" style="margin-top:10px">Conhecer →</div>
+    </a>
+    <a class="porta" href="#empresa">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="3" width="11" height="18" rx="1"/><path d="M15 9h5v12h-5M8 7h3M8 11h3M8 15h3M3 21h18"/></svg></div>
+      <h3>Para sua empresa</h3>
+      <p>Consultoria trabalhista preventiva, gestão de funcionários e defesa em processos.</p>
+      <div class="quem">Com a Dra. Patrícia</div>
+      <div class="ir" style="margin-top:10px">Conhecer →</div>
+    </a>
+  </div>
+  <div class="ferr">
+    <a href="#simuladores" data-sim="apos"><i>+</i><b>Simulador previdenciário</b><span>Requisitos de aposentadoria</span></a>
+    <a href="#simuladores" data-sim="resc"><i>+</i><b>Simulador de rescisão</b><span>Estimativa de verbas</span></a>
+    <a href="#simuladores" data-sim="custo"><i>+</i><b>Custo de desligamento</b><span>Para empresas</span></a>
+    <a href="#portal"><i>→</i><b>Área do cliente</b><span>Acompanhe o seu caso</span></a>
+  </div>
+</div></section>
+
+<!-- PARA VOCÊ -->
+<section class="sec" id="voce"><div class="c">
+  <div class="eyebrow">Para você</div>
+  <h2>Seus direitos, com clareza e acompanhamento</h2>
+  <div class="resp-tag">Responsável: <b>Dra. Stella</b></div>
+  <p class="lead">Organizamos o atendimento a partir da sua necessidade, com linguagem simples e análise individualizada.</p>
+
+  <div class="sub-tit"><h3>Previdenciário</h3><span></span></div>
+  <div class="grid4">
+    <div class="card"><div class="num">01</div><h3>Aposentadorias</h3><p>Requisitos, regras de transição e planejamento.</p><ul><li>Programada e por idade (urbana e rural)</li><li>Especial e da pessoa com deficiência</li><li>Do professor e híbrida</li></ul></div>
+    <div class="card"><div class="num">02</div><h3>Benefícios</h3><p>Incapacidade, maternidade, pensão e assistência social.</p><ul><li>Incapacidade temporária (antigo auxílio-doença)</li><li>Pensão por morte e auxílio-acidente</li><li>Salário-maternidade e BPC/LOAS</li></ul></div>
+    <div class="card"><div class="num">03</div><h3>Planejamento e revisão</h3><p>CNIS, contribuições, cálculos e revisão de benefícios.</p><ul><li>Análise e correção do CNIS</li><li>Contribuições em atraso</li><li>Certidão de Tempo de Contribuição</li></ul></div>
+    <div class="card"><div class="num">04</div><h3>INSS e Justiça</h3><p>Pedidos, recursos, perícias e acompanhamento.</p><ul><li>Requerimentos e exigências</li><li>Recursos administrativos</li><li>Ações judiciais</li></ul></div>
+  </div>
+
+  <div class="sub-tit"><h3>Trabalhista: direitos do trabalhador</h3><span></span></div>
+  <div class="grid4">
+    <div class="card"><div class="num">01</div><h3>Direitos do trabalhador</h3><p>Análise de contratos, pagamentos e direitos do emprego.</p><ul><li>Verbas rescisórias e FGTS</li><li>Horas extras e adicional noturno</li><li>Vínculo, estabilidades e assédio</li></ul></div>
+    <div class="card"><div class="num">02</div><h3>Cálculos e auditoria</h3><p>Conferência de documentos e apuração de diferenças.</p><ul><li>Holerites e TRCT</li><li>Extratos do FGTS</li><li>Cálculos para acordos</li></ul></div>
+    <div class="card"><div class="num">03</div><h3>Negociação extrajudicial</h3><p>Busca de solução consensual com o empregador, com a sua autorização.</p></div>
+    <div class="card"><div class="num">04</div><h3>Processos trabalhistas</h3><p>Representação e acompanhamento na Justiça do Trabalho.</p></div>
+  </div>
+
+  <div class="sub-tit"><h3>Análise de direitos e resolução extrajudicial</h3><span></span></div>
+  <p class="lead" style="margin-bottom:22px">A análise técnica dos documentos permite identificar divergências nos pagamentos e avaliar a possibilidade de solução consensual, sem necessidade imediata de ação judicial.</p>
+  <div class="passos">
+    <div><small>01</small><b>Análise documental</b><span>Conferência de documentos e informações.</span></div>
+    <div><small>02</small><b>Apuração de valores</b><span>Cálculos técnicos individualizados.</span></div>
+    <div><small>03</small><b>Negociação extrajudicial</b><span>Busca de solução consensual.</span></div>
+  </div>
+</div></section>
+
+<!-- PARA EMPRESA -->
+<section class="sec escuro" id="empresa"><div class="c">
+  <div class="eyebrow">Para sua empresa</div>
+  <h2 style="color:#F3EEE6">Prevenção trabalhista e segurança para quem emprega</h2>
+  <div class="resp-tag" style="background:#24221F;color:#A9A296">Responsável: <b style="color:#EEE8DE">Dra. Patrícia</b></div>
+  <p class="lead">Orientação jurídica no dia a dia da empresa, para decidir com segurança e reduzir riscos antes que virem processos.</p>
+  <div class="grid4">
+    <div class="card" style="background:#1B1A18;border-color:#34302A"><div class="num">01</div><h3 style="color:#F3EEE6">Consultoria preventiva</h3><p style="color:#A9A296">Contratos, jornada, banco de horas, home office e políticas internas.</p></div>
+    <div class="card" style="background:#1B1A18;border-color:#34302A"><div class="num">02</div><h3 style="color:#F3EEE6">Gestão de funcionários</h3><p style="color:#A9A296">Advertência e suspensão do jeito certo, documentação e desligamentos, inclusive por justa causa.</p></div>
+    <div class="card" style="background:#1B1A18;border-color:#34302A"><div class="num">03</div><h3 style="color:#F3EEE6">Auditoria e cálculos</h3><p style="color:#A9A296">Conferência de folha, holerites, horas extras e FGTS para corrigir antes de virar risco.</p></div>
+    <div class="card" style="background:#1B1A18;border-color:#34302A"><div class="num">04</div><h3 style="color:#F3EEE6">Defesa e acordos</h3><p style="color:#A9A296">Defesa em processos trabalhistas, audiências e negociação de acordos.</p></div>
+  </div>
+
+  <div class="check">
+    <h3>Sua empresa está protegida?</h3>
+    <p>Responda em 1 minuto e veja os pontos de atenção.</p>
+    <div id="perguntas"></div>
+    <div id="chkRes"></div>
+  </div>
+</div></section>
+
+<!-- SIMULADORES -->
+<section class="sec" id="simuladores"><div class="c">
+  <div class="eyebrow">Ferramentas</div>
+  <h2>Simuladores</h2>
+  <p class="lead">Estimativas informativas, com as hipóteses usadas em cada cálculo. Não substituem a análise profissional do seu caso.</p>
+  <div class="abas" id="abasSim">
+    <button class="on" data-s="apos">Aposentadoria</button>
+    <button data-s="resc">Rescisão (trabalhador)</button>
+    <button data-s="custo">Custo de desligamento (empresa)</button>
+  </div>
+
+  <!-- aposentadoria -->
+  <div class="sim" id="s-apos">
+    <div class="form">
+      <div class="campos">
+        <div><label for="aSexo">Sexo</label><select id="aSexo"><option value="f">Feminino</option><option value="m">Masculino</option></select></div>
+        <div><label for="aIdade">Idade (anos)</label><input id="aIdade" type="number" min="16" max="100" value="60"></div>
+        <div><label for="aContrib">Tempo de contribuição (anos)</label><input id="aContrib" type="number" min="0" max="60" step="0.5" value="30"></div>
+        <div><label for="aInicio">Início das contribuições</label><select id="aInicio"><option value="antes">Antes de 13/11/2019</option><option value="depois">A partir de 13/11/2019</option></select></div>
+        <div class="full"><label for="aCat">Categoria</label><select id="aCat"><option value="urb">Trabalhador urbano (empregado, autônomo, MEI)</option><option value="rur">Trabalhador rural</option><option value="prof">Professor(a) da educação básica</option></select><div class="dica">Atividade especial e pessoa com deficiência têm regras próprias, analisadas no atendimento.</div></div>
+      </div>
+      <div style="margin-top:18px"><button class="btn" id="btnApos">Simular</button></div>
+    </div>
+    <div class="resultado" id="rApos"><h3>Estimativa de requisitos</h3><p class="vazio">Preencha os dados e toque em <b>Simular</b> para ver as regras aplicáveis e o que ainda falta.</p></div>
+  </div>
+
+  <!-- rescisão -->
+  <div class="sim" id="s-resc" hidden>
+    <div class="form">
+      <div class="campos">
+        <div class="full"><label for="rSal">Salário (R$)</label><input id="rSal" inputmode="decimal" value="3.000,00"></div>
+        <div><label for="rAdm">Admissão</label><input id="rAdm" type="date" value="2022-03-01"></div>
+        <div><label for="rDes">Desligamento</label><input id="rDes" type="date" value="2026-12-10"></div>
+        <div class="full"><label for="rMot">Motivo</label><select id="rMot"><option value="sjc">Dispensa sem justa causa</option><option value="ped">Pedido de demissão</option><option value="acd">Acordo entre as partes</option><option value="jc">Dispensa por justa causa</option></select></div>
+        <div><label for="rAv">Aviso-prévio</label><select id="rAv"><option value="ind">Indenizado</option><option value="trab">Trabalhado</option></select></div>
+        <div><label for="rFer">Férias vencidas</label><select id="rFer"><option value="0">Não tenho</option><option value="1">1 período</option></select></div>
+        <div class="full"><label for="rFgts">Saldo do FGTS (opcional)</label><input id="rFgts" inputmode="decimal" placeholder="Se não souber, estimamos"></div>
+      </div>
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="btnResc">Simular</button><button class="btn linha" type="button" id="btnTrct" style="color:var(--tx)">📎 Enviar TRCT para conferência</button></div>
+    </div>
+    <div class="resultado" id="rResc"><h3>Estimativa de verbas</h3><p class="vazio">Saldo de salário, férias, 13º, aviso-prévio e FGTS, conforme os dados informados.</p></div>
+  </div>
+
+  <!-- custo empresa -->
+  <div class="sim" id="s-custo" hidden>
+    <div class="form">
+      <div class="campos">
+        <div class="full"><label for="eSal">Salário do funcionário (R$)</label><input id="eSal" inputmode="decimal" value="3.000,00"></div>
+        <div><label for="eAdm">Admissão</label><input id="eAdm" type="date" value="2021-06-01"></div>
+        <div><label for="eDes">Data prevista do desligamento</label><input id="eDes" type="date" value="2026-12-31"></div>
+        <div class="full"><label for="eFer">Férias vencidas</label><select id="eFer"><option value="0">Não há</option><option value="1">1 período</option></select></div>
+      </div>
+      <div style="margin-top:18px"><button class="btn" id="btnCusto">Comparar cenários</button></div>
+    </div>
+    <div class="resultado" id="rCusto"><h3>Quanto custa cada tipo de desligamento</h3><p class="vazio">Compare o custo estimado para a empresa em cada cenário, antes de decidir.</p></div>
+  </div>
+</div></section>
+
+<!-- PORTAL -->
+<section class="sec escuro" id="portal"><div class="c portal">
+  <div>
+    <div class="eyebrow">Área do cliente</div>
+    <h2 style="color:#F3EEE6">Acompanhe o seu caso como acompanha uma entrega</h2>
+    <p class="lead">Depois da contratação, você acessa um portal exclusivo e vê em que etapa está o seu processo, a última atualização e as próximas providências.</p>
+    <div class="abas" id="abasPortal">
+      <button class="on" data-p="apos">Aposentadoria</button>
+      <button data-p="trab">Análise trabalhista</button>
+      <button data-p="emp">Empresa</button>
+    </div>
+    <ul class="lista-ok">
+      <li>Login individual e envio seguro de documentos</li>
+      <li>Aviso por e-mail quando houver atualização</li>
+      <li>Origem e data de cada informação</li>
+      <li>Empresas acompanham todos os processos num só lugar</li>
+    </ul>
+  </div>
+  <div class="tela" id="tela"></div>
+</div></section>
+
+<!-- JORNADA -->
+<section class="sec"><div class="c">
+  <div class="eyebrow">Como funciona</div>
+  <h2>Da primeira visita ao acompanhamento</h2>
+  <div class="passos" style="margin-top:26px">
+    <div><small>01 · ANTES DO ATENDIMENTO</small><b>Informação</b><span>Simuladores e conteúdos para entender seus direitos.</span></div>
+    <div><small>02 · DURANTE O ATENDIMENTO</small><b>Triagem e análise</b><span>Assistente virtual organiza as informações; a advogada faz a análise jurídica.</span></div>
+    <div><small>03 · APÓS A CONTRATAÇÃO</small><b>Acompanhamento</b><span>Portal exclusivo com as etapas do caso e avisos de atualização.</span></div>
+  </div>
+</div></section>
+
+<!-- ADVOGADAS -->
+<section class="sec" id="advogadas" style="background:var(--branco)"><div class="c">
+  <div class="eyebrow">Advogadas</div>
+  <h2>Duas especialidades, um mesmo cuidado</h2>
+  <p class="lead">Cada advogada conduz uma frente do escritório, com atendimento próximo e individualizado.</p>
+  <div class="grid2">
+    <div class="card adv"><div class="foto">P</div><div><h3>Dra. Patrícia</h3><div class="area">Trabalhista empresarial</div><p>Consultoria preventiva, gestão de funcionários, auditoria e defesa de empresas na Justiça do Trabalho.</p><div class="oab">OAB/SP nº — a informar · formação e especializações a informar</div></div></div>
+    <div class="card adv"><div class="foto">S</div><div><h3>Dra. Stella</h3><div class="area">Trabalhador e previdenciário</div><p>Direitos do trabalhador, cálculos, negociação extrajudicial, aposentadorias e benefícios do INSS.</p><div class="oab">OAB/SP nº — a informar · formação e especializações a informar</div></div></div>
+  </div>
+</div></section>
+
+<!-- ESCRITÓRIO -->
+<section class="sec" id="escritorio"><div class="c">
+  <div class="eyebrow">Escritório</div>
+  <h2>Sede própria, atendimento presencial e on-line</h2>
+  <p class="lead">Ambiente reservado para atendimento e reuniões. Endereço, horários e fotos da recepção e das salas serão incluídos.</p>
+  <div class="grid3">
+    <div class="card" style="min-height:150px;display:grid;place-items:center;color:var(--mut);background:var(--claro2)">Foto da recepção</div>
+    <div class="card" style="min-height:150px;display:grid;place-items:center;color:var(--mut);background:var(--claro2)">Sala de atendimento</div>
+    <div class="card" style="min-height:150px;display:grid;place-items:center;color:var(--mut);background:var(--claro2)">Sala de reuniões</div>
+  </div>
+</div></section>
+
+<!-- CONTATO -->
+<section class="sec escuro" id="contato"><div class="c contato">
+  <div>
+    <div class="eyebrow">Contato</div>
+    <h2 style="color:#F3EEE6">Fale com o escritório</h2>
+    <p class="lead">Agende um atendimento presencial ou on-line. Para evitar conflito de interesses, na triagem pedimos o nome da outra parte envolvida.</p>
+    <a class="btn ouro" href="#contato">Agendar atendimento</a>
+  </div>
+  <div>
+    <a class="canal" href="#contato"><i>✆</i><div><b>WhatsApp</b><span>(00) 00000-0000</span></div></a>
+    <a class="canal" href="#contato"><i>✉</i><div><b>E-mail</b><span>contato@escritorio.adv.br</span></div></a>
+    <a class="canal" href="#contato"><i>⌖</i><div><b>Endereço</b><span>A informar</span></div></a>
+    <a class="canal" href="#contato"><i>◎</i><div><b>Redes sociais</b><span>Instagram · Facebook · LinkedIn</span></div></a>
+  </div>
+</div></section>
+
+<footer><div class="c">
+  <div class="linha1">
+    <div class="marca" style="color:var(--ouro)"><b>PATRÍCIA &amp; STELLA</b><small>ADVOCACIA</small></div>
+    <div>Política de privacidade · Termos de uso</div>
+    <a class="dayia" href="https://dayia.com.br" target="_blank" rel="noopener">Desenvolvido por Day<em>IA</em></a>
+  </div>
+  <p class="etica">As informações deste site têm caráter informativo e não constituem parecer jurídico. Os simuladores apresentam estimativas com base nos dados informados e não garantem direito ou resultado. Conteúdo em conformidade com o Estatuto da Advocacia, o Código de Ética e Disciplina da OAB, o Provimento 205/2021 e a LGPD.</p>
+</div></footer>
+
+<a class="zap" href="#contato" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/></svg></a>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function num(v){v=String(v||'').trim();if(!v)return 0;v=v.replace(/\s|R\$/g,'');if(v.indexOf(',')>=0)v=v.replace(/\./g,'').replace(',','.');var n=parseFloat(v);return isNaN(n)?0:n}
+function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function anosTxt(x){x=Math.max(0,x);var a=Math.floor(x+1e-9),m=Math.round((x-a)*12);if(m===12){a++;m=0}return (a?a+(a>1?' anos':' ano'):'')+(a&&m?' e ':'')+(m?m+(m>1?' meses':' mês'):'')||'0'}
+// menu
+$('burger').onclick=function(){$('menu').classList.toggle('aberto')};
+document.querySelectorAll('#menu a').forEach(function(a){a.onclick=function(){$('menu').classList.remove('aberto')}});
+
+/* ===== checklist empresa ===== */
+var P=[['Os funcionários têm contrato de trabalho por escrito e atualizado?','Contratos desatualizados geram dúvidas sobre jornada, função e salário.'],
+['O controle de ponto registra a jornada real, inclusive horas extras?','Ponto "britânico" (sempre igual) ou sem registro é uma das maiores fontes de processos.'],
+['Advertências e suspensões são feitas por escrito, com assinatura?','Sem documentação, fica difícil comprovar faltas e aplicar uma justa causa.'],
+['Horas extras e banco de horas seguem acordo válido?','Banco de horas sem acordo pode virar pagamento de horas extras com reflexos.'],
+['O FGTS e os encargos são conferidos todo mês?','Diferenças de FGTS são cobradas com multa e correção.'],
+['A empresa já fez uma auditoria trabalhista nos últimos 12 meses?','Uma auditoria identifica riscos antes que virem passivo.']];
+var R=[];
+$('perguntas').innerHTML=P.map(function(p,i){return '<div class="perg"><span>'+p[0]+'</span><div class="sn"><button data-i="'+i+'" data-v="1">Sim</button><button data-i="'+i+'" data-v="0">Não</button></div></div>'}).join('');
+document.querySelectorAll('#perguntas .sn button').forEach(function(b){b.onclick=function(){var i=+b.dataset.i;R[i]=b.dataset.v==='1';
+  b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+  var resp=R.filter(function(x){return x!==undefined}).length,nao=[];R.forEach(function(v,j){if(v===false)nao.push(P[j][1])});
+  if(resp<P.length){$('chkRes').innerHTML='<span style="color:#958E82">'+resp+' de '+P.length+' respondidas</span>';return}
+  $('chkRes').innerHTML=nao.length?'<b style="color:var(--ouro2)">'+nao.length+' ponto'+(nao.length>1?'s':'')+' de atenção:</b><ul style="margin:8px 0 12px;padding-left:18px">'+nao.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul><a class="btn ouro" href="#contato">Agendar uma conversa</a>':'<b style="color:#9CCBA8">Ótimo sinal!</b> Mesmo assim, uma revisão periódica ajuda a manter a empresa protegida. <a href="#contato" style="color:var(--ouro2)">Fale com o escritório</a>';
+}});
+
+/* ===== abas simuladores ===== */
+function abreSim(s){document.querySelectorAll('#abasSim button').forEach(function(b){b.classList.toggle('on',b.dataset.s===s)});['apos','resc','custo'].forEach(function(k){$('s-'+k).hidden=k!==s})}
+document.querySelectorAll('#abasSim button').forEach(function(b){b.onclick=function(){abreSim(b.dataset.s)}});
+document.querySelectorAll('[data-sim]').forEach(function(a){a.addEventListener('click',function(){abreSim(a.dataset.sim)})});
+var fale='<div class="fale">Quer uma análise do seu caso? <a href="#contato">Contato do escritório →</a></div>';
+
+/* ===== aposentadoria (regras gerais vigentes em 2026) ===== */
+$('btnApos').onclick=function(){
+  var f=$('aSexo').value==='f',id=+$('aIdade').value||0,tc=+$('aContrib').value||0,antes=$('aInicio').value==='antes',cat=$('aCat').value,ano=new Date().getFullYear();
+  var regras=[];
+  function add(nome,reqId,reqTc,extra,obs){var fId=Math.max(0,reqId-id),fTc=Math.max(0,reqTc-tc),fPt=extra?Math.max(0,extra.pts-(id+tc)):0;var ok=!fId&&!fTc&&!fPt;
+    var falta=[];if(fId)falta.push(anosTxt(fId)+' de idade');if(fTc)falta.push(anosTxt(fTc)+' de contribuição');if(fPt)falta.push(fPt.toFixed(1).replace('.0','').replace('.',',')+' pontos');
+    regras.push({nome:nome,ok:ok,req:(reqId?'Idade mínima: '+String(reqId).replace('.5',' anos e 6 meses').replace(/^(\d+)$/,'$1 anos'):'')+(reqTc?(reqId?' · ':'')+'Contribuição: '+reqTc+' anos':'')+(extra?' · Pontos (idade + contribuição): '+extra.pts:''),falta:falta,obs:obs||''})}
+  if(cat==='rur'){add('Aposentadoria por idade rural',f?55:60,15,null,'Exige comprovação de 15 anos de atividade rural.')}
+  else if(cat==='prof'){
+    add('Regra geral do professor',f?57:60,25,null,'25 anos de efetivo exercício no magistério da educação básica.');
+    if(antes){var pp=Math.min(f?92:100,(f?81:91)+(ano-2019));add('Transição por pontos (professor)',0,f?25:30,{pts:pp},'A pontuação exigida aumenta 1 ponto por ano.');
+      var ip=Math.min(f?57:60,(f?51:56)+(ano-2019)*0.5);add('Transição por idade mínima (professor)',ip,f?25:30,null,'A idade mínima aumenta 6 meses por ano.')}
+  }else{
+    if(antes){
+      var pts=Math.min(f?100:105,(f?86:96)+(ano-2019));add('Transição por pontos',0,f?30:35,{pts:pts},'A pontuação exigida aumenta 1 ponto por ano.');
+      var im=Math.min(f?62:65,(f?56:61)+(ano-2019)*0.5);add('Transição por idade mínima progressiva',im,f?30:35,null,'A idade mínima aumenta 6 meses por ano.');
+      add('Aposentadoria por idade (transição)',f?62:65,15,null,'');
+    }else add('Regra geral (aposentadoria programada)',f?62:65,f?15:20,null,'');
+  }
+  var algum=regras.some(function(r){return r.ok});
+  var h='<h3>Estimativa de requisitos</h3><p style="color:#A9A296;font-size:14px;margin:0">'+(algum?'Pelos dados informados, <b style="color:#9CCBA8">há regra com requisitos gerais aparentemente preenchidos</b>. Confira abaixo.':'Pelos dados informados, ainda faltam requisitos. Veja o que falta em cada regra.')+'</p>';
+  h+=regras.map(function(r){return '<div class="regra'+(r.ok?' ok':'')+'"><b>'+r.nome+'</b><div class="st'+(r.ok?'':' no')+'">'+(r.ok?'✓ Requisitos gerais preenchidos':'Falta: '+r.falta.join(', '))+'</div><small>'+r.req+(r.obs?' · '+r.obs:'')+'</small></div>'}).join('');
+  if(antes&&cat==='urb')h+='<div class="regra"><b>Regras de pedágio (50% e 100%)</b><small>Dependem do tempo que você tinha em 13/11/2019. São avaliadas no atendimento.</small></div>';
+  h+='<p class="nota">Hipóteses: regras gerais da Reforma da Previdência (EC 103/2019) para '+ano+'. Não considera atividade especial, pessoa com deficiência, períodos a comprovar nem o valor do benefício. O resultado é informativo e não afirma direito ao benefício: a análise depende do CNIS e dos documentos.</p>'+fale;
+  $('rApos').innerHTML=h;
+};
+
+/* ===== rescisão ===== */
+function d(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function addDias(dt,n){var x=new Date(dt);x.setDate(x.getDate()+n);return x}
+function mesesFrac(ini,fim){ // meses com 15 dias ou mais
+  var m=0,c=new Date(ini.getFullYear(),ini.getMonth(),ini.getDate());
+  while(true){var prox=new Date(c);prox.setMonth(prox.getMonth()+1);if(prox<=addDias(fim,1)){m++;c=prox}else{var dias=Math.round((fim-c)/864e5)+1;if(dias>=15)m++;break}}
+  return Math.min(m,12)}
+function rescisao(sal,adm,des,mot,av,ferV,fgtsInf){
+  var anos=Math.floor((des-adm)/(365.25*864e5));
+  var diasAv=Math.min(90,30+3*anos),L=[],fgtsBase=0;
+  var proj=des,avVal=0;
+  if((mot==='sjc'||mot==='acd')&&av==='ind'){avVal=sal/30*diasAv*(mot==='acd'?0.5:1);proj=addDias(des,diasAv)}
+  var saldo=sal/30*des.getDate();L.push(['Saldo de salário ('+des.getDate()+' dias)',saldo]);fgtsBase+=saldo;
+  if(avVal){L.push(['Aviso-prévio indenizado ('+diasAv+' dias'+(mot==='acd'?', pela metade':'')+')',avVal]);fgtsBase+=avVal}
+  if(mot==='ped'&&av==='ind')L.push(['Desconto do aviso-prévio não cumprido',-sal]);
+  if(mot!=='jc'){
+    for(var y=des.getFullYear();y<=proj.getFullYear();y++){var ini13=new Date(y,0,1);if(adm>ini13)ini13=adm;var fim13=y<proj.getFullYear()?new Date(y,11,31):proj;var m13=mesesFrac(ini13,fim13);if(!m13)continue;var v13=sal/12*m13;L.push(['13º salário '+(m13===12?'integral':'proporcional')+' '+y+' ('+m13+'/12)',v13]);fgtsBase+=v13}
+    var aniv=new Date(proj.getFullYear(),adm.getMonth(),adm.getDate());if(aniv>proj)aniv.setFullYear(aniv.getFullYear()-1);if(aniv<adm)aniv=adm;
+    var mf=mesesFrac(aniv,proj);L.push(['Férias proporcionais + 1/3 ('+mf+'/12)',sal/12*mf*4/3]);
+  }
+  if(ferV)L.push(['Férias vencidas + 1/3',sal*4/3]);
+  var mesesContr=Math.max(1,Math.round((des-adm)/(30.44*864e5)));
+  var fgtsSaldo=fgtsInf>0?fgtsInf:sal*0.08*mesesContr*13.33/12;
+  var multaPct=mot==='sjc'?0.4:(mot==='acd'?0.2:0);
+  return {L:L,diasAv:diasAv,fgtsSaldo:fgtsSaldo,fgtsEst:!(fgtsInf>0),fgtsVerbas:fgtsBase*0.08,multa:(fgtsSaldo+fgtsBase*0.08)*multaPct,multaPct:multaPct,
+          saque:mot==='sjc'?1:(mot==='acd'?0.8:0),anos:anos,mesesContr:mesesContr}}
+var MOT={sjc:'Dispensa sem justa causa',ped:'Pedido de demissão',acd:'Acordo entre as partes',jc:'Dispensa por justa causa'};
+$('btnResc').onclick=function(){
+  var sal=num($('rSal').value),adm=d($('rAdm').value),des=d($('rDes').value),mot=$('rMot').value;
+  if(!sal||!$('rAdm').value||!$('rDes').value||des<=adm){$('rResc').innerHTML='<h3>Estimativa de verbas</h3><p class="vazio">Confira o salário e as datas.</p>';return}
+  var r=rescisao(sal,adm,des,mot,$('rAv').value,$('rFer').value==='1',num($('rFgts').value));
+  var tot=r.L.reduce(function(s,x){return s+x[1]},0);
+  var h='<h3>Estimativa de verbas</h3><p style="color:#A9A296;font-size:14px;margin:0">'+MOT[mot]+' · '+anosTxt((des-adm)/(365.25*864e5))+' de contrato</p><table>'+r.L.map(function(x){return '<tr><td>'+x[0]+'</td><td class="v">'+brl(x[1])+'</td></tr>'}).join('')+'<tr class="tot"><td>Total estimado das verbas</td><td class="v">'+brl(tot)+'</td></tr></table>';
+  h+='<table style="margin-top:14px"><tr><td>Saldo do FGTS'+(r.fgtsEst?' (estimado)':'')+'</td><td class="v">'+brl(r.fgtsSaldo+r.fgtsVerbas)+'</td></tr>'+(r.multaPct?'<tr><td>Multa de '+(r.multaPct*100)+'% do FGTS</td><td class="v">'+brl(r.multa)+'</td></tr>':'')+'<tr><td>Saque do FGTS</td><td class="v">'+(r.saque===1?'Total':(r.saque?'Até 80%':'Não há saque'))+'</td></tr>'+(mot==='sjc'?'<tr><td>Seguro-desemprego</td><td class="v">Pode ter direito</td></tr>':'')+'</table>';
+  h+='<p class="nota">Memória de cálculo: salário ÷ 30 por dia; aviso-prévio de 30 dias + 3 por ano completo (até 90), projetado para 13º e férias quando indenizado; meses com 15 dias ou mais contam como inteiros; FGTS estimado em 8% do salário por mês, com 13º, quando não informado. Não inclui descontos de INSS e IR, horas extras, adicionais nem regras de convenção coletiva. Resultado informativo, sem conclusão jurídica sobre o seu caso.</p>'+fale;
+  $('rResc').innerHTML=h;
+};
+$('btnTrct').onclick=function(){alertaSimples('Na versão final, o TRCT é enviado por um canal seguro e conferido pela advogada. Nenhum parecer é gerado automaticamente.')};
+function alertaSimples(m){var x=document.createElement('div');x.textContent=m;x.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1B1A18;color:#EDE8E0;border:1px solid #B59A6A;padding:12px 16px;border-radius:14px;font-size:14px;z-index:60;max-width:88vw;text-align:center';document.body.appendChild(x);setTimeout(function(){x.remove()},4200)}
+
+/* ===== custo para a empresa ===== */
+$('btnCusto').onclick=function(){
+  var sal=num($('eSal').value),adm=d($('eAdm').value),des=d($('eDes').value),fv=$('eFer').value==='1';
+  if(!sal||des<=adm){$('rCusto').innerHTML='<h3>Quanto custa cada tipo de desligamento</h3><p class="vazio">Confira o salário e as datas.</p>';return}
+  function custo(mot){var r=rescisao(sal,adm,des,mot,'ind',fv,0);var verbas=r.L.reduce(function(s,x){return s+x[1]},0);return {total:verbas+r.fgtsVerbas+r.multa,verbas:verbas,fgts:r.fgtsVerbas,multa:r.multa,dias:r.diasAv}}
+  var a=custo('sjc'),b=custo('acd'),c=custo('ped');
+  var h='<h3>Quanto custa cada tipo de desligamento</h3><p style="color:#A9A296;font-size:14px;margin:0">Custo estimado para a empresa (verbas + FGTS sobre as verbas + multa rescisória).</p>';
+  h+='<div class="cmp"><div><span>Sem justa causa</span><b>'+brl(a.total)+'</b></div><div><span>Acordo entre as partes</span><b>'+brl(b.total)+'</b></div><div><span>Pedido de demissão</span><b>'+brl(c.total)+'</b></div></div>';
+  h+='<table style="margin-top:14px"><tr><td></td><td class="v" style="color:#958E82;font-size:12px">Sem justa causa</td><td class="v" style="color:#958E82;font-size:12px">Acordo</td></tr>'+
+     '<tr><td>Verbas rescisórias</td><td class="v">'+brl(a.verbas)+'</td><td class="v">'+brl(b.verbas)+'</td></tr>'+
+     '<tr><td>FGTS sobre as verbas</td><td class="v">'+brl(a.fgts)+'</td><td class="v">'+brl(b.fgts)+'</td></tr>'+
+     '<tr><td>Multa do FGTS</td><td class="v">'+brl(a.multa)+'</td><td class="v">'+brl(b.multa)+'</td></tr>'+
+     '<tr><td>Aviso-prévio</td><td class="v">'+a.dias+' dias</td><td class="v">'+Math.round(b.dias/2)+' dias</td></tr></table>';
+  h+='<p class="nota">Considera aviso-prévio indenizado e FGTS estimado pelos meses de contrato. A dispensa por justa causa exige falta grave comprovada e documentação; antes de decidir, consulte o escritório. Não inclui encargos de INSS patronal, horas extras ou regras de convenção coletiva.</p>'+fale;
+  $('rCusto').innerHTML=h;
+};
+
+/* ===== portal ===== */
+var PORTAL={
+ apos:{tipo:'Meu requerimento',tit:'Aposentadoria',atual:'Aguardando análise do INSS',desc:'Seu requerimento foi protocolado e aguarda análise.',passos:[['Documentação recebida','Etapa concluída',1],['Análise previdenciária','Etapa concluída',1],['Protocolo realizado','Etapa concluída',1],['Análise pelo INSS','Etapa atual',2],['Decisão administrativa','Aguardando',0],['Próximas providências','Dependem da decisão',0]],links:['Meus documentos','Contato com o escritório']},
+ trab:{tipo:'Meu caso',tit:'Análise trabalhista',atual:'Negociação com a empresa',desc:'Aguardando manifestação do empregador.',passos:[['Documentação recebida','Holerites, contrato e TRCT',1],['Análise jurídica e documental','Etapa concluída',1],['Elaboração dos cálculos','Demonstrativo concluído',1],['Negociação com a empresa','Etapa atual',2],['Avaliação da proposta','Pendente',0],['Formalização ou medidas judiciais','Dependem da negociação',0]],links:['Demonstrativo de cálculos','Contato com o escritório']},
+ emp:{tipo:'Painel da empresa',tit:'Empresa ABC Ltda.',lista:[['Reclamação trabalhista · Proc. 0000123-45','Audiência de conciliação marcada','Próximo passo'],['Consultoria · Banco de horas','Minuta do acordo em revisão','Em andamento'],['Auditoria de folha · nov/2026','Relatório entregue','Concluído']],links:['Documentos da empresa','Agendar reunião']}
+};
+function portal(k){document.querySelectorAll('#abasPortal button').forEach(function(b){b.classList.toggle('on',b.dataset.p===k)});var p=PORTAL[k],h='<div class="cab"><b>Portal do cliente</b><span class="st-pill">Em andamento</span></div><div style="font-size:12px;color:var(--mut);margin-top:10px">'+p.tipo+'</div><h3>'+p.tit+'</h3>';
+  if(p.lista){h+=p.lista.map(function(x){return '<div class="proc"><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div><span class="st-pill" style="height:fit-content'+(x[2]==='Concluído'?';background:#E7F1EA;color:#3E6B4B':'')+'">'+x[2]+'</span></div>'}).join('')}
+  else{h+='<div class="atual"><span style="font-size:12px;color:var(--mut)">Situação atual</span><b>'+p.atual+'</b>'+p.desc+'</div><ul class="trilha">'+p.passos.map(function(s,i){return '<li data-n="'+(i+1)+'" class="'+(s[2]===1?'ok':(s[2]===2?'agora':''))+'"><b>'+s[0]+'</b><small>'+s[1]+'</small></li>'}).join('')+'</ul>'}
+  h+='<div class="rod">'+p.links.map(function(l){return '<span>'+l+' ›</span>'}).join('')+'</div><div class="upd">Última atualização: 10/12/2026 às 14:32 · Origem: escritório</div>';
+  $('tela').innerHTML=h}
+document.querySelectorAll('#abasPortal button').forEach(function(b){b.onclick=function(){portal(b.dataset.p)}});
+portal('apos');
+})();
+</script>
+</body>
+</html>

@@ -73,7 +73,7 @@ nav a.cli{border:1px solid var(--ouro);color:var(--ouro2);padding:7px 14px;borde
 .sub-tit span{flex:1;height:1px;background:var(--linha)}
 .resp-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);background:var(--claro2);border-radius:999px;padding:6px 14px;margin-bottom:6px}
 .resp-tag b{color:var(--tx)}
-.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:p}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:p}
 .passos div{border-top:2px solid var(--ouro);padding-top:14px}
 .passos b{display:block;font-family:'Playfair Display';font-size:19px;font-weight:500}
 .passos span{color:var(--mut);font-size:14.5px}
@@ -149,6 +149,8 @@ input:focus,select:focus{border-color:var(--ouro);box-shadow:0 0 0 3px rgba(181,
 .trilha li.ok:before{content:'✓';background:var(--ok);color:#fff}
 .trilha li.agora:before{background:var(--ouro);color:#121212}
 .trilha li small{display:block;color:var(--mut);font-size:12.5px}
+.trilha li small.orig{color:#9A8A6A;font-size:11.5px}
+.pend{border:1px solid var(--linha);padding:10px 12px;margin:4px 0 12px;font-size:13px}.pend b{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-bottom:2px}.pend span{display:block}
 .trilha li.agora b{color:var(--ouroEsc)}
 .tela .rod{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .tela .rod span{border:1px solid var(--linha);border-radius:999px;padding:6px 12px;font-size:12.5px}
@@ -356,6 +358,37 @@ h1,h2,h3,.marca b,.passos b,.mod-cx h3,.foto,.sub-tit h3,.card h3,.adv h3,.resul
 .zap{border-radius:50%!important;width:50px;height:50px;background:#111!important;border:1px solid var(--ouro)!important}
 .zap svg{width:24px;height:24px;color:var(--ouro)}
 .zap:hover{background:var(--ouro)!important}.zap:hover svg{color:#111}
+
+/* ===== assistente virtual ===== */
+.botao-bot{position:fixed;right:18px;bottom:78px;z-index:30;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 13px;border-radius:999px;background:#111;border:1px solid var(--ouro);color:#EDE6DA;font:500 13.5px Montserrat,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.botao-bot svg{width:20px;height:20px;color:var(--ouro)}
+.botao-bot:hover{background:#1C1C1C}
+@media (max-width:520px){.botao-bot span{display:none}.botao-bot{padding:0;width:50px;height:50px;justify-content:center;right:18px}}
+.bot{position:fixed;right:18px;bottom:18px;z-index:90;width:min(380px,calc(100vw - 24px));height:min(600px,calc(100vh - 36px));background:#fff;display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:2px solid var(--ouro);border-radius:10px;overflow:hidden}
+.bot[hidden]{display:none}
+@media (max-width:520px){.bot{right:12px;left:12px;width:auto;bottom:12px;height:calc(100vh - 24px)}}
+.bot-top{display:flex;justify-content:space-between;align-items:center;background:#111;color:#EDE6DA;padding:14px 16px}
+.bot-top b{display:block;font-weight:600;font-size:15px}.bot-top small{color:var(--ouro);font-size:12px}
+.bot-top button{background:none;border:0;color:#BDB6AA;font-size:26px;cursor:pointer;padding:4px 8px}
+.bot-msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:#FAF9F7}
+.bm{max-width:86%;padding:10px 13px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;border-radius:12px}
+.bm.b{background:#fff;border:1px solid var(--linha);align-self:flex-start;border-top-left-radius:3px}
+.bm.u{background:#111;color:#F1EBE0;align-self:flex-end;border-top-right-radius:3px}
+.bm.res{background:#fff;border:1px solid var(--linha);border-left:2px solid var(--ouro);white-space:normal}
+.bm.res div{padding:2px 0}.bm.res b{color:#6E6A64;font-weight:500}
+.bm.aviso{background:transparent;border:0;color:#8A857C;font-size:12px;align-self:center;text-align:center;max-width:100%}
+.bot-op{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--linha);background:#fff}
+.bot-op:empty{display:none}
+.bot-op button,.bot-op a{border:1px solid var(--ouro);background:#fff;color:#111;border-radius:999px;padding:8px 13px;font:500 13.5px Montserrat,sans-serif;cursor:pointer;text-decoration:none;min-height:38px}
+.bot-op button:hover,.bot-op a:hover{background:#111;color:#fff;border-color:#111}
+.bot-op .pri{background:#111;color:#fff;border-color:#111}
+.bot-in{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--linha);background:#fff}
+.bot-in[hidden]{display:none}
+.bot-in input{flex:1;border-radius:999px;padding:10px 14px}
+.bot-in button{border:0;background:#111;color:#fff;border-radius:999px;padding:0 16px;font:500 13.5px Montserrat,sans-serif;cursor:pointer}
+.digita{display:inline-flex;gap:4px}.digita i{width:6px;height:6px;border-radius:50%;background:#B9B3A8;animation:dg 1s infinite}.digita i:nth-child(2){animation-delay:.15s}.digita i:nth-child(3){animation-delay:.3s}
+@keyframes dg{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.digita i{animation:none}}
 </style>
 </head>
 <body>
@@ -388,6 +421,7 @@ h1,h2,h3,.marca b,.passos b,.mod-cx h3,.foto,.sub-tit h3,.card h3,.adv h3,.resul
     <a href="#voce">Para você <small>com a Dra. Stella</small></a>
     <a href="#empresa">Para sua empresa <small>com a Dra. Patrícia</small></a>
     <a href="#contato" data-acao="agendar">Agendar atendimento</a>
+    <a href="#" data-acao="bot">Atendimento virtual</a>
   </div>
 </div></section>
 
@@ -400,26 +434,28 @@ h1,h2,h3,.marca b,.passos b,.mod-cx h3,.foto,.sub-tit h3,.card h3,.adv h3,.resul
 
   <div class="sub-tit"><h3>Previdenciário</h3><span></span></div>
   <div class="grid4">
-    <div class="card"><div class="num">01</div><h3>Aposentadorias</h3><p>Requisitos, regras de transição e planejamento.</p><ul><li>Programada e por idade (urbana e rural)</li><li>Especial e da pessoa com deficiência</li><li>Do professor e híbrida</li></ul></div>
-    <div class="card"><div class="num">02</div><h3>Benefícios</h3><p>Incapacidade, maternidade, pensão e assistência social.</p><ul><li>Incapacidade temporária (antigo auxílio-doença)</li><li>Pensão por morte e auxílio-acidente</li><li>Salário-maternidade e BPC/LOAS</li></ul></div>
-    <div class="card"><div class="num">03</div><h3>Planejamento e revisão</h3><p>CNIS, contribuições, cálculos e revisão de benefícios.</p><ul><li>Análise e correção do CNIS</li><li>Contribuições em atraso</li><li>Certidão de Tempo de Contribuição</li></ul></div>
-    <div class="card"><div class="num">04</div><h3>INSS e Justiça</h3><p>Pedidos, recursos, perícias e acompanhamento.</p><ul><li>Requerimentos e exigências</li><li>Recursos administrativos</li><li>Ações judiciais</li></ul></div>
+    <div class="card"><div class="num">01</div><h3>Aposentadorias</h3><p>Requisitos, regras de transição e planejamento.</p><ul><li>Programada; por idade urbana e rural</li><li>Por tempo de contribuição (direito adquirido e transições)</li><li>Especial e da pessoa com deficiência</li><li>Do professor e híbrida</li><li>Por incapacidade permanente (antiga aposentadoria por invalidez)</li></ul></div>
+    <div class="card"><div class="num">02</div><h3>Benefícios</h3><p>Incapacidade, maternidade, pensão e assistência social.</p><ul><li>Benefício por incapacidade temporária (antigo auxílio-doença)</li><li>Auxílio-acidente e auxílio-reclusão</li><li>Salário-maternidade e salário-família</li><li>Pensão por morte</li><li>BPC/LOAS (assistencial) para idosos e pessoas com deficiência</li></ul></div>
+    <div class="card"><div class="num">03</div><h3>Planejamento e revisão</h3><p>CNIS, contribuições, cálculos e revisão de benefícios.</p><ul><li>Planejamento de aposentadoria</li><li>Análise e regularização do CNIS</li><li>Contribuições em atraso; atividade especial e rural</li><li>Certidão de Tempo de Contribuição (CTC)</li><li>Contribuições de autônomos, MEIs e empresários</li></ul></div>
+    <div class="card"><div class="num">04</div><h3>Atuação administrativa e judicial</h3><p>Pedidos, recursos, perícias e acompanhamento.</p><ul><li>Requerimentos e cumprimento de exigências</li><li>Recursos e análise de indeferimentos</li><li>Restabelecimento de benefícios</li><li>Processos judiciais, perícias e implantação</li></ul></div>
   </div>
 
   <div class="sub-tit"><h3>Trabalhista: direitos do trabalhador</h3><span></span></div>
   <div class="grid4">
-    <div class="card"><div class="num">01</div><h3>Direitos do trabalhador</h3><p>Análise de contratos, pagamentos e direitos do emprego.</p><ul><li>Verbas rescisórias e FGTS</li><li>Horas extras e adicional noturno</li><li>Vínculo, estabilidades e assédio</li></ul></div>
-    <div class="card"><div class="num">02</div><h3>Cálculos e auditoria</h3><p>Conferência de documentos e apuração de diferenças.</p><ul><li>Holerites e TRCT</li><li>Extratos do FGTS</li><li>Cálculos para acordos</li></ul></div>
-    <div class="card"><div class="num">03</div><h3>Negociação extrajudicial</h3><p>Busca de solução consensual com o empregador, com a sua autorização.</p></div>
-    <div class="card"><div class="num">04</div><h3>Processos trabalhistas</h3><p>Representação e acompanhamento na Justiça do Trabalho.</p></div>
+    <div class="card"><div class="num">01</div><h3>Direitos do trabalhador</h3><p>Análise de contratos, pagamentos e direitos do emprego.</p><ul><li>Verbas rescisórias, FGTS e multa</li><li>Vínculo, horas extras e banco de horas</li><li>Adicional noturno, insalubridade e periculosidade</li><li>Desvio de função e equiparação salarial</li><li>Estabilidades, rescisão indireta e reversão de justa causa</li><li>Assédio moral e sexual; acidentes e doenças ocupacionais</li></ul></div>
+    <div class="card"><div class="num">02</div><h3>Cálculos e auditoria</h3><p>Conferência de documentos e apuração de diferenças.</p><ul><li>Auditoria de holerites</li><li>Conferência de TRCT e extratos do FGTS</li><li>Cálculos para acordos e liquidação de sentenças</li><li>Conferência e impugnação de cálculos judiciais</li></ul></div>
+    <div class="card"><div class="num">03</div><h3>Negociação extrajudicial</h3><p>Busca de solução consensual com o empregador, mediante autorização do cliente.</p><ul><li>Demonstrativos de valores</li><li>Notificações extrajudiciais</li><li>Formalização de acordos e homologação judicial, quando cabível</li></ul></div>
+    <div class="card"><div class="num">04</div><h3>Contencioso trabalhista</h3><p>Representação e acompanhamento perante a Justiça do Trabalho.</p></div>
   </div>
 
-  <div class="sub-tit"><h3>Análise de direitos e resolução extrajudicial</h3><span></span></div>
-  <p class="lead" style="margin-bottom:22px">A análise técnica dos documentos permite identificar divergências nos pagamentos e avaliar a possibilidade de solução consensual, sem necessidade imediata de ação judicial.</p>
+  <p class="lead" style="margin:28px 0 0">Nossa atuação contempla a análise técnica e jurídica de direitos trabalhistas e previdenciários, com atendimento individualizado. Na esfera trabalhista, realizamos conferência de pagamentos, elaboração de cálculos e assessoria na resolução extrajudicial de conflitos, quando juridicamente viável. Quando a solução consensual não se mostrar adequada, avaliamos as medidas judiciais cabíveis.</p>
+  <div class="sub-tit"><h3>Análise de direitos e resolução extrajudicial trabalhista</h3><span></span></div>
+  <p class="lead" style="margin-bottom:22px">A análise técnica dos documentos permite identificar eventuais divergências nos pagamentos e avaliar a possibilidade de solução consensual, sem necessidade imediata de ajuizamento de ação.</p>
   <div class="passos">
     <div><small>01</small><b>Análise documental</b><span>Conferência de documentos e informações.</span></div>
     <div><small>02</small><b>Apuração de valores</b><span>Cálculos técnicos individualizados.</span></div>
     <div><small>03</small><b>Negociação extrajudicial</b><span>Busca de solução consensual.</span></div>
+    <div><small>—</small><b>Canais de atendimento</b><span><a href="#" data-acao="zap" style="color:inherit">Contato institucional discreto.</a></span></div>
   </div>
 </div></section>
 
@@ -502,6 +538,16 @@ h1,h2,h3,.marca b,.passos b,.mod-cx h3,.foto,.sub-tit h3,.card h3,.adv h3,.resul
   </div>
 </div></section>
 
+<section style="padding:0 0 84px"><div class="c">
+  <div class="sub-tit" style="margin-top:0"><h3>Outras ferramentas</h3><span></span></div>
+  <div class="grid4">
+    <div class="card"><div class="num">EM BREVE</div><h3>Calculadora de horas extras</h3><p>Estimativa de horas e adicionais.</p></div>
+    <div class="card"><div class="num">EM BREVE</div><h3>Calculadora de FGTS</h3><p>Estimativa de depósitos e multa.</p></div>
+    <div class="card"><div class="num">EM BREVE</div><h3>Simulador de BPC/LOAS</h3><p>Informações sobre requisitos assistenciais.</p></div>
+    <div class="card"><div class="num">EM BREVE</div><h3>Salário-maternidade</h3><p>Consulta informativa dos requisitos.</p></div>
+  </div>
+</div></section>
+
 <!-- PORTAL -->
 <section class="sec escuro" id="portal"><div class="c portal">
   <div>
@@ -515,9 +561,12 @@ h1,h2,h3,.marca b,.passos b,.mod-cx h3,.foto,.sub-tit h3,.card h3,.adv h3,.resul
     </div>
     <ul class="lista-ok">
       <li>Login individual e envio seguro de documentos</li>
-      <li>Aviso por e-mail quando houver atualização</li>
-      <li>Origem e data de cada informação</li>
+      <li>Aviso por WhatsApp ou e-mail quando houver atualização relevante</li>
+      <li>Histórico de movimentações, protocolos e documentos pendentes</li>
+      <li>Origem e data de cada atualização</li>
       <li>Empresas acompanham todos os processos num só lugar</li>
+      <li>Atualização feita pelo escritório, com data e origem. Integrações em tempo real dependem de acesso autorizado.</li>
+      <li>Nunca pedimos a sua senha do Meu INSS.</li>
     </ul>
   </div>
   <div class="tela" id="tela"></div>
@@ -528,10 +577,11 @@ h1,h2,h3,.marca b,.passos b,.mod-cx h3,.foto,.sub-tit h3,.card h3,.adv h3,.resul
   <div class="eyebrow">Como funciona</div>
   <h2>Da primeira visita ao acompanhamento</h2>
   <div class="passos" style="margin-top:26px">
-    <div><small>01 · ANTES DO ATENDIMENTO</small><b>Informação</b><span>Simuladores e conteúdos para entender seus direitos.</span></div>
-    <div><small>02 · DURANTE O ATENDIMENTO</small><b>Triagem e análise</b><span>Assistente virtual organiza as informações; a advogada faz a análise jurídica.</span></div>
-    <div><small>03 · APÓS A CONTRATAÇÃO</small><b>Acompanhamento</b><span>Portal exclusivo com as etapas do caso e avisos de atualização.</span></div>
+    <div><small>01 · ANTES DO ATENDIMENTO</small><b>Informação</b><span>Simuladores e informações jurídicas. Consulta inicial aos requisitos e estimativas.</span></div>
+    <div><small>02 · DURANTE O ATENDIMENTO</small><b>Triagem e análise</b><span>Triagem automatizada pelo assistente virtual. Coleta de documentos e análise profissional.</span></div>
+    <div><small>03 · APÓS A CONTRATAÇÃO</small><b>Acompanhamento</b><span>Acompanhamento processual e notificações. Portal exclusivo do cliente.</span></div>
   </div>
+  <p class="lead" style="margin:26px 0 0;font-size:14px">O assistente virtual organiza as informações; a advogada realiza a análise jurídica. O portal indica a origem e a data de cada atualização. Integrações em tempo real dependem de acesso autorizado.</p>
 </div></section>
 
 <!-- ADVOGADAS -->
@@ -579,10 +629,17 @@ h1,h2,h3,.marca b,.passos b,.mod-cx h3,.foto,.sub-tit h3,.card h3,.adv h3,.resul
     <div><a href="#" data-acao="priv" style="color:inherit">Política de privacidade</a> · <a href="#" data-acao="termos" style="color:inherit">Termos de uso</a></div>
     <a class="dayia" href="https://dayia.com.br" target="_blank" rel="noopener">Desenvolvido por Day<em>IA</em></a>
   </div>
-  <p class="etica">As informações deste site têm caráter informativo e não constituem parecer jurídico. Os simuladores apresentam estimativas com base nos dados informados e não garantem direito ou resultado. Conteúdo em conformidade com o Estatuto da Advocacia, o Código de Ética e Disciplina da OAB, o Provimento 205/2021 e a LGPD.</p>
+  <p class="etica">As informações deste site têm caráter informativo e não constituem parecer jurídico. Os simuladores apresentam estimativas com base nos dados informados e não garantem direito ou resultado. Conteúdo em conformidade com o Estatuto da Advocacia (Lei 8.906/1994), o Código de Ética e Disciplina da OAB, o Provimento 205/2021 e a LGPD.</p>
 </div></footer>
 
 <div class="mod" id="mod" hidden><div class="mod-bg" data-fecha></div><div class="mod-cx" role="dialog" aria-modal="true"><button class="mod-x" data-fecha aria-label="Fechar">×</button><div id="modC"></div></div></div>
+<button class="botao-bot" id="botAbre" type="button" aria-label="Atendimento virtual"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l1.8-3A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12.5 11h.01M16.5 11h.01"/></svg><span>Atendimento virtual</span></button>
+<div class="bot" id="bot" hidden role="dialog" aria-label="Atendimento virtual">
+  <div class="bot-top"><div><b>Atendimento virtual</b><small>Patrícia &amp; Stella Advocacia</small></div><button type="button" id="botX" aria-label="Fechar">×</button></div>
+  <div class="bot-msgs" id="botMsgs" aria-live="polite"></div>
+  <div class="bot-op" id="botOp"></div>
+  <form class="bot-in" id="botIn" hidden><input id="botTx" autocomplete="off" placeholder="Digite aqui"><button type="submit">Enviar</button></form>
+</div>
 <a class="zap" href="#contato" data-acao="zap" aria-label="Falar pelo WhatsApp" title="Falar pelo WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg></a>
 
 <script>
@@ -703,14 +760,15 @@ $('btnCusto').onclick=function(){
 
 /* ===== portal ===== */
 var PORTAL={
- apos:{tipo:'Meu requerimento',tit:'Aposentadoria',atual:'Aguardando análise do INSS',desc:'Seu requerimento foi protocolado e aguarda análise.',passos:[['Documentação recebida','Etapa concluída',1],['Análise previdenciária','Etapa concluída',1],['Protocolo realizado','Etapa concluída',1],['Análise pelo INSS','Etapa atual',2],['Decisão administrativa','Aguardando',0],['Próximas providências','Dependem da decisão',0]],links:['Meus documentos','Contato com o escritório']},
- trab:{tipo:'Meu caso',tit:'Análise trabalhista',atual:'Negociação com a empresa',desc:'Aguardando manifestação do empregador.',passos:[['Documentação recebida','Holerites, contrato e TRCT',1],['Análise jurídica e documental','Etapa concluída',1],['Elaboração dos cálculos','Demonstrativo concluído',1],['Negociação com a empresa','Etapa atual',2],['Avaliação da proposta','Pendente',0],['Formalização ou medidas judiciais','Dependem da negociação',0]],links:['Demonstrativo de cálculos','Contato com o escritório']},
- emp:{tipo:'Painel da empresa',tit:'Empresa ABC Ltda.',lista:[['Reclamação trabalhista · Proc. 0000123-45','Audiência de conciliação marcada','Próximo passo'],['Consultoria · Banco de horas','Minuta do acordo em revisão','Em andamento'],['Auditoria de folha · nov/2026','Relatório entregue','Concluído']],links:['Documentos da empresa','Agendar reunião']}
+ apos:{tipo:'Meu requerimento',tit:'Aposentadoria',atual:'Aguardando análise do INSS',desc:'Seu requerimento foi protocolado e aguarda análise.',passos:[['Documentação recebida','Concluído',1,'18/11/2026 · Escritório'],['Análise previdenciária','Concluído',1,'25/11/2026 · Dra. Stella'],['Requerimento protocolado','Concluído',1,'28/11/2026 · Meu INSS, protocolo nº 000000000'],['Aguardando análise do INSS','Etapa atual',2,'10/12/2026 · Consulta ao Meu INSS pelo escritório'],['Decisão administrativa','Pendente; exigências podem ocorrer',0],['Próximas providências','Implantação, recurso ou ação, conforme o caso',0]],pend:['Nenhum documento pendente'],links:['Meus documentos','Histórico de movimentações','Contato com o escritório']},
+ trab:{tipo:'Meu caso',tit:'Análise trabalhista',atual:'Negociação com a empresa',desc:'Aguardando manifestação do empregador.',passos:[['Documentação recebida','Holerites, contrato e TRCT',1,'03/11/2026 · Cliente, pelo portal'],['Análise jurídica e documental','Concluído',1,'12/11/2026 · Dra. Stella'],['Elaboração dos cálculos','Demonstrativo concluído',1,'20/11/2026 · Escritório'],['Negociação com a empresa','Aguardando manifestação do empregador',2,'01/12/2026 · Notificação enviada pelo escritório'],['Avaliação da proposta','Pendente',0],['Formalização ou avaliação de medidas judiciais','Dependente da negociação',0]],pend:['Extrato do FGTS atualizado'],links:['Demonstrativo de cálculos','Histórico de movimentações','Contato com o escritório']},
+ emp:{tipo:'Painel da empresa',tit:'Empresa ABC Ltda.',lista:[['Reclamação trabalhista · Proc. 0000123-45.2026','Audiência de conciliação em 15/01/2027 · atualizado em 09/12/2026 pelo escritório','Próximo passo'],['Consultoria · Banco de horas','Minuta do acordo em revisão · atualizado em 05/12/2026 pela Dra. Patrícia','Em andamento'],['Auditoria de folha · nov/2026','Relatório entregue em 30/11/2026','Concluído']],links:['Documentos da empresa','Agendar reunião']}
 };
 function portal(k){document.querySelectorAll('#abasPortal button').forEach(function(b){b.classList.toggle('on',b.dataset.p===k)});var p=PORTAL[k],h='<div class="cab"><b>Portal do cliente</b><span class="st-pill">Em andamento</span></div><div style="font-size:12px;color:var(--mut);margin-top:10px">'+p.tipo+'</div><h3>'+p.tit+'</h3>';
   if(p.lista){h+=p.lista.map(function(x){return '<div class="proc"><div><b>'+x[0]+'</b><small>'+x[1]+'</small></div><span class="st-pill" style="height:fit-content'+(x[2]==='Concluído'?';background:#E7F1EA;color:#3E6B4B':'')+'">'+x[2]+'</span></div>'}).join('')}
-  else{h+='<div class="atual"><span style="font-size:12px;color:var(--mut)">Situação atual</span><b>'+p.atual+'</b>'+p.desc+'</div><ul class="trilha">'+p.passos.map(function(s,i){return '<li data-n="'+(i+1)+'" class="'+(s[2]===1?'ok':(s[2]===2?'agora':''))+'"><b>'+s[0]+'</b><small>'+s[1]+'</small></li>'}).join('')+'</ul>'}
-  h+='<div class="rod">'+p.links.map(function(l){return '<span>'+l+' ›</span>'}).join('')+'</div><div class="upd">Última atualização: 10/12/2026 às 14:32 · Origem: escritório</div>';
+  else{h+='<div class="atual"><span style="font-size:12px;color:var(--mut)">Situação atual</span><b>'+p.atual+'</b>'+p.desc+'</div><ul class="trilha">'+p.passos.map(function(s,i){return '<li data-n="'+(i+1)+'" class="'+(s[2]===1?'ok':(s[2]===2?'agora':''))+'"><b>'+s[0]+'</b><small>'+s[1]+'</small>'+(s[3]?'<small class="orig">'+s[3]+'</small>':'')+'</li>'}).join('')+'</ul>';
+  h+='<div class="pend"><b>Documentos pendentes</b>'+p.pend.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>'}
+  h+='<div class="rod">'+p.links.map(function(l){return '<span>'+l+' ›</span>'}).join('')+'</div><div class="upd">Última atualização: 10/12/2026 às 14:32 · Origem: '+(k==='apos'?'consulta ao Meu INSS pelo escritório':'escritório')+'</div>';
   $('tela').innerHTML=h}
 document.querySelectorAll('#abasPortal button').forEach(function(b){b.onclick=function(){portal(b.dataset.p)}});
 portal('apos');
@@ -789,9 +847,55 @@ function textoLegal(t){abre('<h3>'+t+'</h3><p class="mut">Texto definitivo a ser
 $('fTrct').onchange=function(){var f=this.files&&this.files[0];if(!f)return;var kb=Math.max(1,Math.round(f.size/1024));
   abre('<h3>TRCT recebido</h3><p class="mut">O documento seria enviado com segurança para conferência da Dra. Stella.</p><div class="resumo"><div><b>Arquivo</b>'+esc(f.name)+'</div><div><b>Tamanho</b>'+kb+' KB</div></div><p style="font-size:14.5px">Na versão final, a advogada confere os valores e entra em contato. Nenhum parecer é gerado automaticamente.</p><button class="btn" id="tF" type="button">Fechar</button><div class="demo-nota">Demonstração: o arquivo não saiu do seu aparelho.</div>');$('tF').onclick=fecha;this.value=''};
 
+
+/* ===== assistente virtual (triagem) ===== */
+(function(){
+var M=$('botMsgs'),O=$('botOp'),F=$('botIn'),T=$('botTx'),D={},espera=null,iniciado=false;
+function rola(){M.scrollTop=M.scrollHeight}
+function fala(t,cls){var d=document.createElement('div');d.className='bm '+(cls||'b');d.textContent=t;M.appendChild(d);rola();return d}
+function bot(txts,depois){O.innerHTML='';F.hidden=true;var i=0;(function prox(){if(i>=txts.length){depois&&depois();return}var dg=document.createElement('div');dg.className='bm b';dg.innerHTML='<span class="digita"><i></i><i></i><i></i></span>';M.appendChild(dg);rola();setTimeout(function(){dg.remove();fala(txts[i++]);prox()},Math.min(900,300+txts[i].length*6))})()}
+function ops(arr,cb){O.innerHTML='';F.hidden=true;arr.forEach(function(a){var b=document.createElement('button');b.type='button';b.textContent=a;b.onclick=function(){fala(a,'u');cb(a)};O.appendChild(b)})}
+function pede(ph,valida,cb,tipo){O.innerHTML='';F.hidden=false;T.value='';T.placeholder=ph;T.inputMode=tipo||'text';setTimeout(function(){try{T.focus()}catch(e){}},50);espera=function(v){var e=valida?valida(v):'';if(e){fala(e);return}F.hidden=true;fala(v,'u');cb(v)}}
+F.onsubmit=function(e){e.preventDefault();var v=T.value.trim();if(!v||!espera)return;espera(v)};
+function abrir(){$('bot').hidden=false;$('botAbre').style.display='none';if(!iniciado){iniciado=true;comeca()}}
+function fechar(){$('bot').hidden=true;$('botAbre').style.display=''}
+$('botAbre').onclick=abrir;$('botX').onclick=fechar;
+window.abrirBot=abrir;
+function comeca(){D={};M.innerHTML='';fala('Ao continuar, você concorda com o uso das informações para o seu atendimento (LGPD). O assistente não dá parecer jurídico: quem analisa o caso é a advogada.','aviso');
+  bot(['Olá! Sou a assistente virtual do escritório Patrícia & Stella.','Vou fazer algumas perguntas rápidas para organizar o seu atendimento. Como posso te chamar?'],function(){pede('Seu nome',function(v){return v.length<2?'Pode me dizer seu nome?':''},function(v){D.nome=v.split(' ')[0];D.nomeC=v;
+    bot(['Prazer, '+D.nome+'! O atendimento é para:'],function(){ops(['Para mim','Para minha empresa'],function(a){a==='Para mim'?pessoa():empresa()})})})})}
+function pessoa(){D.tipo='Pessoa física';D.adv='Dra. Stella';
+  bot(['Sobre qual assunto você quer falar?'],function(){ops(['Aposentadoria ou INSS','Rescisão ou direitos do trabalho','Outro assunto'],function(a){D.assunto=a;
+    if(a==='Aposentadoria ou INSS')inss();else if(a==='Outro assunto')outro();else trabalho()})})}
+function inss(){bot(['Qual a sua idade?'],function(){pede('Ex.: 58',function(v){var n=parseInt(v,10);return !(n>=14&&n<=100)?'Me diga a idade só com números, por favor.':''},function(v){D.idade=parseInt(v,10)+' anos';
+  bot(['E quanto tempo de contribuição, mais ou menos?'],function(){ops(['Menos de 15 anos','15 a 25 anos','25 a 35 anos','Mais de 35 anos','Não sei'],function(a){D.contrib=a;
+    bot(['Você já fez algum pedido no INSS?'],function(){ops(['Ainda não','Sim, está em análise','Sim, foi negado'],function(a){D.inss=a;if(a==='Sim, foi negado')D.obs='Pedido negado: existe prazo para recurso. A advogada vai avaliar com prioridade.';contato()})})})})},'numeric')})}
+function trabalho(){bot(['Você ainda trabalha na empresa?'],function(){ops(['Sim','Saí há menos de 2 anos','Saí há mais de 2 anos'],function(a){D.vinculo=a;if(a==='Saí há mais de 2 anos')D.obs='Saída há mais de 2 anos: há prazos na Justiça do Trabalho. A advogada vai verificar o seu caso.';
+  bot(['Qual o principal ponto que você quer entender?'],function(){ops(['Verbas da rescisão','Horas extras','FGTS','Outro'],function(a){D.ponto=a;
+    bot(['Qual o nome da empresa? É só para verificarmos se não há conflito de interesses.'],function(){pede('Nome da empresa',null,function(v){D.parte=v;contato()})})})})})})}
+function outro(){bot(['Conte em poucas palavras como podemos ajudar.'],function(){pede('Escreva aqui',function(v){return v.length<5?'Pode contar um pouco mais?':''},function(v){D.relato=v;contato()})})}
+function empresa(){D.tipo='Empresa';D.adv='Dra. Patrícia';
+  bot(['Qual o nome da empresa?'],function(){pede('Nome da empresa',null,function(v){D.empresa=v;
+    bot(['Quantos funcionários a empresa tem?'],function(){ops(['Até 10','11 a 50','Mais de 50'],function(a){D.func=a;
+      bot(['Do que a empresa precisa agora?'],function(){ops(['Consultoria preventiva','Advertência ou desligamento','Defesa em processo','Auditoria trabalhista'],function(a){D.assunto=a;contato()})})})})})})}
+function contato0(){bot(['Para a advogada retornar, qual o seu WhatsApp com DDD?'],function(){pede('(00) 00000-0000',function(v){return v.replace(/\D/g,'').length<10?'Confira o número com DDD, por favor.':''},function(v){D.tel=v;fim()},'tel')})}
+function contato(){bot(['Se quiser, já pode enviar documentos (holerite, TRCT, CNIS, carta do INSS). Se preferir, a advogada te orienta depois.'],function(){O.innerHTML='';F.hidden=true;var fi=document.createElement('input');fi.type='file';fi.multiple=true;fi.accept='.pdf,image/*';fi.hidden=true;fi.id='botArq';O.appendChild(fi);var b=document.createElement('button');b.type='button';b.textContent='Anexar documentos';b.onclick=function(){fi.click()};O.appendChild(b);var n=document.createElement('button');n.type='button';n.textContent='Agora não';n.onclick=function(){fala('Agora não','u');contato0()};O.appendChild(n);fi.onchange=function(){var l=[].slice.call(fi.files).map(function(f){return f.name});if(!l.length)return;D.docs=l.join(', ');fala('Anexo: '+D.docs,'u');fala('Recebido. Na demonstração o arquivo não sai do seu aparelho; na versão final, vai para um ambiente protegido do escritório.','aviso');contato0()}})}
+function linhas(){var L=[['Nome',D.nomeC],['Atendimento',D.tipo],['Empresa',D.empresa],['Funcionários',D.func],['Assunto',D.assunto],['Idade',D.idade],['Contribuição',D.contrib],['Pedido no INSS',D.inss],['Vínculo',D.vinculo],['Ponto principal',D.ponto],['Outra parte',D.parte],['Relato',D.relato],['Documentos',D.docs],['WhatsApp',D.tel]];return L.filter(function(x){return x[1]})}
+function fim(){
+  bot(['Pronto, '+D.nome+'! Organizei as suas informações para a '+D.adv+':'],function(){
+    var r=document.createElement('div');r.className='bm res';linhas().forEach(function(x){var d=document.createElement('div');var b=document.createElement('b');b.textContent=x[0]+': ';d.appendChild(b);d.appendChild(document.createTextNode(x[1]));r.appendChild(d)});M.appendChild(r);
+    if(D.obs)fala(D.obs);
+    bot(['Agora é só escolher como prefere seguir. A advogada analisa o caso e te orienta sobre os documentos.'],function(){
+      O.innerHTML='';var txt='Olá! Fiz a triagem pelo site do escritório Patrícia & Stella.\n'+linhas().map(function(x){return x[0]+': '+x[1]}).join('\n');
+      var a=document.createElement('a');a.className='pri';a.textContent='Enviar para a advogada pelo WhatsApp';a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(txt);O.appendChild(a);
+      var b1=document.createElement('button');b1.type='button';b1.textContent='Agendar atendimento';b1.onclick=function(){fechar();agendar(D.tipo==='Empresa'?'Para minha empresa':(D.assunto==='Aposentadoria ou INSS'?'Aposentadoria e INSS':'Direitos do trabalhador'))};O.appendChild(b1);
+      var b2=document.createElement('button');b2.type='button';b2.textContent='Recomeçar';b2.onclick=comeca;O.appendChild(b2);
+    })})}
+})();
+
 document.addEventListener('click',function(e){var a=e.target.closest('[data-acao]');if(!a)return;e.preventDefault();$('menu').classList.remove('aberto');
   var k=a.dataset.acao;
-  if(k==='agendar')agendar();else if(k==='zap')zap();else if(k==='login')login();else if(k==='msg')msgForm();
+  if(k==='bot')window.abrirBot();else if(k==='agendar')agendar();else if(k==='zap')zap();else if(k==='login')login();else if(k==='msg')msgForm();
   else if(k==='end')alertaSimples('Endereço do escritório: a informar pelas advogadas.');
   else if(k==='redes')alertaSimples('Links do Instagram, Facebook e LinkedIn do escritório: a informar.');
   else if(k==='priv')textoLegal('Política de privacidade');else if(k==='termos')textoLegal('Termos de uso')});

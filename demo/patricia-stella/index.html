@@ -327,6 +327,31 @@ footer .marca b{color:#EDE6DA}
 .exemplos button:hover{border-color:var(--ouro)}
 .exemplos small{display:block;color:#7A766F;font-size:12.5px}
 textarea{width:100%;border:1px solid var(--linha);padding:11px 12px;font:inherit;min-height:96px;border-radius:0}
+
+/* ===== referência visual do briefing (página 5) ===== */
+h1,h2,h3,.marca b,.passos b,.mod-cx h3,.foto,.sub-tit h3,.card h3,.adv h3,.resultado h3,.tela h3,.check h3,.porta h3{font-family:Montserrat,'Helvetica Neue',Arial,sans-serif!important;font-weight:600!important;letter-spacing:-.01em}
+.marca b{font-weight:700!important;font-size:20px;letter-spacing:.01em;color:var(--ouro)!important}
+.marca small{color:var(--ouro);letter-spacing:.42em}
+.hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.15;color:#F1EBE0;max-width:none}
+.hero{padding:64px 0 72px!important}
+.hero .eyebrow:before{display:none}
+.hero .eyebrow{color:var(--ouro);letter-spacing:.08em;font-weight:500}
+.hsim{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.hc{display:block;text-decoration:none;border:1px solid #7A6642;border-radius:10px;padding:24px 22px;transition:border-color .2s,background .2s}
+.hc:hover{border-color:var(--ouro);background:#171717}
+.hc i{display:block;font-style:normal;color:var(--ouro);font-size:26px;line-height:1;margin-bottom:16px;font-weight:300}
+.hc b{display:block;color:#F1EBE0;font-size:19px;font-weight:600;margin-bottom:6px}
+.hc span{display:block;color:#B3AC9F;font-size:14.5px;margin-bottom:16px}
+.hc em{font-style:normal;color:var(--ouro);font-size:15px}
+.hcli{display:block;text-decoration:none;background:#24211C;border-radius:10px;padding:22px 24px;margin-top:14px}
+.hcli:hover{background:#2B2721}
+.hcli b{display:block;color:#F1EBE0;font-size:19px;font-weight:600}
+.hcli span{color:#B3AC9F;font-size:14.5px}
+.hlinks{display:flex;flex-wrap:wrap;gap:10px 44px;margin-top:28px}
+.hlinks a{color:var(--ouro);text-decoration:none;font-size:15px}
+.hlinks a:hover{text-decoration:underline}
+.hlinks small{color:#8E887D;font-size:12.5px;margin-left:4px}
+@media (max-width:640px){.hsim{grid-template-columns:1fr}.hlinks{flex-direction:column;gap:12px}}
 </style>
 </head>
 <body>
@@ -348,29 +373,17 @@ textarea{width:100%;border:1px solid var(--linha);padding:11px 12px;font:inherit
 <!-- HERO -->
 <section class="hero" id="inicio"><div class="c">
   <div class="eyebrow">Direito Trabalhista e Previdenciário</div>
-  <h1>Conhecimento jurídico. Tecnologia. Atendimento humanizado.</h1>
-  <p class="sub">Informação, orientação e acompanhamento jurídico em cada etapa, para você e para a sua empresa.</p>
-  <div class="portas">
-    <a class="porta" href="#voce">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
-      <h3>Para você</h3>
-      <p>Direitos do trabalhador, aposentadoria e benefícios do INSS.</p>
-      <div class="quem">Com a Dra. Stella</div>
-      <div class="ir" style="margin-top:10px">Conhecer →</div>
-    </a>
-    <a class="porta" href="#empresa">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="3" width="11" height="18" rx="1"/><path d="M15 9h5v12h-5M8 7h3M8 11h3M8 15h3M3 21h18"/></svg></div>
-      <h3>Para sua empresa</h3>
-      <p>Consultoria trabalhista preventiva, gestão de funcionários e defesa em processos.</p>
-      <div class="quem">Com a Dra. Patrícia</div>
-      <div class="ir" style="margin-top:10px">Conhecer →</div>
-    </a>
+  <h1>Conhecimento jurídico.<br>Tecnologia. Atendimento humanizado.</h1>
+  <p class="sub">Informação, orientação e acompanhamento jurídico em cada etapa.</p>
+  <div class="hsim">
+    <a class="hc" href="#simuladores" data-sim="apos"><i>+</i><b>Simulador previdenciário</b><span>Conheça os requisitos de aposentadoria.</span><em>Acessar ferramenta ›</em></a>
+    <a class="hc" href="#simuladores" data-sim="resc"><i>+</i><b>Simulador de rescisão</b><span>Simule suas verbas rescisórias.</span><em>Acessar ferramenta ›</em></a>
   </div>
-  <div class="ferr">
-    <a href="#simuladores" data-sim="apos"><i>+</i><b>Simulador previdenciário</b><span>Requisitos de aposentadoria</span></a>
-    <a href="#simuladores" data-sim="resc"><i>+</i><b>Simulador de rescisão</b><span>Estimativa de verbas</span></a>
-    <a href="#simuladores" data-sim="custo"><i>+</i><b>Custo de desligamento</b><span>Para empresas</span></a>
-    <a href="#portal" data-acao="login"><i>→</i><b>Área do cliente</b><span>Acompanhe o seu caso</span></a>
+  <a class="hcli" href="#portal" data-acao="login"><b>Área do cliente</b><span>Acompanhe seu processo e consulte seus documentos.</span></a>
+  <div class="hlinks">
+    <a href="#voce">Para você <small>com a Dra. Stella</small></a>
+    <a href="#empresa">Para sua empresa <small>com a Dra. Patrícia</small></a>
+    <a href="#contato" data-acao="agendar">Agendar atendimento</a>
   </div>
 </div></section>
 

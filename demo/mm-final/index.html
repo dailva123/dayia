@@ -403,6 +403,7 @@ h1,h2,h3,.marca b,.passos b,.mod-cx h3,.foto,.sub-tit h3,.card h3,.adv h3,.resul
 .faq details[open] summary:after{content:'–'}
 .faq details p{margin:0 0 18px;color:var(--mut);max-width:700px}
 nav a{white-space:nowrap}
+.card.atalho{text-decoration:none;color:inherit;display:block;transition:box-shadow .2s}.card.atalho:hover{box-shadow:0 10px 26px rgba(0,0,0,.07)}.ir2{display:inline-block;margin-top:12px;color:var(--ouroEsc);font-weight:600;font-size:14px}
 </style>
 </head>
 <body>
@@ -443,7 +444,6 @@ nav a{white-space:nowrap}
 <section class="sec" id="voce"><div class="c">
   <div class="eyebrow">Trabalhadores e aposentados</div>
   <h2>Seus direitos, com clareza e acompanhamento</h2>
-  <div class="resp-tag">Responsável: <b>Dra. Stella</b></div>
   <p class="lead">Organizamos o atendimento a partir da sua necessidade, com linguagem simples e análise individualizada.</p>
 
   <div class="sub-tit"><h3>Previdenciário</h3><span></span></div>
@@ -477,7 +477,6 @@ nav a{white-space:nowrap}
 <section class="sec escuro" id="empresa"><div class="c">
   <div class="eyebrow">Empresas</div>
   <h2 style="color:#F3EEE6">Prevenção trabalhista e segurança para quem emprega</h2>
-  <div class="resp-tag" style="background:#24221F;color:#A9A296">Responsável: <b style="color:#EEE8DE">Dra. Patrícia</b></div>
   <p class="lead">Orientação jurídica no dia a dia da empresa, para decidir com segurança e reduzir riscos antes que virem processos.</p>
   <div class="grid4">
     <div class="card" style="background:transparent;border-color:#2F2F2F"><div class="num">01</div><h3 style="color:#F3EEE6">Consultoria preventiva</h3><p style="color:#A9A296">Contratos, jornada, banco de horas, home office e políticas internas.</p></div>
@@ -503,6 +502,10 @@ nav a{white-space:nowrap}
     <button class="on" data-s="apos">Aposentadoria</button>
     <button data-s="resc">Rescisão (trabalhador)</button>
     <button data-s="custo">Custo de desligamento (empresa)</button>
+    <button data-s="he">Horas extras</button>
+    <button data-s="fgts">FGTS</button>
+    <button data-s="bpc">BPC/LOAS</button>
+    <button data-s="mat">Salário-maternidade</button>
   </div>
 
   <!-- aposentadoria -->
@@ -550,15 +553,78 @@ nav a{white-space:nowrap}
     </div>
     <div class="resultado" id="rCusto"><h3>Quanto custa cada tipo de desligamento</h3><p class="vazio">Compare o custo estimado para a empresa em cada cenário, antes de decidir.</p></div>
   </div>
+
+  <!-- horas extras -->
+  <div class="sim" id="s-he" hidden>
+    <div class="form">
+      <div class="campos">
+        <div class="full"><label for="hSal">Salário (R$)</label><input id="hSal" inputmode="decimal" value="2.500,00"></div>
+        <div><label for="hJor">Jornada mensal (horas)</label><input id="hJor" type="number" min="1" value="220"><div class="dica">44 horas por semana = 220</div></div>
+        <div><label for="h50">Horas extras com 50%</label><input id="h50" type="number" min="0" step="0.5" value="20"></div>
+        <div><label for="h100">Horas extras com 100%</label><input id="h100" type="number" min="0" step="0.5" value="0"><div class="dica">Domingos e feriados, em geral</div></div>
+        <div><label for="hNot">Horas noturnas (22h às 5h)</label><input id="hNot" type="number" min="0" step="0.5" value="0"></div>
+        <div><label for="hUteis">Dias úteis no mês</label><input id="hUteis" type="number" min="1" value="25"></div>
+        <div><label for="hDom">Domingos e feriados no mês</label><input id="hDom" type="number" min="0" value="5"></div>
+      </div>
+      <div style="margin-top:18px"><button class="btn" id="btnHe">Calcular</button></div>
+    </div>
+    <div class="resultado" id="rHe"><h3>Estimativa de horas extras</h3><p class="vazio">Valor da hora, horas extras, adicional noturno e reflexo no descanso semanal remunerado.</p></div>
+  </div>
+
+  <!-- FGTS -->
+  <div class="sim" id="s-fgts" hidden>
+    <div class="form">
+      <div class="campos">
+        <div class="full"><label for="fSal">Salário (R$)</label><input id="fSal" inputmode="decimal" value="3.000,00"></div>
+        <div><label for="fAdm">Admissão</label><input id="fAdm" type="date" value="2022-03-01"></div>
+        <div><label for="fAte">Até</label><input id="fAte" type="date" value="2026-12-11"></div>
+        <div class="full"><label for="fTipo">Tipo de contrato</label><select id="fTipo"><option value="0.08">Contrato comum (8%)</option><option value="0.02">Jovem aprendiz (2%)</option></select></div>
+      </div>
+      <div style="margin-top:18px"><button class="btn" id="btnFgts">Calcular</button></div>
+    </div>
+    <div class="resultado" id="rFgts"><h3>Estimativa do FGTS</h3><p class="vazio">Depósitos esperados no período e multa em caso de dispensa.</p></div>
+  </div>
+
+  <!-- BPC/LOAS -->
+  <div class="sim" id="s-bpc" hidden>
+    <div class="form">
+      <div class="campos">
+        <div class="full"><label for="bPerfil">Quem vai pedir o benefício</label><select id="bPerfil"><option value="idoso">Pessoa com 65 anos ou mais</option><option value="pcd">Pessoa com deficiência (qualquer idade)</option></select></div>
+        <div id="bIdadeBox"><label for="bIdade">Idade</label><input id="bIdade" type="number" min="0" max="120" value="66"></div>
+        <div><label for="bPess">Pessoas que moram na casa</label><input id="bPess" type="number" min="1" value="2"><div class="dica">Contando quem vai pedir</div></div>
+        <div class="full"><label for="bRenda">Renda mensal de toda a família (R$)</label><input id="bRenda" inputmode="decimal" value="0,00"><div class="dica">Não conte BPC ou aposentadoria de 1 salário mínimo de outro idoso ou pessoa com deficiência da casa</div></div>
+        <div class="full"><label for="bCad">Cadastro Único (CadÚnico)</label><select id="bCad"><option value="sim">Tenho e está atualizado</option><option value="nao">Não tenho ou está desatualizado</option></select></div>
+      </div>
+      <div style="margin-top:18px"><button class="btn" id="btnBpc">Verificar</button></div>
+    </div>
+    <div class="resultado" id="rBpc"><h3>Requisitos do BPC/LOAS</h3><p class="vazio">Benefício assistencial de 1 salário mínimo para idosos e pessoas com deficiência de baixa renda.</p></div>
+  </div>
+
+  <!-- salário-maternidade -->
+  <div class="sim" id="s-mat" hidden>
+    <div class="form">
+      <div class="campos">
+        <div class="full"><label for="mCat">Situação</label><select id="mCat"><option value="clt">Empregada com carteira assinada</option><option value="dom">Empregada doméstica</option><option value="ci">Autônoma, MEI ou contribuinte individual</option><option value="fac">Contribuinte facultativa (dona de casa, estudante)</option><option value="esp">Trabalhadora rural (segurada especial)</option><option value="des">Desempregada</option></select></div>
+        <div><label for="mMot">Motivo</label><select id="mMot"><option value="parto">Parto</option><option value="adocao">Adoção ou guarda para adoção</option><option value="aborto">Aborto não criminoso</option></select></div>
+        <div><label for="mData">Data do parto ou da adoção</label><input id="mData" type="date" value="2026-12-01"></div>
+        <div class="full"><label for="mVal">Salário ou média das últimas contribuições (R$)</label><input id="mVal" inputmode="decimal" value="2.500,00"></div>
+        <div class="full" id="mDesBox" hidden><label for="mUlt">Último mês de trabalho ou contribuição</label><input id="mUlt" type="month" value="2026-03">
+          <label class="aceite" style="margin-top:8px"><input type="checkbox" id="mInv"> Fui demitida sem justa causa (desemprego involuntário)</label>
+          <label class="aceite" style="margin:0"><input type="checkbox" id="m120"> Tenho mais de 120 contribuições sem perder a qualidade de segurada</label></div>
+      </div>
+      <div style="margin-top:18px"><button class="btn" id="btnMat">Simular</button></div>
+    </div>
+    <div class="resultado" id="rMat"><h3>Salário-maternidade</h3><p class="vazio">Quem tem direito, por quanto tempo e o valor estimado.</p></div>
+  </div>
 </div></section>
 
 <section style="padding:0 0 84px"><div class="c">
   <div class="sub-tit" style="margin-top:0"><h3>Outras ferramentas</h3><span></span></div>
   <div class="grid4">
-    <div class="card"><div class="num">EM BREVE</div><h3>Calculadora de horas extras</h3><p>Estimativa de horas e adicionais.</p></div>
-    <div class="card"><div class="num">EM BREVE</div><h3>Calculadora de FGTS</h3><p>Estimativa de depósitos e multa.</p></div>
-    <div class="card"><div class="num">EM BREVE</div><h3>Simulador de BPC/LOAS</h3><p>Informações sobre requisitos assistenciais.</p></div>
-    <div class="card"><div class="num">EM BREVE</div><h3>Salário-maternidade</h3><p>Consulta informativa dos requisitos.</p></div>
+    <a class="card atalho" href="#simuladores" data-sim="he"><div class="num">CALCULADORA</div><h3>Horas extras</h3><p>Horas extras, adicional noturno e reflexo no descanso.</p><span class="ir2">Acessar ›</span></a>
+    <a class="card atalho" href="#simuladores" data-sim="fgts"><div class="num">CALCULADORA</div><h3>FGTS</h3><p>Estimativa de depósitos e multa.</p><span class="ir2">Acessar ›</span></a>
+    <a class="card atalho" href="#simuladores" data-sim="bpc"><div class="num">SIMULADOR</div><h3>BPC/LOAS</h3><p>Requisitos do benefício assistencial.</p><span class="ir2">Acessar ›</span></a>
+    <a class="card atalho" href="#simuladores" data-sim="mat"><div class="num">SIMULADOR</div><h3>Salário-maternidade</h3><p>Quem tem direito, duração e valor.</p><span class="ir2">Acessar ›</span></a>
   </div>
 </div></section>
 
@@ -578,10 +644,10 @@ nav a{white-space:nowrap}
 <section class="sec" id="advogadas" style="background:var(--branco)"><div class="c">
   <div class="eyebrow">Advogadas</div>
   <h2>Duas especialidades, um mesmo cuidado</h2>
-  <p class="lead">Cada advogada conduz uma frente do escritório, com atendimento próximo e individualizado.</p>
+  <p class="lead">Atendimento próximo e individualizado, do primeiro contato ao acompanhamento do caso.</p>
   <div class="grid2">
-    <div class="card adv"><div class="foto">P</div><div><h3>Dra. Patrícia</h3><div class="area">Trabalhista empresarial</div><p>Consultoria preventiva, gestão de funcionários, auditoria e defesa de empresas na Justiça do Trabalho.</p><div class="oab">OAB/SP nº — a informar · formação e especializações a informar</div></div></div>
-    <div class="card adv"><div class="foto">S</div><div><h3>Dra. Stella</h3><div class="area">Trabalhador e previdenciário</div><p>Direitos do trabalhador, cálculos, negociação extrajudicial, aposentadorias e benefícios do INSS.</p><div class="oab">OAB/SP nº — a informar · formação e especializações a informar</div></div></div>
+    <div class="card adv"><div class="foto">P</div><div><h3>Dra. Patrícia</h3><div class="area">Trabalhista e previdenciário</div><p>Atendimento a trabalhadores, aposentados e empresas, com orientação e acompanhamento em cada etapa.</p><div class="oab">OAB/SP nº — a informar · formação e especializações a informar</div></div></div>
+    <div class="card adv"><div class="foto">S</div><div><h3>Dra. Stella</h3><div class="area">Trabalhista e previdenciário</div><p>Atendimento a trabalhadores, aposentados e empresas, com orientação e acompanhamento em cada etapa.</p><div class="oab">OAB/SP nº — a informar · formação e especializações a informar</div></div></div>
   </div>
 </div></section>
 
@@ -601,7 +667,7 @@ nav a{white-space:nowrap}
 <section class="sec" id="duvidas" style="background:var(--branco)"><div class="c">
   <div class="eyebrow">Dúvidas frequentes</div>
   <h2>Perguntas comuns</h2>
-  <div class="faq"><details><summary>Preciso pagar para usar os simuladores?</summary><p>Não. Os simuladores são gratuitos e informativos. Eles mostram uma estimativa com base nos dados informados e não substituem a análise do seu caso.</p></details><details><summary>Os simuladores garantem que eu tenho direito?</summary><p>Não. O resultado é uma estimativa. O direito depende da análise dos documentos, como o CNIS, holerites e TRCT, feita pela advogada.</p></details><details><summary>Quais documentos devo separar para a aposentadoria?</summary><p>Documento com foto, CPF, comprovante de endereço, carteiras de trabalho e o extrato do CNIS, que você baixa no Meu INSS. A advogada orienta o que mais for necessário.</p></details><details><summary>Quais documentos devo separar para uma rescisão?</summary><p>Contrato ou carteira de trabalho, holerites, TRCT (termo de rescisão) e extrato do FGTS. Se não tiver algum, a advogada orienta como conseguir.</p></details><details><summary>O atendimento pode ser on-line?</summary><p>Sim. O atendimento pode ser presencial ou por vídeo. Você escolhe no agendamento.</p></details><details><summary>Vocês pedem a minha senha do Meu INSS?</summary><p>Não. O escritório nunca pede a sua senha do Meu INSS.</p></details><details><summary>Como acompanho o meu processo?</summary><p>Depois da contratação, você recebe acesso à Área do cliente, onde vê a etapa atual, a data e a origem de cada atualização e as próximas providências.</p></details><details><summary>A empresa pode contratar uma consultoria preventiva?</summary><p>Sim. A Dra. Patrícia atende empresas com orientação no dia a dia, revisão de documentos, advertências, desligamentos e auditoria trabalhista.</p></details></div>
+  <div class="faq"><details><summary>Preciso pagar para usar os simuladores?</summary><p>Não. Os simuladores são gratuitos e informativos. Eles mostram uma estimativa com base nos dados informados e não substituem a análise do seu caso.</p></details><details><summary>Os simuladores garantem que eu tenho direito?</summary><p>Não. O resultado é uma estimativa. O direito depende da análise dos documentos, como o CNIS, holerites e TRCT, feita pela advogada.</p></details><details><summary>Quais documentos devo separar para a aposentadoria?</summary><p>Documento com foto, CPF, comprovante de endereço, carteiras de trabalho e o extrato do CNIS, que você baixa no Meu INSS. A advogada orienta o que mais for necessário.</p></details><details><summary>Quais documentos devo separar para uma rescisão?</summary><p>Contrato ou carteira de trabalho, holerites, TRCT (termo de rescisão) e extrato do FGTS. Se não tiver algum, a advogada orienta como conseguir.</p></details><details><summary>O atendimento pode ser on-line?</summary><p>Sim. O atendimento pode ser presencial ou por vídeo. Você escolhe no agendamento.</p></details><details><summary>Vocês pedem a minha senha do Meu INSS?</summary><p>Não. O escritório nunca pede a sua senha do Meu INSS.</p></details><details><summary>Como acompanho o meu processo?</summary><p>Depois da contratação, você recebe acesso à Área do cliente, onde vê a etapa atual, a data e a origem de cada atualização e as próximas providências.</p></details><details><summary>A empresa pode contratar uma consultoria preventiva?</summary><p>Sim. O escritório atende empresas com orientação no dia a dia, revisão de documentos, advertências, desligamentos e auditoria trabalhista.</p></details></div>
 </div></section>
 
 <!-- CONTATO -->
@@ -666,7 +732,7 @@ document.querySelectorAll('#perguntas .sn button').forEach(function(b){b.onclick
 }});
 
 /* ===== abas simuladores ===== */
-function abreSim(s){document.querySelectorAll('#abasSim button').forEach(function(b){b.classList.toggle('on',b.dataset.s===s)});['apos','resc','custo'].forEach(function(k){$('s-'+k).hidden=k!==s})}
+function abreSim(s){document.querySelectorAll('#abasSim button').forEach(function(b){b.classList.toggle('on',b.dataset.s===s)});['apos','resc','custo','he','fgts','bpc','mat'].forEach(function(k){$('s-'+k).hidden=k!==s})}
 document.querySelectorAll('#abasSim button').forEach(function(b){b.onclick=function(){abreSim(b.dataset.s)}});
 document.querySelectorAll('[data-sim]').forEach(function(a){a.addEventListener('click',function(){abreSim(a.dataset.sim)})});
 var fale='<div class="fale">Quer uma análise do seu caso? <a href="#contato">Contato do escritório →</a></div>';
@@ -735,8 +801,64 @@ $('btnResc').onclick=function(){
   h+='<p class="nota">Memória de cálculo: salário ÷ 30 por dia; aviso-prévio de 30 dias + 3 por ano completo (até 90), projetado para 13º e férias quando indenizado; meses com 15 dias ou mais contam como inteiros; FGTS estimado em 8% do salário por mês, com 13º, quando não informado. Não inclui descontos de INSS e IR, horas extras, adicionais nem regras de convenção coletiva. Resultado informativo, sem conclusão jurídica sobre o seu caso.</p>'+fale;
   $('rResc').innerHTML=h;
 };
-$('btnTrct').onclick=function(){var t='Olá! Fiz a simulação de rescisão no site do escritório Martins & Martins e gostaria de enviar o meu TRCT para conferência.';window.open('https://wa.me/'+ZAP+'?text='+encodeURIComponent(t),'_blank','noopener')};
+$('btnTrct').onclick=function(){var t='Olá! Fiz a simulação de rescisão no site do escritório Martins & Martins e gostaria de enviar o meu TRCT para conferência.';window.open('https://wa.me/'+ZAP_STELLA+'?text='+encodeURIComponent(t),'_blank','noopener')};
 function alertaSimples(m){var x=document.createElement('div');x.textContent=m;x.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1B1A18;color:#EDE8E0;border:1px solid #B59A6A;padding:12px 16px;border-radius:14px;font-size:14px;z-index:60;max-width:88vw;text-align:center';document.body.appendChild(x);setTimeout(function(){x.remove()},4200)}
+
+
+/* ===== horas extras ===== */
+$('btnHe').onclick=function(){
+  var sal=num($('hSal').value),jor=+$('hJor').value||220,h50=+$('h50').value||0,h100=+$('h100').value||0,hn=+$('hNot').value||0,du=+$('hUteis').value||25,dom=+$('hDom').value||0;
+  if(!sal){$('rHe').innerHTML='<h3>Estimativa de horas extras</h3><p class="vazio">Informe o salário.</p>';return}
+  var vh=sal/jor,v50=h50*vh*1.5,v100=h100*vh*2,vn=hn*vh*0.2,dsr=(v50+v100+vn)/du*dom,tot=v50+v100+vn+dsr;
+  $('rHe').innerHTML='<h3>Estimativa de horas extras</h3><p style="color:#5E5A54;font-size:14px;margin:0">Valor da hora: '+brl(vh)+'</p><table>'+
+   '<tr><td>'+h50+' h extras com 50%</td><td class="v">'+brl(v50)+'</td></tr>'+(h100?'<tr><td>'+h100+' h extras com 100%</td><td class="v">'+brl(v100)+'</td></tr>':'')+(hn?'<tr><td>Adicional noturno (20%) de '+hn+' h</td><td class="v">'+brl(vn)+'</td></tr>':'')+
+   '<tr><td>Reflexo no descanso semanal (DSR)</td><td class="v">'+brl(dsr)+'</td></tr><tr class="tot"><td>Total estimado no mês</td><td class="v">'+brl(tot)+'</td></tr></table>'+
+   '<p class="nota">Memória de cálculo: valor da hora = salário ÷ jornada mensal; horas extras com adicional de 50% ou 100%; adicional noturno de 20%; DSR = (horas extras + adicional noturno) ÷ dias úteis × domingos e feriados. Não considera a hora noturna reduzida, convenção coletiva, banco de horas nem reflexos em férias, 13º e FGTS. Resultado informativo.</p>'+fale;
+};
+/* ===== FGTS ===== */
+$('btnFgts').onclick=function(){
+  var sal=num($('fSal').value),a=d($('fAdm').value),b=d($('fAte').value),pct=+$('fTipo').value;
+  if(!sal||!$('fAdm').value||!$('fAte').value||b<=a){$('rFgts').innerHTML='<h3>Estimativa do FGTS</h3><p class="vazio">Confira o salário e as datas.</p>';return}
+  var meses=Math.max(1,Math.round((b-a)/(30.44*864e5))),dm=sal*pct*meses,d13=sal*pct*meses/12,dfe=sal/3*pct*meses/12,tot=dm+d13+dfe;
+  $('rFgts').innerHTML='<h3>Estimativa do FGTS</h3><p style="color:#5E5A54;font-size:14px;margin:0">'+meses+' meses de contrato · depósito de '+(pct*100)+'% por mês: '+brl(sal*pct)+'</p><table>'+
+   '<tr><td>Depósitos sobre os salários</td><td class="v">'+brl(dm)+'</td></tr><tr><td>Depósitos sobre o 13º</td><td class="v">'+brl(d13)+'</td></tr><tr><td>Depósitos sobre o 1/3 de férias</td><td class="v">'+brl(dfe)+'</td></tr>'+
+   '<tr class="tot"><td>Total depositado estimado</td><td class="v">'+brl(tot)+'</td></tr></table><table style="margin-top:14px">'+
+   '<tr><td>Multa de 40% (dispensa sem justa causa)</td><td class="v">'+brl(tot*0.4)+'</td></tr><tr><td>Multa de 20% (acordo entre as partes)</td><td class="v">'+brl(tot*0.2)+'</td></tr></table>'+
+   '<p class="nota">Não inclui a correção do FGTS (TR + 3% ao ano e distribuição de lucros), aumentos de salário nem horas extras. Compare com o extrato do FGTS no aplicativo da Caixa: se faltarem depósitos, o escritório pode analisar. Resultado informativo.</p>'+fale;
+};
+/* ===== BPC/LOAS ===== */
+var SM=1621;
+$('bPerfil').onchange=function(){$('bIdadeBox').hidden=this.value!=='idoso'};
+$('btnBpc').onclick=function(){
+  var perfil=$('bPerfil').value,id=+$('bIdade').value||0,pes=Math.max(1,+$('bPess').value||1),renda=num($('bRenda').value),cad=$('bCad').value==='sim';
+  var pc=renda/pes,q=SM/4,me=SM/2,itens=[];
+  function it(ok,t,o){itens.push('<div class="regra'+(ok===true?' ok':'')+'"><b>'+t+'</b><div class="st'+(ok===true?'':' no')+'">'+o+'</div></div>')}
+  if(perfil==='idoso')it(id>=65,'Idade mínima de 65 anos',id>=65?'✓ Preenchido':'Faltam '+(65-id)+' ano'+(65-id>1?'s':''));
+  else it(null,'Deficiência de longo prazo','Avaliada por perícia médica e social do INSS (impedimento de 2 anos ou mais)');
+  it(pc<=q?true:null,'Renda por pessoa da família: '+brl(pc),pc<=q?'✓ Até 1/4 do salário mínimo ('+brl(q)+')':(pc<=me?'Acima de 1/4, mas até meio salário mínimo ('+brl(me)+'): o direito pode ser reconhecido com análise de outros fatores, como gastos com saúde':'Acima de meio salário mínimo: o pedido tende a ser negado, salvo situações específicas'));
+  it(cad?true:null,'Cadastro Único (CadÚnico)',cad?'✓ Cadastro em dia':'É obrigatório: faça ou atualize no CRAS antes do pedido');
+  $('rBpc').innerHTML='<h3>Requisitos do BPC/LOAS</h3><p style="color:#5E5A54;font-size:14px;margin:0">Valor do benefício em 2026: '+brl(SM)+' por mês (1 salário mínimo). Não exige contribuição ao INSS.</p>'+itens.join('')+
+   '<p class="nota">O BPC não paga 13º nem gera pensão. A renda considera quem mora na mesma casa (cônjuge, pais, filhos e irmãos solteiros, entre outros). Resultado informativo: a análise depende de documentos e da avaliação do INSS.</p>'+fale;
+};
+/* ===== salário-maternidade ===== */
+$('mCat').onchange=function(){$('mDesBox').hidden=this.value!=='des'};
+$('btnMat').onclick=function(){
+  var cat=$('mCat').value,mot=$('mMot').value,val=num($('mVal').value),dt=$('mData').value;
+  var dias=mot==='aborto'?14:120,meses=dias/30,itens=[],valor=val,quem='INSS',obs='';
+  if(cat==='clt'){quem='empresa (que desconta do INSS)';obs='Recebe o salário integral.'}
+  else if(cat==='dom'){obs='Valor igual ao último salário registrado.'}
+  else if(cat==='esp'){valor=SM;obs='Trabalhadora rural recebe 1 salário mínimo e precisa comprovar a atividade rural.'}
+  else{obs='Valor pela média das últimas contribuições, limitado ao teto do INSS.'}
+  var ok=true;
+  if(cat==='des'){
+    var u=$('mUlt').value.split('-'),fim=new Date(+u[0],+u[1]-1,1),g=12+($('mInv').checked?12:0)+($('m120').checked?12:0);
+    var lim=new Date(fim.getFullYear(),fim.getMonth()+g+1,15),dd=d(dt||'2026-12-01');ok=dd<=lim;
+    itens.push('<div class="regra'+(ok?' ok':'')+'"><b>Qualidade de segurada (período de graça de '+g+' meses)</b><div class="st'+(ok?'':' no')+'">'+(ok?'✓ Pelos dados, ainda mantém a qualidade de segurada':'Pelos dados, o prazo pode ter passado: vale analisar o caso')+'</div></div>');
+  }
+  itens.push('<div class="regra ok"><b>Carência</b><div class="st">✓ Não é exigida (decisão do STF, 2024)</div></div>');
+  $('rMat').innerHTML='<h3>Salário-maternidade</h3><table><tr><td>Duração</td><td class="v">'+dias+' dias</td></tr><tr><td>Quem paga</td><td class="v">'+quem+'</td></tr><tr><td>Valor mensal estimado</td><td class="v">'+brl(valor)+'</td></tr><tr class="tot"><td>Total estimado</td><td class="v">'+brl(valor*meses)+'</td></tr></table>'+itens.join('')+
+   '<p class="nota">'+obs+' O pedido pode ser feito a partir de 28 dias antes do parto e até 5 anos depois. Resultado informativo: a análise depende do CNIS e dos documentos.</p>'+fale;
+};
 
 /* ===== custo para a empresa ===== */
 $('btnCusto').onclick=function(){
@@ -771,7 +893,9 @@ function portal(k){document.querySelectorAll('#abasPortal button').forEach(funct
 
 
 /* ===== janelas e botões ===== */
-var ZAP='5519992469619'; // número do escritório com DDD, ex.: 5519999999999 (a informar)
+var ZAP='5519992469619'; // WhatsApp do escritório
+function zapDe(){return ZAP}
+var ZAP_STELLA=ZAP;
 function abre(h){$('modC').innerHTML=h;$('mod').hidden=false;document.body.style.overflow='hidden';var f=$('modC').querySelector('input,button');if(f)try{f.focus()}catch(e){}}
 function fecha(){$('mod').hidden=true;document.body.style.overflow=''}
 document.querySelectorAll('[data-fecha]').forEach(function(b){b.onclick=fecha});
@@ -801,20 +925,18 @@ function agendar(pre){
     var A=$('gA').dataset.v,F=$('gF').dataset.v,D=$('gD').dataset.v,H=$('gH')&&$('gH').dataset.v,N=$('aNome').value.trim(),T=$('aTel').value.trim();
     var falta=!A?'o assunto':!D?'o dia':!H?'o horário':!N?'seu nome':T.replace(/\D/g,'').length<10?'um WhatsApp com DDD':!$('aOk').checked?'a autorização (LGPD)':'';
     if(falta){$('aErr').textContent='Falta informar '+falta+'.';return}
-    var resp=A==='Para minha empresa'?'Dra. Patrícia':'Dra. Stella';
+    
     var txt='Olá! Gostaria de agendar um atendimento pelo site do escritório Martins & Martins.\nAssunto: '+A+'\nFormato: '+F+'\nDia: '+D+' às '+H+'\nNome: '+N+'\nWhatsApp: '+T+($('aParte').value.trim()?'\nOutra parte: '+$('aParte').value.trim():'');
-    abre('<h3>Quase pronto!</h3><p class="mut">Toque no botão para enviar o seu pedido ao escritório. A '+resp+' confirma o horário pelo WhatsApp.</p><div class="resumo"><div><b>Assunto</b>'+esc(A)+'</div><div><b>Com</b>'+resp+'</div><div><b>Formato</b>'+esc(F)+'</div><div><b>Quando</b>'+esc(D)+' às '+esc(H)+'</div><div><b>WhatsApp</b>'+esc(T)+'</div></div><a class="btn" id="agZap" target="_blank" rel="noopener" href="https://wa.me/'+ZAP+'?text='+encodeURIComponent(txt)+'">Enviar pedido pelo WhatsApp</a>');
+    abre('<h3>Quase pronto!</h3><p class="mut">Toque no botão para enviar o seu pedido ao escritório. O escritório confirma o horário pelo WhatsApp.</p><div class="resumo"><div><b>Assunto</b>'+esc(A)+'</div><div><b>Formato</b>'+esc(F)+'</div><div><b>Quando</b>'+esc(D)+' às '+esc(H)+'</div><div><b>WhatsApp</b>'+esc(T)+'</div></div><a class="btn" id="agZap" target="_blank" rel="noopener" href="https://wa.me/'+zapDe(A==='Para minha empresa')+'?text='+encodeURIComponent(txt)+'">Enviar pedido pelo WhatsApp</a>');
   };
 }
 
 function zap(){
   var A=['Aposentadoria e INSS','Rescisão e direitos do trabalhador','Assunto da minha empresa','Outro assunto'];
-  abre('<h3>Falar pelo WhatsApp</h3><p class="mut">Escolha o assunto e envie a mensagem pronta para o escritório.</p>'+chips('gZ',A,A[0])+'<div class="bolha" id="zMsg"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="zAbre" target="_blank" rel="noopener" href="#">Abrir o WhatsApp</a><button class="btn linha" id="zAg" type="button">Prefiro agendar</button></div><div class="demo-nota" id="zNota">'+''+'</div>');
-  function msg(a){return 'Olá! Vim pelo site do escritório Martins & Martins.\nGostaria de atendimento sobre: '+a+'.'}
-  $('gZ').dataset.v=A[0];$('zMsg').textContent=msg(A[0]);
-  ligaChips('gZ',function(a){$('zMsg').textContent=msg(a)});
-  function lk(){$('zAbre').href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(msg($('gZ').dataset.v))}lk();$('gZ').addEventListener('click',function(){setTimeout(lk,0)});
-  $('zAbre').onclick=function(e){if(ZAP)return;e.preventDefault();{$('zNota').style.color='#8A6A2E';$('zNota').textContent='Pronto! Na versão final, o WhatsApp do escritório abre agora com esta mensagem. Falta só o número oficial.'}};
+  abre('<h3>Falar pelo WhatsApp</h3><p class="mut">Escolha o assunto. A mensagem vai pronta para o escritório.</p>'+chips('gZ',A,A[0])+'<div class="bolha" id="zMsg"></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="zAbre" target="_blank" rel="noopener" href="#">Abrir o WhatsApp</a><button class="btn linha" id="zAg" type="button">Prefiro agendar</button></div>');
+  function msg(a){return 'Olá! Vim pelo site do escritório Martins & Martins.\nAssunto: '+a+'.'}
+  function lk(){var a=$('gZ').dataset.v,emp=a==='Assunto da minha empresa';$('zMsg').textContent=msg(a);$('zAbre').href='https://wa.me/'+zapDe(emp)+'?text='+encodeURIComponent(msg(a))}
+  $('gZ').dataset.v=A[0];ligaChips('gZ',lk);lk();
   $('zAg').onclick=function(){agendar()};
 }
 
@@ -842,7 +964,7 @@ window.abrirBot=abrir;
 function comeca(){D={};M.innerHTML='';fala('Ao continuar, você concorda com o uso das informações para o seu atendimento (LGPD). O assistente não dá parecer jurídico: quem analisa o caso é a advogada.','aviso');
   bot(['Olá! Sou a assistente virtual do escritório Martins & Martins.','Vou fazer algumas perguntas rápidas para organizar o seu atendimento. Como posso te chamar?'],function(){pede('Seu nome',function(v){return v.length<2?'Pode me dizer seu nome?':''},function(v){D.nome=v.split(' ')[0];D.nomeC=v;
     bot(['Prazer, '+D.nome+'! O atendimento é para:'],function(){ops(['Para mim','Para minha empresa'],function(a){a==='Para mim'?pessoa():empresa()})})})})}
-function pessoa(){D.tipo='Pessoa física';D.adv='Dra. Stella';
+function pessoa(){D.tipo='Pessoa física';
   bot(['Sobre qual assunto você quer falar?'],function(){ops(['Aposentadoria ou INSS','Rescisão ou direitos do trabalho','Outro assunto'],function(a){D.assunto=a;
     if(a==='Aposentadoria ou INSS')inss();else if(a==='Outro assunto')outro();else trabalho()})})}
 function inss(){bot(['Qual a sua idade?'],function(){pede('Ex.: 58',function(v){var n=parseInt(v,10);return !(n>=14&&n<=100)?'Me diga a idade só com números, por favor.':''},function(v){D.idade=parseInt(v,10)+' anos';
@@ -852,7 +974,7 @@ function trabalho(){bot(['Você ainda trabalha na empresa?'],function(){ops(['Si
   bot(['Qual o principal ponto que você quer entender?'],function(){ops(['Verbas da rescisão','Horas extras','FGTS','Outro'],function(a){D.ponto=a;
     bot(['Qual o nome da empresa? É só para verificarmos se não há conflito de interesses.'],function(){pede('Nome da empresa',null,function(v){D.parte=v;contato()})})})})})})}
 function outro(){bot(['Conte em poucas palavras como podemos ajudar.'],function(){pede('Escreva aqui',function(v){return v.length<5?'Pode contar um pouco mais?':''},function(v){D.relato=v;contato()})})}
-function empresa(){D.tipo='Empresa';D.adv='Dra. Patrícia';
+function empresa(){D.tipo='Empresa';
   bot(['Qual o nome da empresa?'],function(){pede('Nome da empresa',null,function(v){D.empresa=v;
     bot(['Quantos funcionários a empresa tem?'],function(){ops(['Até 10','11 a 50','Mais de 50'],function(a){D.func=a;
       bot(['Do que a empresa precisa agora?'],function(){ops(['Consultoria preventiva','Advertência ou desligamento','Defesa em processo','Auditoria trabalhista'],function(a){D.assunto=a;contato()})})})})})})}
@@ -860,12 +982,12 @@ function contato0(){bot(['Para a advogada retornar, qual o seu WhatsApp com DDD?
 function contato(){contato0()}
 function linhas(){var L=[['Nome',D.nomeC],['Atendimento',D.tipo],['Empresa',D.empresa],['Funcionários',D.func],['Assunto',D.assunto],['Idade',D.idade],['Contribuição',D.contrib],['Pedido no INSS',D.inss],['Vínculo',D.vinculo],['Ponto principal',D.ponto],['Outra parte',D.parte],['Relato',D.relato],['Documentos',D.docs],['WhatsApp',D.tel]];return L.filter(function(x){return x[1]})}
 function fim(){
-  bot(['Pronto, '+D.nome+'! Organizei as suas informações para a '+D.adv+':'],function(){
+  bot(['Pronto, '+D.nome+'! Organizei as suas informações para o escritório:'],function(){
     var r=document.createElement('div');r.className='bm res';linhas().forEach(function(x){var d=document.createElement('div');var b=document.createElement('b');b.textContent=x[0]+': ';d.appendChild(b);d.appendChild(document.createTextNode(x[1]));r.appendChild(d)});M.appendChild(r);
     if(D.obs)fala(D.obs);
     bot(['Agora é só escolher como prefere seguir. Se tiver documentos, você pode mandar direto na conversa do WhatsApp. A advogada analisa o caso e te orienta.'],function(){
       O.innerHTML='';var txt='Olá! Fiz a triagem pelo site do escritório Martins & Martins.\n'+linhas().map(function(x){return x[0]+': '+x[1]}).join('\n');
-      var a=document.createElement('a');a.className='pri';a.textContent='Enviar para a advogada pelo WhatsApp';a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(txt);O.appendChild(a);
+      var a=document.createElement('a');a.className='pri';a.textContent='Enviar pelo WhatsApp';a.target='_blank';a.rel='noopener';a.href='https://wa.me/'+zapDe(D.tipo==='Empresa')+'?text='+encodeURIComponent(txt);O.appendChild(a);
       var b1=document.createElement('button');b1.type='button';b1.textContent='Agendar atendimento';b1.onclick=function(){fechar();agendar(D.tipo==='Empresa'?'Para minha empresa':(D.assunto==='Aposentadoria ou INSS'?'Aposentadoria e INSS':'Direitos do trabalhador'))};O.appendChild(b1);
       var b2=document.createElement('button');b2.type='button';b2.textContent='Recomeçar';b2.onclick=comeca;O.appendChild(b2);
     })})}

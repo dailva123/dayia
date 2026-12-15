@@ -1184,7 +1184,10 @@ function avisarCli(a,o){
     document.body.appendChild(d);
     d.addEventListener("click",function(e){if(e.target===d||e.target.tagName==="BUTTON")d.hidden=true});
     b.addEventListener("click",function(){if(ev){ev.prompt();ev.userChoice.then(function(r){ev=null;if(r&&r.outcome==="accepted")b.remove()})}else d.hidden=false});
-    addEventListener("appinstalled",function(){b.remove()});}
+    addEventListener("appinstalled",function(){b.remove()});
+    /* na página de agendar da cliente o botão não aparece (só no painel da profissional) */
+    function vis(){var cli=false;try{cli=!!NEG&&location.hash!=="#painel"}catch(e){}b.style.display=cli?"none":""}
+    vis();addEventListener("hashchange",vis);setTimeout(vis,1500);}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",por);else por();
 })();
 </script>

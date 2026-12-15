@@ -450,7 +450,7 @@ function telaBloqueada(L){
 var SEGS_CAD=[["manicure","💅 Manicure e unhas"],["estetica","✨ Clínica de estética"],["salao","💈 Salão e barbearia"],["medico","🩺 Consultório médico"],["odonto","🦷 Consultório odontológico"],["psico","🧠 Psicologia e terapia"],["pet","🐶 Pet shop · banho e tosa"],["fisio","🧘 Fisioterapia e pilates"],["outro","📅 Outro ramo"]];
 function telaInicio(){
   $("#hNome").textContent="Agenda Fácil";document.title="Agenda Fácil by DayIA";
-  $("#rodape").innerHTML='Agenda Fácil by DayIA';
+  $("#rodape").innerHTML='Agenda Fácil by <a href="https://dayia.com.br" target="_blank" rel="noopener" style="font-weight:700;text-decoration:none"><span style="color:#1F2A37">Day</span><span style="color:#B8892A">IA</span></a>';
   $("#app").innerHTML='<div class="cli"><div class="vitrine"><h2>📅 Crie a agenda online do seu negócio</h2><p>Suas clientes agendam sozinhas pelo celular, e você acompanha tudo no painel. Pronto em 1 minuto.</p></div>'+
    '<div class="card"><h2>Criar minha agenda</h2><form id="fCad"><div class="g2">'+
    '<label class="f full">Nome do negócio<input name="nome" required maxlength="60" placeholder="Ex.: Studio Bella Unhas"></label>'+
@@ -500,7 +500,7 @@ function telaConfig(){
 /* ================= CLIENTE ================= */
 var C={passo:1,sid:null,pid:null,dia:null,t:null,feito:null,meus:false,carregou:false,
   iniciar:function(){
-    $("#rodape").innerHTML='Agenda Fácil by DayIA';
+    $("#rodape").innerHTML='Agenda Fácil by <a href="https://dayia.com.br" target="_blank" rel="noopener" style="font-weight:700;text-decoration:none"><span style="color:#1F2A37">Day</span><span style="color:#B8892A">IA</span></a>';
     var ag=Q.get("ag"),k=Q.get("k");
     if(ag&&k){C.guardar({id:+ag,chave:k});history.replaceState(null,"",base());C.meus=true}
     $("#app").innerHTML='<div class="cli"><p class="vazio">Carregando a agenda…</p></div>';

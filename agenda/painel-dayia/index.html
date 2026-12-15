@@ -46,7 +46,7 @@ input,select{width:100%;padding:13px 14px;border:1px solid #D9D1C1;border-radius
 .msg{margin-top:10px;font-weight:700}
 .erro{color:#A12626}
 .ok{color:#1E7A3A}
-#instalar{display:none}
+
 </style></head>
 <body>
 <header><img src="logo-dayia.png" alt="DayIA"><span class="t">PAINEL</span><span class="sp"></span><button class="btn ouro min" id="instalar">Instalar</button><button class="btn sec min" id="sair" hidden>Sair</button></header>
@@ -155,7 +155,7 @@ function situacao(x){
 $("#sair").onclick=function(){api("adminSair").catch(function(){});ls("dayia-adm",null);TK=null;entrar()};
 /* instalar */
 var adi=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();adi=e;$("#instalar").style.display="inline-flex"});
-$("#instalar").onclick=function(){if(adi){adi.prompt();adi=null;this.style.display="none"}};
+$("#instalar").onclick=function(){if(adi){adi.prompt();adi.userChoice.then(function(r){if(r.outcome==="accepted")alert("Instalando… em até 1 minuto o Painel aparece na tela do celular.")});adi=null}else{alert("Para instalar: toque nos 3 pontinhos do Chrome (lá em cima, à direita) e depois em \"Adicionar à tela inicial\" ou \"Instalar app\".")}};if(matchMedia("(display-mode: standalone)").matches)$("#instalar").style.display="none";
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone){$("#instalar").style.display="inline-flex";$("#instalar").onclick=function(){alert("No iPhone: toque em compartilhar e depois em Adicionar à Tela de Início.")}}
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 TK=ls("dayia-adm");if(TK)carregar();else entrar();

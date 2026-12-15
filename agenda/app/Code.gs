@@ -18,9 +18,9 @@
    5. Copie o endereço que termina em /exec.
    ===================================================================== */
 
-var VERSAO_SISTEMA = "2.7";
+var VERSAO_SISTEMA = "2.8";
 var ABAS = {
-  Negocios:     ["n","nome","segmento","situacao","teste_ate","criado","dono","whatsapp_dono","email_dono","senha","telefone","endereco","instagram","email_aviso","dias","abre","fecha","intervalo_ini","intervalo_fim","passo","antecedencia","cancelar_ate","observacao","marketing","lancamento_ate"],
+  Negocios:     ["n","nome","segmento","situacao","teste_ate","criado","dono","whatsapp_dono","email_dono","senha","telefone","endereco","instagram","email_aviso","dias","abre","fecha","intervalo_ini","intervalo_fim","passo","antecedencia","cancelar_ate","observacao","marketing","lancamento_ate","pago_ate","valor_mensal"],
   Agendamentos: ["negocio","id","criado","ini","fim","quando","cliente","tel","email","pet","servico","servico_nome","prof","prof_nome","preco","status","origem","obs","conversa","recado_novo","chave","promo"],
   Servicos:     ["negocio","id","nome","minutos","preco","ativo"],
   Equipe:       ["negocio","id","nome","ativo"],
@@ -65,7 +65,8 @@ function configurar() {
     ["fuso_minutos", "-180", "Fuso horário (Brasília = -180). Não mexa."],
     ["proximo_id", "1", "Uso interno (não mexa)"],
     ["link_base", "", "Preenchido sozinho"],
-    ["push_chave", "", "Chave do OneSignal: avisos no celular mesmo com o app fechado (cole aqui a chave)"]
+    ["push_chave", "", "Chave do OneSignal: avisos no celular mesmo com o app fechado (cole aqui a chave)"],
+    ["dias_carencia", "5", "Dias de tolerância depois do vencimento antes de pausar a agenda"]
   ];
   var tem = cfg.getDataRange().getValues().map(function (r) { return r[0]; });
   padrao.forEach(function (p) { if (tem.indexOf(p[0]) < 0) cfg.appendRow([p[0], txt_(p[1]), p[2]]); });
@@ -101,6 +102,62 @@ function executar_(d) {
 }
 
 var ACOES = {
+  /* ======== PAINEL DA DAYIA (controle das clientes e pagamentos) ======== */
+  adminCodigo: function () {
+    var adm = cfgVal_("email_admin") || "dayaraujoia@gmail.com";
+    limite_("adm_cod", 5, 900, "Muitos pedidos de código. Aguarde 15 minutos.");
+    var cod = String(Math.floor(100000 + Math.random() * 900000));
+    CacheService.getScriptCache().put("ADM_COD", cod, 600);
+    enviar_(adm, "Seu código do Painel DayIA: " + cod, "<p>Seu código para entrar no <b>Painel DayIA</b> é:</p><p style='font-size:28px;font-weight:bold;letter-spacing:4px'>" + cod + "</p><p>Ele vale por 10 minutos. Se não foi você que pediu, ignore este e-mail.</p>", "DayIA");
+    return { ok: true, email: adm.replace(/^(.{2}).*(@.*)$/, "$1***$2") };
+  },
+  adminEntrar: function (d) {
+    tentativa_("adm");
+    var c = CacheService.getScriptCache(), cod = c.get("ADM_COD");
+    if (!cod || String(d.codigo || "").trim() !== cod) { errou_("adm"); throw new Error("Código incorreto ou vencido. Peça um novo."); }
+    acertou_("adm"); c.remove("ADM_COD");
+    var tk = Utilities.getUuid();
+    PropertiesService.getScriptProperties().setProperty("ADM_TK_" + tk, String(Date.now() + 30 * DIA));
+    return { ok: true, token: tk };
+  },
+  adminLista: function (d) {
+    admin_(d);
+    var ags = linhas_("Agendamentos"), cont = {};
+    ags.forEach(function (a) { var k = String(a.negocio).toLowerCase(); cont[k] = (cont[k] || 0) + 1; });
+    return { ok: true, carencia: Number(cfgVal_("dias_carencia")) || 5, negocios: linhas_("Negocios").map(function (N) {
+      var n = String(N.n).toLowerCase(), L = liberado_(N);
+      return { n: n, nome: String(N.nome), segmento: String(N.segmento || ""), dono: String(N.dono || ""), whatsapp: String(N.whatsapp_dono || N.telefone || ""), email: String(N.email_dono || ""),
+        situacao: String(N.situacao || "").toLowerCase().trim(), teste_ate: dataDe_(N.teste_ate), pago_ate: dataDe_(N.pago_ate), valor: Number(String(N.valor_mensal || "").replace(",", ".")) || 0,
+        criado: dataDe_(N.criado), agendamentos: cont[n] || 0, liberado: L.ok, estado: L.situacao };
+    }) };
+  },
+  adminPagou: function (d) {
+    admin_(d);
+    return comTrava_(function () {
+      var N = negocio_(String(d.alvo || "").toLowerCase()), meses = Math.max(1, Math.min(12, Number(d.meses) || 1));
+      var hoje = inicioDia_(Date.now()), atual = dataDe_(N.pago_ate), emDia = atual && atual >= hoje - (Number(cfgVal_("dias_carencia")) || 5) * DIA;
+      var escolhida = Number(d.base) || 0, baseT = emDia ? atual : (escolhida && escolhida > hoje - 120 * DIA && escolhida < hoje + 60 * DIA ? escolhida : hoje);
+      var b = new Date(baseT + 12 * 3600000); b.setMonth(b.getMonth() + meses);
+      var campos = { situacao: "ativo", pago_ate: legivel_(b.getTime()).slice(0, 10) };
+      if (d.valor !== undefined && d.valor !== "") campos.valor_mensal = String(d.valor);
+      atualizarNeg_(N.n, campos); tocar_(N.n);
+      return { ok: true, pago_ate: dataDe_(campos.pago_ate) };
+    });
+  },
+  adminSituacao: function (d) {
+    admin_(d);
+    var sit = String(d.situacao || ""), ok = ["ativo", "teste", "cortesia", "suspenso"];
+    if (ok.indexOf(sit) < 0) throw new Error("Situação inválida.");
+    return comTrava_(function () {
+      var N = negocio_(String(d.alvo || "").toLowerCase()), campos = { situacao: sit };
+      if (d.valor !== undefined && d.valor !== "") campos.valor_mensal = String(d.valor);
+      if (d.pago_ate) campos.pago_ate = legivel_(Number(d.pago_ate) + 12 * 3600000).slice(0, 10);
+      atualizarNeg_(N.n, campos); tocar_(N.n);
+      return { ok: true };
+    });
+  },
+  adminSair: function (d) { if (d.token) PropertiesService.getScriptProperties().deleteProperty("ADM_TK_" + d.token); return { ok: true }; },
+
   ping: function () { return { ok: true, versao: VERSAO_SISTEMA, cadastro: sim_(cfgVal_("cadastro_aberto")) }; },
   sair: function (d) { encerrarSessao_(d.token); return { ok: true }; },
 
@@ -350,6 +407,33 @@ var ACOES = {
   }
 };
 
+/* ---------------- painel da DayIA ---------------- */
+function admin_(d) {
+  var t = String(d.token || ""), P = PropertiesService.getScriptProperties(), v = t && P.getProperty("ADM_TK_" + t);
+  if (!v || Number(v) < Date.now()) { if (v) P.deleteProperty("ADM_TK_" + t); throw new Error("ADMIN_SESSAO"); }
+}
+function tocar_(n) { try { mudou_(n); } catch (x) {} }
+/* pagamento mensal: avisa a DayIA e a cliente 3 dias antes, no dia e quando pausar */
+function avisarPagamento_(N, agora) {
+  var L = liberado_(N);
+  if (String(N.situacao || "").toLowerCase().trim() !== "ativo" || !dataDe_(N.pago_ate)) return;
+  var dias = L.ok ? L.dias_pagamento : -999, tipo = dias === 3 ? "3dias" : dias === 0 ? "hoje" : !L.ok ? "pausado" : "";
+  if (!tipo) return;
+  var P = PropertiesService.getScriptProperties(), k = "PAG_" + N.n + "_" + String(N.pago_ate) + "_" + tipo;
+  if (P.getProperty(k)) return;
+  var data = legivel_(dataDe_(N.pago_ate)).slice(0, 10), adm = cfgVal_("email_admin") || "dayaraujoia@gmail.com", nome1 = esc_(String(N.dono || "").split(" ")[0]);
+  var tit = { "3dias": "vence em 3 dias", hoje: "vence hoje", pausado: "foi pausada por falta de pagamento" }[tipo];
+  if (/@/.test(adm)) enviar_(adm, "💰 Agenda Fácil de " + N.nome + " " + tit + " (" + data + ")",
+    "<p>A mensalidade de <b>" + esc_(N.nome) + "</b> " + tit + ".</p><p>Vencimento: <b>" + data + "</b><br>Responsável: " + esc_(N.dono) + "<br>WhatsApp: " + esc_(N.whatsapp_dono || N.telefone) + "</p><p>Quando ela pagar, toque em <b>Registrar pagamento</b> no Painel DayIA.</p>", "DayIA");
+  if (/@/.test(N.email_dono || "")) {
+    var txt = tipo === "3dias" ? "<p>A mensalidade da sua Agenda Fácil vence em <b>" + data + "</b>.</p><p>Para continuar sem parar, é só fazer o pagamento e mandar o comprovante para a DayIA no WhatsApp.</p>"
+      : tipo === "hoje" ? "<p>A mensalidade da sua Agenda Fácil vence <b>hoje</b>.</p><p>Se você já pagou, obrigada! Se ainda não, é só fazer o pagamento e mandar o comprovante para a DayIA no WhatsApp.</p>"
+      : "<p>A sua Agenda Fácil foi pausada porque a mensalidade está em aberto. Seus horários, clientes e serviços continuam guardados.</p><p>Assim que o pagamento for feito, ela volta a funcionar na hora.</p>";
+    enviar_(String(N.email_dono), tipo === "pausado" ? "Sua Agenda Fácil foi pausada" : "Mensalidade da Agenda Fácil " + tit, "<p>Olá, " + nome1 + "!</p>" + txt + "<p>Obrigada!</p><p style='color:#4A5B75'>Agenda Fácil by DayIA</p>", "Agenda Fácil");
+  }
+  P.setProperty(k, String(agora));
+}
+
 /* ---------------- negócios e licença ---------------- */
 function criarNegocio_(o) {
   var m = MODELOS[o.segmento] || MODELOS.outro;
@@ -365,7 +449,14 @@ function criarNegocio_(o) {
 }
 function liberado_(N) {
   var s = String(N.situacao || "").toLowerCase().trim();
-  if (s === "cortesia" || s === "ativo") return { ok: true, situacao: s };
+  if (s === "cortesia") return { ok: true, situacao: s };
+  if (s === "ativo") {
+    var pg = dataDe_(N.pago_ate), car = Number(cfgVal_("dias_carencia")) || 5;
+    if (!pg) return { ok: true, situacao: s };
+    var falta = Math.floor((pg + DIA - Date.now()) / DIA);
+    if (falta < -car) return { ok: false, situacao: "pagamento_vencido", whatsapp: cfgVal_("whatsapp_dayia") };
+    return { ok: true, situacao: s, pago_ate: pg, dias_pagamento: falta, carencia: car, whatsapp: cfgVal_("whatsapp_dayia") };
+  }
   if (s === "suspenso") return { ok: false, situacao: s, whatsapp: cfgVal_("whatsapp_dayia") };
   var ate = dataDe_(N.teste_ate);
   if (ate && Date.now() > ate + DIA) return { ok: false, situacao: "teste_vencido", whatsapp: cfgVal_("whatsapp_dayia") };
@@ -902,6 +993,7 @@ function rotinaDiaria() {
       N.n = String(N.n).toLowerCase();
       avisarLancamento_(N, agora);
       avisarTeste_(N, agora, ags);
+      avisarPagamento_(N, agora);
       var mk = marketing_(N);
       if (!mk.auto || !Object.keys(mk.auto).some(function (k) { return mk.auto[k]; }) || !liberado_(N).ok) return;
       var a1 = ags.filter(function (a) { return String(a.negocio).toLowerCase() === N.n; }).map(function (a) { a.id = Number(a.id); a.ini = Number(a.ini); return a; });

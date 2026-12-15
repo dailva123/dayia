@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel DayIA</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#FAF8F4">
+<link rel="icon" href="../app/icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF8F4;color:#1B2430;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+header{position:sticky;top:0;z-index:5;background:#FAF8F4;border-bottom:1px solid #E6E0D4;padding:10px 16px;display:flex;align-items:center;gap:10px}
+header img{height:40px}header .t{font-weight:700;font-size:15px;color:#8A7A5C;letter-spacing:.04em}
+header .sp{flex:1}
+.btn{border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;background:#1B2430;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.ouro{background:linear-gradient(135deg,#B8892E,#E0BD6E);color:#1B2430}
+.btn.sec{background:#fff;color:#1B2430;border:1px solid #D9D1C1}
+.btn.wa{background:#1FA855}
+.btn.min{padding:8px 12px;font-size:15px}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:6px 0 4px}h2{font-size:20px;margin:0}
+.sub{color:#5B6370}
+.card{background:#fff;border:1px solid #E6E0D4;border-radius:16px;padding:16px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kp div{background:#fff;border:1px solid #E6E0D4;border-top:4px solid #C9A55C;border-radius:14px;padding:12px 14px}
+.kp b{display:block;font-size:26px}.kp span{color:#5B6370;font-size:15px}
+.busca{width:100%;padding:14px 16px 14px 44px;border:1px solid #D9D1C1;border-radius:14px;font:inherit;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%238A7A5C' stroke-width='2.2'%3E%3Ccircle cx='8.5' cy='8.5' r='6.5'/%3E%3Cpath d='M13.5 13.5 19 19'/%3E%3C/svg%3E") no-repeat 14px center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid #D9D1C1;background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:#1B2430;color:#fff;border-color:#1B2430}
+.lista{display:grid;gap:12px}
+.neg .topo{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.neg .topo h2{flex:1;min-width:180px}
+.tag{display:inline-block;border-radius:999px;padding:4px 10px;font-size:14px;font-weight:700}
+.t-ok{background:#E4F4E8;color:#1E7A3A}.t-warn{background:#FFF3D6;color:#8A5A00}.t-bad{background:#FDE2E2;color:#A12626}.t-mute{background:#EEE9DF;color:#5B6370}.t-blue{background:#E6EEF9;color:#1F4E8C}
+.linhas{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px 16px;margin:10px 0 12px;color:#3A4250}
+.linhas b{color:#1B2430}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+.vazio{text-align:center;color:#5B6370;padding:30px}
+.modal{position:fixed;inset:0;background:rgba(27,36,48,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.modal .card{width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:20px}
+@media(min-width:600px){.modal{align-items:center}.modal .card{border-radius:20px}}
+label{display:block;font-weight:700;margin:12px 0 6px}
+input,select{width:100%;padding:13px 14px;border:1px solid #D9D1C1;border-radius:12px;font:inherit;background:#fff}
+.meses{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.meses button[aria-pressed=true]{background:#1B2430;color:#fff}
+.msg{margin-top:10px;font-weight:700}
+.erro{color:#A12626}
+.ok{color:#1E7A3A}
+#instalar{display:none}
+</style></head>
+<body>
+<header><img src="logo-dayia.png" alt="DayIA"><span class="t">PAINEL</span><span class="sp"></span><button class="btn ouro min" id="instalar">Instalar</button><button class="btn sec min" id="sair" hidden>Sair</button></header>
+<main id="app"><p class="vazio">Carregando…</p></main>
+<script>
+var SID="AKfycbyUg_a2NabfJdaY-RDa_5-RTpvkwNgQDb2JUZGFmByvMfmol-mS2nM8934EJMoaGMj3";
+var API="https://script.google.com/macros/s/"+SID+"/exec";
+var DIA=864e5,TK=null,DB={negocios:[],carencia:5},F={q:"",f:"todas"};
+function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function brl(v){return "R$ "+Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function data(t){if(!t)return "";var d=new Date(t);return ("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear()}
+function hoje0(){var d=new Date();d.setHours(0,0,0,0);return d.getTime()}
+function api(acao,dados){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({acao:acao,token:TK},dados||{})),redirect:"follow"}).then(function(r){return r.json()}).then(function(j){if(j&&j.erro){if(j.erro==="ADMIN_SESSAO"){ls("dayia-adm",null);TK=null;entrar("Sua sessão terminou. Entre de novo.");throw new Error("sessao")}throw new Error(j.erro)}return j})}
+
+/* ---------- entrar com código por e-mail ---------- */
+function entrar(aviso){
+  $("#sair").hidden=true;
+  $("#app").innerHTML='<div class="card" style="max-width:460px;margin:30px auto;text-align:center"><h1>Painel DayIA</h1><p class="sub">Controle das clientes da Agenda Fácil e dos pagamentos.</p>'+(aviso?'<p class="msg erro">'+esc(aviso)+'</p>':'')+'<button class="btn ouro" id="pedir" style="width:100%;margin-top:10px">Enviar código para o meu e-mail</button><div id="passo2" hidden><label for="cod">Digite o código que chegou no e-mail</label><input id="cod" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000" style="text-align:center;font-size:24px;letter-spacing:6px"><button class="btn" id="ok" style="width:100%;margin-top:12px">Entrar</button></div><p class="msg" id="m"></p></div>';
+  $("#pedir").onclick=function(){var b=this;b.disabled=true;b.textContent="Enviando…";api("adminCodigo").then(function(j){$("#m").className="msg ok";$("#m").textContent="Código enviado para "+j.email+". Vale por 10 minutos.";$("#passo2").hidden=false;b.textContent="Enviar outro código";b.disabled=false;$("#cod").focus()}).catch(function(e){$("#m").className="msg erro";$("#m").textContent=e.message;b.disabled=false;b.textContent="Enviar código para o meu e-mail"})};
+  function ir(){var c=$("#cod").value.replace(/\D/g,"");if(c.length!==6){$("#m").className="msg erro";$("#m").textContent="O código tem 6 números.";return}
+    $("#ok").disabled=true;api("adminEntrar",{codigo:c}).then(function(j){TK=j.token;ls("dayia-adm",TK);carregar()}).catch(function(e){$("#ok").disabled=false;$("#m").className="msg erro";$("#m").textContent=e.message})}
+  $("#app").addEventListener("click",function(e){if(e.target&&e.target.id==="ok")ir()});
+  $("#app").addEventListener("keydown",function(e){if(e.target&&e.target.id==="cod"&&e.key==="Enter")ir()});
+}
+
+/* ---------- situação de cada cliente ---------- */
+function estado(x){
+  var h=hoje0();
+  if(x.situacao==="cortesia")return {k:"cortesia",txt:"Cortesia",cls:"t-blue"};
+  if(x.situacao==="suspenso")return {k:"suspensa",txt:"Suspensa",cls:"t-mute"};
+  if(x.situacao==="teste"){if(!x.liberado)return {k:"atrasada",txt:"Teste vencido",cls:"t-bad"};var r=x.teste_ate?Math.floor((x.teste_ate+DIA-Date.now())/DIA):null;return {k:"teste",txt:"Teste"+(r!==null?" · "+(r<=0?"termina hoje":r+" dia"+(r>1?"s":"")):""),cls:"t-warn"}}
+  if(x.situacao==="ativo"){
+    if(!x.pago_ate)return {k:"semdata",txt:"Pagante · sem vencimento",cls:"t-warn"};
+    var f=Math.floor((x.pago_ate+DIA-Date.now())/DIA);
+    if(!x.liberado)return {k:"atrasada",txt:"Pausada por falta de pagamento",cls:"t-bad"};
+    if(f<0)return {k:"atrasada",txt:"Atrasada "+(-f)+" dia"+(-f>1?"s":""),cls:"t-bad"};
+    if(f<=7)return {k:"vencendo",txt:f===0?"Vence hoje":"Vence em "+f+" dia"+(f>1?"s":""),cls:"t-warn"};
+    return {k:"emdia",txt:"Em dia",cls:"t-ok"};
+  }
+  return {k:"outro",txt:x.situacao||"—",cls:"t-mute"};
+}
+function carregar(){
+  $("#sair").hidden=false;
+  $("#app").innerHTML='<p class="vazio">Carregando as clientes…</p>';
+  api("adminLista").then(function(j){DB=j;tela()}).catch(function(e){if(e.message!=="sessao")$("#app").innerHTML='<div class="card"><p class="msg erro">'+esc(e.message)+'</p><button class="btn" onclick="carregar()">Tentar de novo</button></div>'});
+}
+function tela(){
+  var L=DB.negocios.map(function(x){x.e=estado(x);return x});
+  var pag=L.filter(function(x){return x.situacao==="ativo"});
+  var mes=pag.reduce(function(s,x){return s+(x.valor||0)},0);
+  var venc=L.filter(function(x){return x.e.k==="vencendo"}).length,atr=L.filter(function(x){return x.e.k==="atrasada"}).length,tst=L.filter(function(x){return x.e.k==="teste"}).length,sem=L.filter(function(x){return x.e.k==="semdata"}).length;
+  var chips=[["todas","Todas ("+L.length+")"],["vencendo","Vencendo ("+venc+")"],["atrasada","Atrasadas ("+atr+")"],["pagantes","Pagantes ("+pag.length+")"],["teste","Em teste ("+tst+")"],["cortesia","Cortesia"],["suspensa","Suspensas"]];
+  if(sem)chips.splice(1,0,["semdata","Sem vencimento ("+sem+")"]);
+  $("#app").innerHTML='<h1>Suas clientes</h1><p class="sub">Agenda Fácil by DayIA</p>'+
+   '<div class="kp"><div><b>'+pag.length+'</b><span>pagantes</span></div><div><b>'+brl(mes)+'</b><span>entra por mês</span></div><div><b>'+venc+'</b><span>vencendo em 7 dias</span></div><div><b>'+atr+'</b><span>atrasadas ou pausadas</span></div></div>'+
+   (sem?'<div class="card" style="border-color:#E8A93B;background:#FFF8E6;margin-bottom:12px">⚠️ <b>'+sem+' cliente'+(sem>1?'s pagantes estão':' pagante está')+' sem data de vencimento.</b> Toque em <b>Registrar pagamento</b> para começar a controlar.</div>':'')+
+   '<input class="busca" id="q" type="search" placeholder="Buscar por nome, responsável ou link" value="'+esc(F.q)+'">'+
+   '<div class="chips">'+chips.map(function(c){return '<button class="chip" data-f="'+c[0]+'" aria-pressed="'+(F.f===c[0])+'">'+c[1]+'</button>'}).join("")+'</div><div class="lista" id="lista"></div>';
+  $("#q").oninput=function(){F.q=this.value;lista()};
+  $$(".chip").forEach(function(b){b.onclick=function(){F.f=b.dataset.f;$$(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b)});lista()}});
+  lista();
+}
+function lista(){
+  var q=F.q.trim().toLowerCase();
+  var ordem={atrasada:0,vencendo:1,semdata:2,teste:3,emdia:4,cortesia:5,suspensa:6,outro:7};
+  var L=DB.negocios.filter(function(x){
+    if(q&&(x.nome+" "+x.dono+" "+x.n).toLowerCase().indexOf(q)<0)return false;
+    if(F.f==="todas")return true;if(F.f==="pagantes")return x.situacao==="ativo";return x.e.k===F.f}).sort(function(a,b){return (ordem[a.e.k]-ordem[b.e.k])||(a.pago_ate||a.teste_ate||9e15)-(b.pago_ate||b.teste_ate||9e15)});
+  $("#lista").innerHTML=L.length?L.map(function(x){
+    var w=String(x.whatsapp||"").replace(/\D/g,"");if(w&&w.length<=11)w="55"+w;
+    return '<div class="card neg"><div class="topo"><h2>'+esc(x.nome)+'</h2><span class="tag '+x.e.cls+'">'+esc(x.e.txt)+'</span></div>'+
+     '<div class="linhas"><div>Responsável: <b>'+esc(x.dono||"—")+'</b></div><div>'+(x.situacao==="teste"?'Teste até: <b>'+(data(x.teste_ate)||"—")+'</b>':'Vencimento: <b>'+(data(x.pago_ate)||"—")+'</b>')+'</div><div>Mensalidade: <b>'+(x.valor?brl(x.valor):"—")+'</b></div><div>Agendamentos: <b>'+x.agendamentos+'</b></div></div>'+
+     '<div class="acoes"><button class="btn ouro" data-pg="'+esc(x.n)+'">💰 Registrar pagamento</button>'+(w?'<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+w+'?text='+encodeURIComponent(cobranca(x))+'">💬 WhatsApp</a>':'')+'<button class="btn sec" data-sit="'+esc(x.n)+'">Mudar situação</button><a class="btn sec" target="_blank" rel="noopener" href="../app/?n='+encodeURIComponent(x.n)+'">Ver agenda</a></div></div>'}).join(""):'<p class="vazio">Nenhuma cliente aqui.</p>';
+  $$("[data-pg]").forEach(function(b){b.onclick=function(){pagar(achar(b.dataset.pg))}});
+  $$("[data-sit]").forEach(function(b){b.onclick=function(){situacao(achar(b.dataset.sit))}});
+}
+function iso(t){var d=new Date(t);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function semBase(x){return !(x.pago_ate&&x.pago_ate>=hoje0()-(DB.carencia||5)*DIA)}
+function achar(n){return DB.negocios.filter(function(x){return x.n===n})[0]}
+function cobranca(x){var p=(x.dono||"").split(" ")[0]||"tudo bem";
+  if(x.e.k==="atrasada"||x.e.k==="vencendo")return "Olá, "+p+"! Tudo bem? Passando para lembrar da mensalidade da Agenda Fácil"+(x.pago_ate?", com vencimento em "+data(x.pago_ate):"")+(x.valor?", no valor de "+brl(x.valor):"")+". Assim que fizer o Pix, me manda o comprovante por aqui. Obrigada!";
+  return "Olá, "+p+"! Tudo bem? Aqui é a Day, da DayIA.";}
+function modal(html){var m=document.createElement("div");m.className="modal";m.innerHTML='<div class="card">'+html+'</div>';document.body.appendChild(m);m.addEventListener("click",function(e){if(e.target===m)m.remove()});return m}
+function pagar(x){
+  var meses=1;
+  var m=modal('<h2>Registrar pagamento</h2><p class="sub">'+esc(x.nome)+(x.pago_ate?' · vencimento atual: <b>'+data(x.pago_ate)+'</b>':'')+'</p><label>Quantos meses ela pagou?</label><div class="meses">'+[1,3,6,12].map(function(n){return '<button class="btn sec" data-m="'+n+'" aria-pressed="'+(n===1)+'">'+n+(n===1?" mês":" meses")+'</button>'}).join("")+'</div><label for="val">Valor da mensalidade (R$)</label><input id="val" inputmode="decimal" placeholder="Ex.: 19,90" value="'+(x.valor?Number(x.valor).toFixed(2).replace(".",","):"")+'">'+(semBase(x)?'<label for="pgEm">Ela pagou em</label><input id="pgEm" type="date" value="'+iso(Date.now())+'">':'')+'<p class="sub" id="prev"></p><div class="acoes" style="margin-top:14px"><button class="btn ouro" id="conf" style="flex:1">Confirmar pagamento</button><button class="btn sec" id="canc">Cancelar</button></div><p class="msg" id="mm"></p>');
+  function base(){var e=$("#pgEm",m);if(e&&e.value)return new Date(e.value+"T12:00:00").getTime()-12*3600e3;return semBase(x)?hoje0():x.pago_ate}
+  function prev(){var d=new Date(base()+12*3600e3);d.setMonth(d.getMonth()+meses);$("#prev",m).innerHTML='Novo vencimento: <b>'+data(d.getTime())+'</b>'}
+  prev();
+  $$("[data-m]",m).forEach(function(b){b.onclick=function(){meses=+b.dataset.m;$$("[data-m]",m).forEach(function(c){c.setAttribute("aria-pressed",c===b);c.className=c===b?"btn":"btn sec"});prev()}});
+  $$("[data-m]",m)[0].className="btn";
+  var pe=$("#pgEm",m);if(pe)pe.onchange=prev;
+  $("#canc",m).onclick=function(){m.remove()};
+  $("#conf",m).onclick=function(){var b=this;b.disabled=true;b.textContent="Salvando…";var v=$("#val",m).value.replace(/\./g,"").replace(",",".").trim();
+    api("adminPagou",{alvo:x.n,meses:meses,valor:v,base:base()}).then(function(j){m.remove();carregar()}).catch(function(e){b.disabled=false;b.textContent="Confirmar pagamento";$("#mm",m).className="msg erro";$("#mm",m).textContent=e.message})};
+}
+function situacao(x){
+  var op=[["ativo","Pagante"],["teste","Em teste"],["cortesia","Cortesia (de graça)"],["suspenso","Suspensa (pausar a agenda)"]];
+  var m=modal('<h2>Mudar situação</h2><p class="sub">'+esc(x.nome)+'</p><label for="sit">Situação</label><select id="sit">'+op.map(function(o){return '<option value="'+o[0]+'"'+(x.situacao===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select><label for="dt">Vencimento (opcional)</label><input id="dt" type="date"'+(x.pago_ate?' value="'+new Date(x.pago_ate+12*3600e3).toISOString().slice(0,10)+'"':'')+'><div class="acoes" style="margin-top:14px"><button class="btn" id="conf" style="flex:1">Salvar</button><button class="btn sec" id="canc">Cancelar</button></div><p class="msg" id="mm"></p>');
+  $("#canc",m).onclick=function(){m.remove()};
+  $("#conf",m).onclick=function(){var b=this;b.disabled=true;var dt=$("#dt",m).value,t=dt?new Date(dt+"T12:00:00").getTime()-12*3600e3:"";
+    api("adminSituacao",{alvo:x.n,situacao:$("#sit",m).value,pago_ate:t}).then(function(){m.remove();carregar()}).catch(function(e){b.disabled=false;$("#mm",m).className="msg erro";$("#mm",m).textContent=e.message})};
+}
+$("#sair").onclick=function(){api("adminSair").catch(function(){});ls("dayia-adm",null);TK=null;entrar()};
+/* instalar */
+var adi=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();adi=e;$("#instalar").style.display="inline-flex"});
+$("#instalar").onclick=function(){if(adi){adi.prompt();adi=null;this.style.display="none"}};
+if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone){$("#instalar").style.display="inline-flex";$("#instalar").onclick=function(){alert("No iPhone: toque em compartilhar e depois em Adicionar à Tela de Início.")}}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+TK=ls("dayia-adm");if(TK)carregar();else entrar();
+</script>
+</body></html>

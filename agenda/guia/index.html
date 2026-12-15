@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0E2238;--navy2:#16304F;--sky:#8EC5E8;--sun:#F2C230;--bg:#EEF2F7;--ink:#0E2238;--ink2:#4A5B75;--mute:#7B8BA3;--line:#D6DFEA;--ok:#1F8A5B;--okbg:#E3F4EC;--bad:#C0392B;--warnbg:#FBF0D9;box-sizing:border-box}
+:root{--navy:#141414;--navy2:#16304F;--sky:#D8B45E;--sun:#F2C230;--bg:#F3EDE2;--ink:#141414;--ink2:#4A4540;--mute:#6F6A62;--line:#E3D7C1;--ok:#1F8A5B;--okbg:#E3F4EC;--bad:#C0392B;--warnbg:#FBF0D9;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
@@ -22,17 +22,17 @@ body{background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-appl
 .quadro{width:76px;height:76px;background:#fff;border-radius:16px;padding:7px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:cresce 1.4s cubic-bezier(.2,.8,.2,1) forwards}
 .quadro img{width:100%;height:100%;display:block;border-radius:10px}
 @keyframes cresce{0%{transform:scale(.6) rotate(0);opacity:0}20%{opacity:1}55%{transform:scale(1.6) rotate(0)}100%{transform:scale(1.6) rotate(360deg)}}
-.by{position:absolute;display:flex;align-items:center;gap:10px;font-size:22px;color:#CFE2F2;opacity:0;transition:opacity .45s}
+.by{position:absolute;display:flex;align-items:center;gap:10px;font-size:22px;color:#EADFC9;opacity:0;transition:opacity .45s}
 .by img{height:40px;width:auto;display:block}
 #intro.passo2 .quadro{opacity:0;transition:opacity .3s}
 #intro.passo2 .by{opacity:1}
 
 .hero{background:linear-gradient(140deg,var(--navy) 0%,#1E4470 100%);color:#fff;padding:28px 18px 70px}
 .hero .in{max-width:880px;margin:0 auto}
-.marca{display:flex;align-items:center;gap:8px;color:#B9CCE2;font-size:14px}
+.marca{display:flex;align-items:center;gap:8px;color:#D8CBB3;font-size:14px}
 .marca img{height:22px}
 .hero h1{margin:18px 0 6px;font-size:clamp(28px,6vw,42px);font-stretch:112%;font-weight:800;line-height:1.1}
-.hero p{margin:0;color:#CFE2F2;max-width:620px;font-size:17px}
+.hero p{margin:0;color:#EADFC9;max-width:620px;font-size:17px}
 .abas{max-width:880px;margin:-44px auto 0;padding:0 18px;display:flex;gap:8px;flex-wrap:wrap;position:relative}
 .abas button{border:0;cursor:pointer;background:#fff;color:var(--ink2);font:inherit;font-weight:800;font-size:15px;padding:12px 18px;border-radius:14px;box-shadow:0 6px 18px rgba(14,34,56,.12)}
 .abas button[aria-selected="true"]{background:var(--sun);color:var(--navy)}
@@ -63,7 +63,7 @@ main{max-width:880px;margin:0 auto;padding:18px 18px 40px}
 .faq summary{font-weight:800;cursor:pointer;font-size:16.5px}
 .faq details p{margin:8px 0 0;color:var(--ink2)}
 .fim{background:var(--navy);color:#fff;border-radius:20px;padding:22px;text-align:center;margin-top:20px}
-.fim p{margin:4px 0 14px;color:#CFE2F2}
+.fim p{margin:4px 0 14px;color:#EADFC9}
 .fim a{display:inline-flex;gap:8px;align-items:center;background:#25D366;color:#073B1E;font-weight:800;border-radius:12px;padding:12px 18px;text-decoration:none}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 30px}
 footer img{height:18px;vertical-align:middle}
@@ -71,10 +71,10 @@ footer img{height:18px;vertical-align:middle}
 @media (prefers-reduced-motion: reduce){.quadro{animation:none}*{transition:none!important}}
 @media print{#intro,.abas{display:none}.hero{padding-bottom:28px}[hidden]{display:block!important}}
 </style>
-<style id="marca-nova">#intro{background:#FAF8F4!important}#intro .quadro{display:none!important}#intro .by{position:static!important;opacity:0;color:#6F6A62!important;font-size:26px!important;gap:14px!important;animation:surgeBy 1s cubic-bezier(.2,.8,.2,1) .1s forwards!important;transform:scale(.94)}#intro .by img{height:110px!important;width:auto!important;border-radius:10px}@keyframes surgeBy{to{opacity:1;transform:none}}@media (max-width:420px){#intro .by img{height:86px!important}}</style>
+<style id="marca-nova">#intro{background:#EFE6D6!important}#intro .quadro{display:none!important}#intro .by{position:static!important;opacity:0;color:#6F6A62!important;font-size:26px!important;gap:14px!important;animation:surgeBy 1s cubic-bezier(.2,.8,.2,1) .1s forwards!important;transform:scale(.94)}#intro .by img{height:110px!important;width:auto!important;border-radius:10px}@keyframes surgeBy{to{opacity:1;transform:none}}@media (max-width:420px){#intro .by img{height:86px!important}}</style>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style id="tema-dayia">/* tema DayIA: marfim e dourado */
-:root{--navy:#17202B;--navy2:#2B3440;--sky:#D8B45E;--sun:#B8892A;--bg:#FAF8F4;--ink:#17202B;--ink2:#4A4F57;--mute:#857F76;--line:#E7E1D6;--blue:#8C6A1F;--bluebg:#F4EAD4}
+:root{--navy:#141414;--navy2:#2A2A2A;--sky:#D8B45E;--sun:#B8892A;--bg:#EFE6D6;--ink:#141414;--ink2:#4A4F57;--mute:#857F76;--line:#D8CBB3;--blue:#8C6A1F;--bluebg:#F4EAD4}
 body{font-family:"Montserrat",system-ui,sans-serif!important;background:var(--bg)}
 h1,h2,.card h2,.vitrine h2,.negtopo h2,header.top h1{font-family:"Playfair Display",Georgia,serif!important;font-weight:500!important;font-stretch:normal!important;letter-spacing:-.005em}
 header.top{background:#fff!important;color:var(--ink)!important;border-bottom:1px solid var(--line)}

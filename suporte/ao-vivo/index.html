@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0E2238;--navy2:#16304F;--sky:#8EC5E8;--sun:#F2C230;--bg:#EEF2F7;--ink:#0E2238;--ink2:#4A5B75;--mute:#7B8BA3;--line:#D6DFEA;
---ok:#1F8A5B;--okbg:#E3F4EC;--warn:#B7791F;--warnbg:#FBF0D9;--bad:#C0392B;--badbg:#FBE4E1;--blue:#2B6CB0;--bluebg:#E2EEFA;box-sizing:border-box}
+:root{--navy:#141414;--navy2:#16304F;--sky:#D8B45E;--sun:#F2C230;--bg:#F3EDE2;--ink:#141414;--ink2:#4A4540;--mute:#6F6A62;--line:#E3D7C1;
+--ok:#1F8A5B;--okbg:#E3F4EC;--warn:#B7791F;--warnbg:#FBF0D9;--bad:#C0392B;--badbg:#FBE4E1;--blue:#8C6A1F;--bluebg:#E2EEFA;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
@@ -24,17 +24,17 @@ button,input,select,textarea{font:inherit;color:inherit}
 .quadro{width:76px;height:76px;background:#fff;border-radius:16px;padding:7px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:cresce 1.4s cubic-bezier(.2,.8,.2,1) forwards}
 .quadro img{width:100%;height:100%;display:block;border-radius:10px}
 @keyframes cresce{0%{transform:scale(.6) rotate(0);opacity:0}20%{opacity:1}55%{transform:scale(1.6) rotate(0)}100%{transform:scale(1.6) rotate(360deg)}}
-.by{position:absolute;display:flex;align-items:center;gap:10px;font-size:22px;color:#CFE2F2;opacity:0;transition:opacity .45s}
+.by{position:absolute;display:flex;align-items:center;gap:10px;font-size:22px;color:#EADFC9;opacity:0;transition:opacity .45s}
 .by img{height:40px;width:auto;display:block}
 #intro.passo2 .quadro{opacity:0;transition:opacity .3s}
 #intro.passo2 .by{opacity:1}
 
 header{background:var(--navy);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header h1{margin:0;font-size:18px;font-stretch:112%;font-weight:800}
-header .by2{display:flex;align-items:center;gap:6px;color:#B9CCE2;font-size:13px}
+header .by2{display:flex;align-items:center;gap:6px;color:#D8CBB3;font-size:13px}
 header .by2 img{height:20px}
 .modos{margin-left:auto;display:flex;gap:4px;background:var(--navy2);padding:4px;border-radius:12px;flex-wrap:wrap}
-.modos button{background:transparent;border:0;color:#B9CCE2;font-weight:700;font-size:13px;padding:7px 12px;border-radius:9px;cursor:pointer}
+.modos button{background:transparent;border:0;color:#D8CBB3;font-weight:700;font-size:13px;padding:7px 12px;border-radius:9px;cursor:pointer}
 .modos button[aria-pressed="true"]{background:#fff;color:var(--navy)}
 .dica{background:var(--warnbg);color:#7A5410;font-size:13.5px;padding:8px 16px;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .dica a{color:#7A5410;font-weight:700}
@@ -47,7 +47,7 @@ header .by2 img{height:20px}
 .lado+.lado{border-left:4px solid var(--navy)}
 .rot{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:8px 16px;display:flex;align-items:center;gap:8px}
 .rot.cli{background:#DCEBF7;color:#1C4A75}
-.rot.tec{background:#0B1A2C;color:#F2C230}
+.rot.tec{background:#0D0D0D;color:#F2C230}
 .cont{padding:16px;overflow:auto;flex:1}
 .card{background:#fff;border-radius:16px;border:1px solid var(--line);padding:16px;margin-bottom:12px}
 .card h2{margin:0 0 4px;font-size:19px;font-stretch:110%}
@@ -64,20 +64,20 @@ label.f textarea{min-height:70px;resize:vertical}
 .okb{background:var(--ok);color:#fff}.badb{background:#fff;border:1.5px solid #E8B4AE;color:var(--bad)}
 .min{padding:6px 10px;font-size:13px}
 .tag{display:inline-block;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;white-space:nowrap}
-.t-ok{background:var(--okbg);color:var(--ok)}.t-warn{background:var(--warnbg);color:var(--warn)}.t-bad{background:var(--badbg);color:var(--bad)}.t-blue{background:var(--bluebg);color:var(--blue)}.t-mute{background:#EEF2F7;color:var(--ink2)}
+.t-ok{background:var(--okbg);color:var(--ok)}.t-warn{background:var(--warnbg);color:var(--warn)}.t-bad{background:var(--badbg);color:var(--bad)}.t-blue{background:var(--bluebg);color:var(--blue)}.t-mute{background:#F3EDE2;color:var(--ink2)}
 .meus .it{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;background:#fff;width:100%;text-align:left}
-.meus .it:hover{background:#F7FAFD}
+.meus .it:hover{background:#FBF8F2}
 .meus .it b{display:block}
 .meus .it small{color:var(--mute)}
 .chat{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .msg{max-width:85%;border-radius:14px;padding:8px 12px;font-size:14px}
 .msg small{display:block;font-size:11.5px;opacity:.7;margin-top:2px}
 .msg.eu{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
-.msg.ele{align-self:flex-start;background:#EEF2F7;border-bottom-left-radius:4px}
+.msg.ele{align-self:flex-start;background:#F3EDE2;border-bottom-left-radius:4px}
 .msg.sis{align-self:center;background:transparent;color:var(--mute);font-size:12.5px;text-align:center;padding:2px}
 .pedido{background:var(--warnbg);border:1.5px solid #E6CF9A;border-radius:12px;padding:12px;margin:10px 0}
 .pedido b{display:block;margin-bottom:6px}
-.ligado{background:#0B1A2C;color:#F2C230;border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:700;display:flex;gap:8px;align-items:center}
+.ligado{background:#0D0D0D;color:#F2C230;border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:700;display:flex;gap:8px;align-items:center}
 .ligado i{width:10px;height:10px;border-radius:50%;background:#2ECC71;display:inline-block;animation:pisca 1s infinite}
 @keyframes pisca{50%{opacity:.3}}
 .resp{display:flex;gap:8px;margin-top:6px}
@@ -98,14 +98,14 @@ label.f textarea{min-height:70px;resize:vertical}
 .kp b{display:block;font-size:22px;line-height:1.1}
 .kp span{font-size:12px;color:var(--mute)}
 .dados{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
-.dados div{background:#F7FAFD;border-radius:10px;padding:8px 10px;font-size:13.5px;min-width:0;overflow-wrap:anywhere}
+.dados div{background:#FBF8F2;border-radius:10px;padding:8px 10px;font-size:13.5px;min-width:0;overflow-wrap:anywhere}
 .dados span{display:block;font-size:11.5px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .dados a{color:var(--blue);font-weight:700}
 .acoesT{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .vazio{color:var(--mute);text-align:center;padding:30px 10px}
 
 /* aviso de novo chamado */
-.aviso{position:fixed;right:18px;bottom:18px;z-index:60;width:min(360px,92vw);background:#0B1A2C;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.35);border:2px solid var(--sun);animation:entra .35s ease}
+.aviso{position:fixed;right:18px;bottom:18px;z-index:60;width:min(360px,92vw);background:#0D0D0D;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 14px 40px rgba(0,0,0,.35);border:2px solid var(--sun);animation:entra .35s ease}
 @keyframes entra{from{transform:translateY(30px);opacity:0}}
 .aviso b{color:var(--sun);display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .aviso p{margin:4px 0 10px;font-size:15px}
@@ -113,7 +113,7 @@ label.f textarea{min-height:70px;resize:vertical}
 
 /* sessão remota */
 #remoto{position:fixed;inset:0;z-index:80;background:#05101E;display:flex;flex-direction:column}
-.rbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#0B1A2C;color:#CFE2F2;font-size:13.5px;flex-wrap:wrap}
+.rbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#0D0D0D;color:#EADFC9;font-size:13.5px;flex-wrap:wrap}
 .rbar b{color:#fff}
 .rbar .rec{width:10px;height:10px;border-radius:50%;background:#E74C3C;animation:pisca 1s infinite}
 .rcorpo{flex:1;display:grid;grid-template-columns:1fr 290px;min-height:0}
@@ -126,11 +126,11 @@ label.f textarea{min-height:70px;resize:vertical}
 .janela .cc i{font-size:30px;font-style:normal}
 .barra-tarefas{position:absolute;left:0;right:0;bottom:0;height:40px;background:rgba(10,20,35,.9);display:flex;align-items:center;gap:10px;padding:0 12px;color:#fff;font-size:12.5px}
 .barra-tarefas .rel{margin-left:auto}
-.ferr{background:#0B1A2C;color:#fff;padding:14px;overflow:auto}
+.ferr{background:#0D0D0D;color:#fff;padding:14px;overflow:auto}
 .ferr h4{margin:0 0 8px;color:var(--sun);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .ferr button{width:100%;white-space:normal;text-align:left;margin-bottom:8px;justify-content:flex-start;background:#16304F;color:#fff;border:1px solid #2A4A70}
 .ferr button:disabled{opacity:.5;cursor:default}
-.ferr .log{font-size:12.5px;color:#B9CCE2;border-top:1px solid #22344D;padding-top:8px;margin-top:6px;white-space:pre-line}
+.ferr .log{font-size:12.5px;color:#D8CBB3;border-top:1px solid #22344D;padding-top:8px;margin-top:6px;white-space:pre-line}
 .mouse{position:absolute;width:18px;height:18px;transition:all .8s ease;pointer-events:none;z-index:5}
 
 @media (max-width:980px){
@@ -145,10 +145,10 @@ label.f textarea{min-height:70px;resize:vertical}
 .modal{position:fixed;inset:0;z-index:95;background:rgba(14,34,56,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 .modal input{width:100%}
 </style>
-<style id="marca-nova">#intro{background:#FAF8F4!important}#intro .quadro{display:none!important}#intro .by{position:static!important;opacity:0;color:#6F6A62!important;font-size:26px!important;gap:14px!important;animation:surgeBy 1s cubic-bezier(.2,.8,.2,1) .1s forwards!important;transform:scale(.94)}#intro .by img{height:110px!important;width:auto!important;border-radius:10px}@keyframes surgeBy{to{opacity:1;transform:none}}@media (max-width:420px){#intro .by img{height:86px!important}}</style>
+<style id="marca-nova">#intro{background:#EFE6D6!important}#intro .quadro{display:none!important}#intro .by{position:static!important;opacity:0;color:#6F6A62!important;font-size:26px!important;gap:14px!important;animation:surgeBy 1s cubic-bezier(.2,.8,.2,1) .1s forwards!important;transform:scale(.94)}#intro .by img{height:110px!important;width:auto!important;border-radius:10px}@keyframes surgeBy{to{opacity:1;transform:none}}@media (max-width:420px){#intro .by img{height:86px!important}}</style>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style id="tema-dayia">/* tema DayIA: marfim e dourado */
-:root{--navy:#17202B;--navy2:#2B3440;--sky:#D8B45E;--sun:#B8892A;--bg:#FAF8F4;--ink:#17202B;--ink2:#4A4F57;--mute:#857F76;--line:#E7E1D6;--blue:#8C6A1F;--bluebg:#F4EAD4}
+:root{--navy:#141414;--navy2:#2A2A2A;--sky:#D8B45E;--sun:#B8892A;--bg:#EFE6D6;--ink:#141414;--ink2:#4A4F57;--mute:#857F76;--line:#D8CBB3;--blue:#8C6A1F;--bluebg:#F4EAD4}
 body{font-family:"Montserrat",system-ui,sans-serif!important;background:var(--bg)}
 h1,h2,.card h2,.vitrine h2,.negtopo h2,header.top h1{font-family:"Playfair Display",Georgia,serif!important;font-weight:500!important;font-stretch:normal!important;letter-spacing:-.005em}
 header.top{background:#fff!important;color:var(--ink)!important;border-bottom:1px solid var(--line)}
@@ -355,7 +355,7 @@ function rTec(){
   var h='<div class="tecgrid"><div><div class="kp"><div><b>'+ab.length+'</b><span>em aberto</span></div><div><b style="color:#C0392B">'+sem+'</b><span>sem técnico</span></div><div><b>'+meus+'</b><span>comigo</span></div></div>'+
   '<div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">'+[["abertos","Fila"],["meus","Meus"],["todos","Todos"]].map(function(x){return '<button class="btn min '+(tecFiltro===x[0]?"pri":"sec")+'" data-tf="'+x[0]+'">'+x[1]+'</button>'}).join("")+
   (window.Notification&&Notification.permission==="default"?'<button class="btn min sec" id="notif">🔔 Avisos no computador</button>':'')+'</div>'+
-  '<div class="fila">'+(F.length?F.map(function(t){return '<button class="it'+(t.id===tecSel?" sel":"")+(Date.now()-t.criado<60000&&!t.tecnico?" novo":"")+'" data-t="'+t.id+'" style="border-left-color:'+({"Urgente":"#C0392B","Alta":"#E67E22","Média":"#2B6CB0","Baixa":"#7B8BA3"}[t.prioridade])+'"><b>#'+t.id+' · '+esc(t.assunto)+'</b><small>'+esc(t.empresa)+' · '+esc(t.nome)+'</small><br>'+prazoTag(t)+' '+(t.tecnico?'<small>· '+esc(t.tecnico)+'</small>':'<span class="tag t-bad">sem técnico</span>')+'</button>'}).join(""):'<div class="vazio">Nenhum chamado na fila. 🎉</div>')+'</div></div>'+
+  '<div class="fila">'+(F.length?F.map(function(t){return '<button class="it'+(t.id===tecSel?" sel":"")+(Date.now()-t.criado<60000&&!t.tecnico?" novo":"")+'" data-t="'+t.id+'" style="border-left-color:'+({"Urgente":"#C0392B","Alta":"#E67E22","Média":"#8C6A1F","Baixa":"#6F6A62"}[t.prioridade])+'"><b>#'+t.id+' · '+esc(t.assunto)+'</b><small>'+esc(t.empresa)+' · '+esc(t.nome)+'</small><br>'+prazoTag(t)+' '+(t.tecnico?'<small>· '+esc(t.tecnico)+'</small>':'<span class="tag t-bad">sem técnico</span>')+'</button>'}).join(""):'<div class="vazio">Nenhum chamado na fila. 🎉</div>')+'</div></div>'+
   '<div id="tecDet">'+(tecSel?tecDetalhe(achar(tecSel)):'<div class="card vazio">Escolha um chamado da fila.</div>')+'</div></div>';
   $("#tec").innerHTML=h;
   $$("#tec [data-t]").forEach(function(b){b.onclick=function(){tecSel=+b.dataset.t;rTec();if(window.innerWidth<=980)$("#tecDet").scrollIntoView({behavior:"smooth"})}});
@@ -390,7 +390,7 @@ function tecDetalhe(t){
    (t.anexo?'<div><span>Anexo</span>📎 '+esc(t.anexo)+'</div>':'')+
    '<div><span>Técnico</span>'+(t.tecnico?esc(t.tecnico):'<b style="color:#C0392B">ninguém ainda</b>')+'</div>'+
   '</div>'+
-  (t.desc?'<div style="background:#F7FAFD;border-radius:10px;padding:10px 12px;font-size:14px"><span style="font-size:11.5px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em">Descrição do cliente</span><br>'+esc(t.desc)+'</div>':'')+
+  (t.desc?'<div style="background:#FBF8F2;border-radius:10px;padding:10px 12px;font-size:14px"><span style="font-size:11.5px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em">Descrição do cliente</span><br>'+esc(t.desc)+'</div>':'')+
   '<div class="acoesT">'+
    (!t.tecnico&&t.status!=="Resolvido"?'<button class="btn sol" id="tAssumir">Assumir chamado</button>':'')+
    (t.status!=="Resolvido"&&t.rid?(t.pedido==="aprovado"?'<button class="btn okb" id="tConectar">🖥 Acessar computador</button>':t.pedido==="pendente"?'<span class="tag t-warn" style="align-self:center">Aguardando o cliente permitir o acesso…</span>':'<button class="btn pri" id="tPedir">🖥 Pedir acesso ao computador</button>'):'')+

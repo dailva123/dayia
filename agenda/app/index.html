@@ -595,7 +595,7 @@ function carregarMeus(){
 }
 
 /* ================= PAINEL ================= */
-var N={aba:"agenda",dia:dia0(Date.now()),vis:"grade"};
+var N={aba:"agenda",dia:dia0(Date.now()),vis:"grade"};try{var E0=JSON.parse(localStorage.getItem("ag-estado")||"null");if(E0&&Date.now()-E0.t<30*60000){if(E0.aba)N.aba=E0.aba;if(E0.dia)N.dia=E0.dia;if(E0.vis)N.vis=E0.vis}}catch(e){}
 var P={tk:null,v:0,ids:null,recs:null,
   iniciar:function(){
     $("#rodape").innerHTML='<a href="#">Ver a página das clientes</a>';
@@ -637,7 +637,7 @@ var P={tk:null,v:0,ids:null,recs:null,
     }).catch(function(e){if(!P.erro(e))alert(e.message)});
   }
 };
-function rNeg(){
+function rNeg(){try{localStorage.setItem("ag-estado",JSON.stringify({aba:N.aba,dia:N.dia,vis:N.vis,t:Date.now()}))}catch(e){}
   P.pendente=false;
   var hoje=dia0(Date.now()),agH=ativos().filter(function(a){return dia0(a.ini)===hoje});
   var mes0=new Date();mes0.setDate(1);mes0.setHours(0,0,0,0);
@@ -1154,7 +1154,8 @@ function avisarCli(a,o){
 
 (function(){var intro=$("#intro");
   if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)intro.classList.add("fim");
-  else{setTimeout(function(){intro.classList.add("passo2")},1500);setTimeout(function(){intro.classList.add("fim")},2700)}
+  else{var ult=0;try{ult=Number(localStorage.getItem("dayia-ativo")||0)}catch(e){}if(Date.now()-ult<30*60000)intro.classList.add("fim");else{setTimeout(function(){intro.classList.add("passo2")},1500);setTimeout(function(){intro.classList.add("fim")},2700)}}
+  function marcaAtivo(){try{localStorage.setItem("dayia-ativo",String(Date.now()))}catch(e){}}marcaAtivo();setInterval(marcaAtivo,20000);document.addEventListener("visibilitychange",marcaAtivo);window.addEventListener("pagehide",marcaAtivo);
   rota();
 })();
 

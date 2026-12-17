@@ -99,19 +99,26 @@ function arqL(){try{return JSON.parse(ls("dayia-arq")||"[]")}catch(e){return []}
 function arqS(l){ls("dayia-arq",JSON.stringify(l))}
 function arq(n){return arqL().indexOf(n)>=0}
 function tela(){
+  if(F.f==="arquivadas"){telaArq();return}
   DB.negocios.forEach(function(x){x.e=estado(x)});var L=DB.negocios.filter(function(x){return !arq(x.n)}),nArq=DB.negocios.length-L.length;
   var pag=L.filter(function(x){return x.situacao==="ativo"});
   var mes=pag.reduce(function(s,x){return s+(x.valor||0)},0);
   var venc=L.filter(function(x){return x.e.k==="vencendo"}).length,atr=L.filter(function(x){return x.e.k==="atrasada"}).length,tst=L.filter(function(x){return x.e.k==="teste"}).length,sem=L.filter(function(x){return x.e.k==="semdata"}).length;
   var chips=[["todas","Todas ("+L.length+")"],["vencendo","Vencendo ("+venc+")"],["atrasada","Atrasadas ("+atr+")"],["pagantes","Pagantes ("+pag.length+")"],["teste","Em teste ("+tst+")"],["cortesia","Cortesia"],["suspensa","Suspensas"]];
-  if(sem)chips.splice(1,0,["semdata","Sem vencimento ("+sem+")"]);if(nArq)chips.push(["arquivadas","Arquivadas ("+nArq+")"]);
+  if(sem)chips.splice(1,0,["semdata","Sem vencimento ("+sem+")"]);
   $("#app").innerHTML='<h1>Suas clientes</h1><p class="sub">Agenda Fácil by DayIA</p>'+
    '<div class="kp"><div><b>'+pag.length+'</b><span>pagantes</span></div><div><b>'+brl(mes)+'</b><span>entra por mês</span></div><div><b>'+venc+'</b><span>vencendo em 7 dias</span></div><div><b>'+atr+'</b><span>atrasadas ou pausadas</span></div></div>'+
    (sem?'<div class="card" style="border-color:#E8A93B;background:#FFF8E6;margin-bottom:12px">⚠️ <b>'+sem+' cliente'+(sem>1?'s pagantes estão':' pagante está')+' sem data de vencimento.</b> Toque em <b>Registrar pagamento</b> para começar a controlar.</div>':'')+
    '<input class="busca" id="q" type="search" placeholder="Buscar por nome, responsável ou link" value="'+esc(F.q)+'">'+
-   '<div class="chips">'+chips.map(function(c){return '<button class="chip" data-f="'+c[0]+'" aria-pressed="'+(F.f===c[0])+'">'+c[1]+'</button>'}).join("")+'</div><div class="lista" id="lista"></div>';
+   '<div class="chips">'+chips.map(function(c){return '<button class="chip" data-f="'+c[0]+'" aria-pressed="'+(F.f===c[0])+'">'+c[1]+'</button>'}).join("")+'</div><div class="lista" id="lista"></div>'+(nArq?'<button class="btn sec" id="vArq" style="width:100%;margin-top:18px;padding:16px">🗂️ Arquivadas ('+nArq+')</button>':'');
   $("#q").oninput=function(){F.q=this.value;lista()};
+  if($("#vArq"))$("#vArq").onclick=function(){F.f="arquivadas";tela();scrollTo(0,0)};
   $$(".chip").forEach(function(b){b.onclick=function(){F.f=b.dataset.f;$$(".chip").forEach(function(c){c.setAttribute("aria-pressed",c===b)});lista()}});
+  lista();
+}
+function telaArq(){
+  $("#app").innerHTML='<button class="btn sec" id="vVolta">← Voltar para as clientes</button><h1 style="margin-top:14px">🗂️ Arquivadas</h1><p class="sub">Agendas que você tirou da lista. Nada foi apagado. Toque em Desarquivar para ela voltar.</p><div class="lista" id="lista"></div>';
+  $("#vVolta").onclick=function(){F.f="todas";tela();scrollTo(0,0)};
   lista();
 }
 function lista(){

@@ -574,16 +574,19 @@ function rCli(){
   $$("#cCard [data-d]").forEach(function(x){x.onclick=function(){C.dia=+x.dataset.d;rCli()}});
   $$("#cCard .hora").forEach(function(x){x.onclick=function(){C.t=+x.dataset.t;C.passo=4;rCli()}});
   if(b=$("#fAg"))b.onsubmit=function(e){e.preventDefault();var f=this,bt=$("#cConf");bt.disabled=true;bt.textContent="Reservando…";
+    var cv=document.createElement("div");cv.className="cobre";cv.innerHTML=carregando(C.sids.length>1?"Reservando seus horários…":"Reservando seu horário…");document.body.appendChild(cv);
+    var ct=setTimeout(function(){var e=cv.querySelector(".carrMsg");if(e)e.textContent="Quase pronto! Só mais um instante ⏳"},6000);
+    function tira(){clearTimeout(ct);cv.remove()}
     var base0={nome:f.nome.value.trim(),tel:f.tel.value.trim(),email:f.email.value.trim(),pet:f.pet?f.pet.value.trim():"",obs:f.obs.value.trim()};
     ls("ag-eu",{nome:base0.nome,tel:base0.tel,email:base0.email,pet:base0.pet});
     var fila=C.sids.slice(),feitos=[],t=C.t,pid=C.pid||"";
     function prox(){
-      if(!fila.length){C.feito=feitos;C.passo=1;C.sids=[];C.pid=null;C.dia=null;C.t=null;rCli();C.atualizar(false);return}
+      if(!fila.length){tira();C.feito=feitos;C.passo=1;C.sids=[];C.pid=null;C.dia=null;C.t=null;rCli();C.atualizar(false);return}
       var sid=fila.shift(),d=Object.assign({},base0,{servico:sid,prof:pid,ini:t});if(feitos.length)d.obs="";
       api("agendar",{dados:d,base:base()}).then(function(j){
-        if(j.ocupado){if(feitos.length){toast("Não deu para encaixar todos os serviços seguidos. Os que foram reservados estão abaixo.");fila=[];prox();return}toast(j.erro);C.passo=3;C.atualizar(true);return}
+        if(j.ocupado){if(feitos.length){toast("Não deu para encaixar todos os serviços seguidos. Os que foram reservados estão abaixo.");fila=[];prox();return}tira();toast(j.erro);C.passo=3;C.atualizar(true);return}
         C.guardar({id:j.agendamento.id,chave:j.chave});feitos.push(j.agendamento);pid=String(j.agendamento.prof);t=j.agendamento.fim;prox();
-      }).catch(function(e){if(feitos.length){alert(e.message);fila=[];prox();return}bt.disabled=false;bt.textContent="Confirmar agendamento";alert(e.message)});
+      }).catch(function(e){if(feitos.length){alert(e.message);fila=[];prox();return}tira();bt.disabled=false;bt.textContent="Confirmar agendamento";alert(e.message)});
     }
     prox();
   };

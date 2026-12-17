@@ -87,6 +87,12 @@ label.f input,label.f select,label.f textarea{border:1.5px solid var(--line);bor
 .opc{display:flex;flex-direction:column;gap:8px}
 .op{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
 .op:hover{border-color:var(--sky)}
+.op .chk{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#fff;background:#fff}
+.op.sel{border-color:var(--sun);background:#FFF8EA}
+.op.sel .chk{background:var(--sun);border-color:var(--sun)}
+.selBar{position:sticky;bottom:10px;margin-top:14px;display:flex;align-items:center;gap:12px;background:#1F2A37;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:5}
+.selBar>div{flex:1;min-width:0}.selBar b{display:block;font-size:17px}.selBar small{display:block;color:#E6D9BE;font-size:14px;line-height:1.35}
+.selBar .btn{white-space:nowrap;flex:none}
 .op .bol{width:12px;height:12px;border-radius:50%;flex:none}
 .op b{display:block}
 .op small{color:var(--mute);font-weight:600;font-size:16px}
@@ -397,8 +403,8 @@ function livreEm(db,pid,ini,dur,ignorar,semAntecedencia){
   for(var j=0;j<db.bloq.length;j++){var k=db.bloq[j];if(k.prof!==pid&&k.prof!=="todos")continue;if(ini<k.fim&&fim>k.ini)return false}
   return true;
 }
-function horarios(dia,sid,pid){
-  var s=serv(sid),H=hDia(DB.horario,new Date(dia).getDay()),out=[],ps=pid?[pid]:profsAtivos().map(function(p){return p.id});
+function horarios(dia,dur,pid){
+  var s={min:dur},H=hDia(DB.horario,new Date(dia).getDay()),out=[],ps=pid?[pid]:profsAtivos().map(function(p){return p.id});
   for(var m=hm2min(H.ini);m+s.min<=hm2min(H.fim);m+=DB.passo){
     var t=dia+m*6e4,quem=ps.filter(function(p){return livreEm(DB,p,t,s.min)});
     if(quem.length)out.push({t:t,profs:quem});
@@ -498,7 +504,7 @@ function telaConfig(){
 }
 
 /* ================= CLIENTE ================= */
-var C={passo:1,sid:null,pid:null,dia:null,t:null,feito:null,meus:false,carregou:false,
+var C={passo:1,sids:[],pid:null,dia:null,t:null,feito:null,meus:false,carregou:false,
   iniciar:function(){
     $("#rodape").innerHTML='Agenda Fácil by <a href="https://dayia.com.br" target="_blank" rel="noopener" style="font-weight:700;text-decoration:none"><span style="color:#1F2A37">Day</span><span style="color:#B8892A">IA</span></a>';
     var ag=Q.get("ag"),k=Q.get("k");
@@ -524,20 +530,21 @@ function rCli(){
     if(C.passo>1)h+='<button class="voltar" id="cVolta">← Voltar</button>';
     if(C.passo===1){
       var sv=servAtivos();
-      h+='<h2>Escolha o serviço</h2><p class="sub">Agende em menos de 1 minuto, sem precisar ligar.</p><div class="opc">'+(sv.length?sv.map(function(x){return '<button class="op" data-s="'+x.id+'"><span class="bol" style="background:'+x.cor+'"></span><span><b>'+esc(x.nome)+'</b><small>'+durTxt(x.min)+'</small></span><span class="pr">'+(function(){var ps=promosServ(x.id),mx=ps.reduce(function(m,p){return Math.max(m,p.desconto)},0);if(!x.preco||!mx)return x.preco?brl(x.preco):"";var r=ps.filter(function(p){return p.tipo==="rapida"&&p.desconto===mx})[0];return (r?'<s>'+brl(x.preco)+'</s>'+brl(precoDesc(x.preco,mx)):brl(x.preco))+'<br><span class="ptag">'+(r?'🔥 -'+mx+'%':'⚡ até -'+mx+'% hoje')+'</span>'})()+'</span></button>'}).join(""):'<p class="vazio">Nenhum serviço disponível no momento.</p>')+'</div>';
+      h+='<h2>Escolha o serviço</h2><p class="sub">Toque em um ou mais serviços. Se quiser fazer mais de um, é só marcar todos e agendar de uma vez.</p><div class="opc">'+(sv.length?sv.map(function(x){return '<button class="op'+(C.sids.indexOf(x.id)>=0?' sel':'')+'" data-s="'+x.id+'" aria-pressed="'+(C.sids.indexOf(x.id)>=0)+'"><span class="chk">'+(C.sids.indexOf(x.id)>=0?'✓':'')+'</span><span><b>'+esc(x.nome)+'</b><small>'+durTxt(x.min)+'</small></span><span class="pr">'+(function(){var ps=promosServ(x.id),mx=ps.reduce(function(m,p){return Math.max(m,p.desconto)},0);if(!x.preco||!mx)return x.preco?brl(x.preco):"";var r=ps.filter(function(p){return p.tipo==="rapida"&&p.desconto===mx})[0];return (r?'<s>'+brl(x.preco)+'</s>'+brl(precoDesc(x.preco,mx)):brl(x.preco))+'<br><span class="ptag">'+(r?'🔥 -'+mx+'%':'⚡ até -'+mx+'% hoje')+'</span>'})()+'</span></button>'}).join(""):'<p class="vazio">Nenhum serviço disponível no momento.</p>')+'</div>';
+      if(C.sids.length)h+='<div class="selBar"><div><b>'+C.sids.length+' serviço'+(C.sids.length>1?'s':'')+'</b><small>'+esc(nomesSel())+' · '+durTxt(durSel())+(precoSel(Date.now()).cheio?' · '+brl(precoSel(Date.now()).cheio):'')+'</small></div><button class="btn sol" id="cSeg">Continuar →</button></div>';
     }else if(C.passo===2){
-      h+='<h2>Com quem?</h2><p class="sub">'+esc(serv(C.sid).nome)+' · '+durTxt(serv(C.sid).min)+'</p><div class="opc"><button class="op" data-p=""><span class="av">⭐</span><span><b>Qualquer '+esc(s.prof.toLowerCase())+'</b><small>Mostra mais horários livres</small></span></button>'+
+      h+='<h2>Com quem?</h2><p class="sub">'+esc(nomesSel())+' · '+durTxt(durSel())+'</p><div class="opc"><button class="op" data-p=""><span class="av">⭐</span><span><b>Qualquer '+esc(s.prof.toLowerCase())+'</b><small>Mostra mais horários livres</small></span></button>'+
         profsAtivos().map(function(p){return '<button class="op" data-p="'+p.id+'"><span class="av">'+iniciais(p.nome)+'</span><span><b>'+esc(p.nome)+'</b><small>'+esc(s.prof)+'</small></span></button>'}).join("")+'</div>';
     }else if(C.passo===3){
       var hoje=dia0(Date.now()),ds=[];for(var i=0;i<30;i++)ds.push(dia0(hoje+i*864e5+12*36e5));
-      var comVaga=ds.map(function(d){return horarios(d,C.sid,C.pid).length});
+      var comVaga=ds.map(function(d){return horarios(d,durSel(),C.pid).length});
       if(!C.dia||ds.indexOf(C.dia)<0||!comVaga[ds.indexOf(C.dia)]){var k=comVaga.findIndex(function(n){return n>0});C.dia=k>=0?ds[k]:ds[0]}
-      var lst=horarios(C.dia,C.sid,C.pid);
-      h+='<h2>Dia e horário</h2><p class="sub">'+esc(serv(C.sid).nome)+' · '+(C.pid?esc(prof(C.pid).nome):"qualquer "+esc(s.prof.toLowerCase()))+'</p><div class="dias">'+ds.map(function(d,i){var dd=new Date(d);return '<button class="dia" data-d="'+d+'" aria-pressed="'+(d===C.dia)+'"'+(comVaga[i]?"":" disabled")+'><small>'+(i===0?"hoje":i===1?"amanhã":DSEM[dd.getDay()])+'</small><b>'+dd.getDate()+'</b><small>'+dd.toLocaleDateString("pt-BR",{month:"short"}).replace(".","")+'</small></button>'}).join("")+'</div>'+
-        '<p style="margin:12px 0 0;font-weight:700">'+dataLonga(C.dia)+'</p>'+(lst.length?'<div class="horas">'+lst.map(function(x){var pr=promoDe(C.sid,x.t);return '<button class="hora'+(pr?' promo':'')+'" data-t="'+x.t+'">'+hm(x.t)+(pr?'<small>-'+pr.desconto+'%</small>':'')+'</button>'}).join("")+'</div>':'<p class="vazio">Sem horários livres nos próximos dias. Fale com a gente pelo WhatsApp.</p>');
+      var lst=horarios(C.dia,durSel(),C.pid);
+      h+='<h2>Dia e horário</h2><p class="sub">'+esc(nomesSel())+' · '+durTxt(durSel())+' · '+(C.pid?esc(prof(C.pid).nome):"qualquer "+esc(s.prof.toLowerCase()))+'</p><div class="dias">'+ds.map(function(d,i){var dd=new Date(d);return '<button class="dia" data-d="'+d+'" aria-pressed="'+(d===C.dia)+'"'+(comVaga[i]?"":" disabled")+'><small>'+(i===0?"hoje":i===1?"amanhã":DSEM[dd.getDay()])+'</small><b>'+dd.getDate()+'</b><small>'+dd.toLocaleDateString("pt-BR",{month:"short"}).replace(".","")+'</small></button>'}).join("")+'</div>'+
+        '<p style="margin:12px 0 0;font-weight:700">'+dataLonga(C.dia)+'</p>'+(lst.length?'<div class="horas">'+lst.map(function(x){var pr=promoDe(C.sids[0],x.t);return '<button class="hora'+(pr?' promo':'')+'" data-t="'+x.t+'">'+hm(x.t)+(pr?'<small>-'+pr.desconto+'%</small>':'')+'</button>'}).join("")+'</div>':'<p class="vazio">Sem horários livres nos próximos dias. Fale com a gente pelo WhatsApp.</p>');
     }else if(C.passo===4){
-      var sv2=serv(C.sid),eu=ls("ag-eu")||{};
-      h+='<h2>Confirme o horário</h2><div class="resumo"><div><span>Serviço</span><b>'+esc(sv2.nome)+'</b></div><div><span>Quando</span><b>'+dataLonga(C.t)+' · '+hm(C.t)+'</b></div><div><span>Com</span><b>'+(C.pid?esc(prof(C.pid).nome):"Quem estiver livre")+'</b></div><div><span>Duração</span><b>'+durTxt(sv2.min)+'</b></div>'+(sv2.preco?(function(){var pr=promoDe(C.sid,C.t);return '<div><span>Valor</span><b>'+(pr?'<s>'+brl(sv2.preco)+'</s>'+brl(precoDesc(sv2.preco,pr.desconto))+' 🔥':brl(sv2.preco))+'</b></div>'})():'')+'</div>'+
+      var eu=ls("ag-eu")||{},ps=precoSel(C.t),lsv=selServ(),mm=0;
+      h+='<h2>Confirme o horário</h2><div class="resumo"><div><span>'+(lsv.length>1?'Serviços':'Serviço')+'</span><b>'+lsv.map(function(x){var t0=C.t+mm*6e4;mm+=x.min;return esc(x.nome)+(lsv.length>1?' <small style="font-weight:600;color:var(--mute)">('+hm(t0)+')</small>':'')}).join('<br>')+'</b></div><div><span>Quando</span><b>'+dataLonga(C.t)+' · '+hm(C.t)+'</b></div><div><span>Com</span><b>'+(C.pid?esc(prof(C.pid).nome):"Quem estiver livre")+'</b></div><div><span>Duração</span><b>'+durTxt(durSel())+'</b></div>'+(ps.cheio?'<div><span>Valor'+(lsv.length>1?' total':'')+'</span><b>'+(ps.promo&&ps.tot<ps.cheio?'<s>'+brl(ps.cheio)+'</s>'+brl(ps.tot)+' 🔥':brl(ps.cheio))+'</b></div>':'')+'</div>'+
         '<form id="fAg"><div class="g2"><label class="f full">Seu nome<input name="nome" required autocomplete="name" value="'+esc(eu.nome||"")+'"></label>'+
         '<label class="f full">WhatsApp com DDD<input name="tel" required inputmode="tel" autocomplete="tel" value="'+esc(eu.tel||"")+'" placeholder="(19) 99999-9999"></label>'+
         '<label class="f full">E-mail (opcional, para receber a confirmação)<input name="email" type="email" autocomplete="email" value="'+esc(eu.email||"")+'"></label>'+
@@ -550,28 +557,42 @@ function rCli(){
   var b;
   $("#cMeus").onclick=function(e){e.preventDefault();C.meus=!C.meus;C.feito=null;rCli()};
   if(b=$("#cVolta"))b.onclick=function(){C.passo=(C.passo===3&&profsAtivos().length<2)?1:C.passo-1;rCli()};
-  $$("#cCard [data-s]").forEach(function(x){x.onclick=function(){C.sid=x.dataset.s;var ps=profsAtivos();C.pid=ps.length>1?null:(ps[0]||{}).id;C.passo=ps.length>1?2:3;C.dia=null;rCli()}});
+  $$("#cCard [data-s]").forEach(function(x){x.onclick=function(){var id=x.dataset.s,i=C.sids.indexOf(id);if(i>=0)C.sids.splice(i,1);else C.sids.push(id);var y=window.scrollY;rCli();window.scrollTo(0,y)}});
+  if(b=$("#cSeg"))b.onclick=function(){var ps=profsAtivos();C.pid=ps.length>1?null:(ps[0]||{}).id;C.passo=ps.length>1?2:3;C.dia=null;rCli();var c=$("#cCard");if(c)c.scrollIntoView({block:"start"})};
   $$("#cCard [data-p]").forEach(function(x){x.onclick=function(){C.pid=x.dataset.p||null;C.passo=3;C.dia=null;rCli()}});
   $$("#cCard [data-d]").forEach(function(x){x.onclick=function(){C.dia=+x.dataset.d;rCli()}});
   $$("#cCard .hora").forEach(function(x){x.onclick=function(){C.t=+x.dataset.t;C.passo=4;rCli()}});
   if(b=$("#fAg"))b.onsubmit=function(e){e.preventDefault();var f=this,bt=$("#cConf");bt.disabled=true;bt.textContent="Reservando…";
-    var dados={nome:f.nome.value.trim(),tel:f.tel.value.trim(),email:f.email.value.trim(),pet:f.pet?f.pet.value.trim():"",obs:f.obs.value.trim(),servico:C.sid,prof:C.pid||"",ini:C.t};
-    ls("ag-eu",{nome:dados.nome,tel:dados.tel,email:dados.email,pet:dados.pet});
-    api("agendar",{dados:dados,base:base()}).then(function(j){
-      if(j.ocupado){toast(j.erro);C.passo=3;C.atualizar(true);return}
-      C.guardar({id:j.agendamento.id,chave:j.chave});C.feito=j.agendamento;C.passo=1;C.sid=null;C.pid=null;C.dia=null;C.t=null;rCli();C.atualizar(false);
-    }).catch(function(e){bt.disabled=false;bt.textContent="Confirmar agendamento";alert(e.message)});
+    var base0={nome:f.nome.value.trim(),tel:f.tel.value.trim(),email:f.email.value.trim(),pet:f.pet?f.pet.value.trim():"",obs:f.obs.value.trim()};
+    ls("ag-eu",{nome:base0.nome,tel:base0.tel,email:base0.email,pet:base0.pet});
+    var fila=C.sids.slice(),feitos=[],t=C.t,pid=C.pid||"";
+    function prox(){
+      if(!fila.length){C.feito=feitos;C.passo=1;C.sids=[];C.pid=null;C.dia=null;C.t=null;rCli();C.atualizar(false);return}
+      var sid=fila.shift(),d=Object.assign({},base0,{servico:sid,prof:pid,ini:t});if(feitos.length)d.obs="";
+      api("agendar",{dados:d,base:base()}).then(function(j){
+        if(j.ocupado){if(feitos.length){toast("Não deu para encaixar todos os serviços seguidos. Os que foram reservados estão abaixo.");fila=[];prox();return}toast(j.erro);C.passo=3;C.atualizar(true);return}
+        C.guardar({id:j.agendamento.id,chave:j.chave});feitos.push(j.agendamento);pid=String(j.agendamento.prof);t=j.agendamento.fim;prox();
+      }).catch(function(e){if(feitos.length){alert(e.message);fila=[];prox();return}bt.disabled=false;bt.textContent="Confirmar agendamento";alert(e.message)});
+    }
+    prox();
   };
   if(b=$("#cNovo"))b.onclick=function(){C.feito=null;rCli()};
   if(C.meus)carregarMeus();
 }
+function selServ(){return C.sids.map(serv)}
+function durSel(){return selServ().reduce(function(m,x){return m+x.min},0)}
+function nomesSel(){return selServ().map(function(x){return x.nome}).join(" + ")}
+function precoSel(t){var tot=0,cheio=0,com=false,m=0;selServ().forEach(function(x,i){var pr=promoDe(C.sids[i],t+m*6e4);cheio+=Number(x.preco||0);tot+=pr?precoDesc(x.preco,pr.desconto):Number(x.preco||0);if(pr)com=true;m+=x.min});return {tot:Math.round(tot*100)/100,cheio:cheio,promo:com}}
 function waNeg(){var t=String(DB.negocio.tel||"").replace(/\D/g,"");if(t.length<10)return "";if(t.length<=11)t="55"+t;return "https://wa.me/"+t}
 function gcal(a){var f=function(t){var d=new Date(t);return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(d.getHours())+pad(d.getMinutes())+"00"};
   return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(a.servico_nome+" · "+DB.negocio.nome)+"&dates="+f(a.ini)+"/"+f(a.fim)+"&details="+encodeURIComponent("Com "+a.prof_nome)+"&location="+encodeURIComponent(DB.negocio.end||"")}
-function feitoHtml(a){
-  return '<div class="feito"><div class="ic">✅</div><h2>Horário reservado!</h2><p class="sub">'+esc(DB.negocio.nome)+' vai confirmar. Acompanhe em <b>Meus horários</b>.</p></div><div class="faixa-teste" style="margin:0 0 12px;text-align:left">💡 <b>Precisa cancelar ou mudar o dia?</b> É só abrir este mesmo link e tocar em <b>📅 Meus horários</b>, lá em cima. Por ali você cancela, manda recado e, para mudar o dia, cancela e escolhe outro horário. Não precisa baixar nada.</div><div class="resumo"><div><span>Serviço</span><b>'+esc(a.servico_nome)+'</b></div><div><span>Quando</span><b>'+dataLonga(a.ini)+' · '+hm(a.ini)+'</b></div><div><span>Com</span><b>'+esc(a.prof_nome)+'</b></div>'+(a.pet?'<div><span>Pet</span><b>'+esc(a.pet)+'</b></div>':'')+(DB.negocio.end?'<div><span>Endereço</span><b>'+esc(DB.negocio.end)+'</b></div>':'')+'</div>'+
-  (waNeg()?'<a class="btn wa larg" style="margin:4px 0 6px;padding:13px" target="_blank" rel="noopener" href="'+waNeg()+'?text='+encodeURIComponent("Olá! Acabei de agendar pelo link.\n\n*"+a.servico_nome+"*\n"+dataLonga(a.ini)+" às "+hm(a.ini)+"\nCom: "+a.prof_nome+"\nNome: "+a.cli+(a.pet?"\nPet: "+a.pet:"")+(a.obs?"\nRecado: "+a.obs:"")+"\n\nAguardo a confirmação!")+'">💬 Avisar '+esc(DB.negocio.nome)+' no WhatsApp</a><p class="sub" style="text-align:center;margin:0 0 8px">Toque para enviar o aviso e garantir a confirmação mais rápido.</p>':'')+
-  '<div class="acoes"><a class="btn sec" href="'+gcal(a)+'" target="_blank" rel="noopener">📅 Salvar na minha agenda</a><button class="btn sol" id="cNovo">Agendar outro</button></div>';
+function feitoHtml(L){
+  if(!Array.isArray(L))L=[L];var a=L[0],z=L[L.length-1],v=L.reduce(function(m,x){return m+Number(x.preco||0)},0),
+    nomes=L.map(function(x){return x.servico_nome}).join(" + "),
+    msg="Olá! Acabei de agendar pelo link.\n\n"+L.map(function(x){return "*"+x.servico_nome+"*"+(L.length>1?" ("+hm(x.ini)+")":"")}).join("\n")+"\n"+dataLonga(a.ini)+" às "+hm(a.ini)+"\nCom: "+a.prof_nome+"\nNome: "+a.cli+(a.pet?"\nPet: "+a.pet:"")+(a.obs?"\nRecado: "+a.obs:"")+"\n\nAguardo a confirmação!";
+  return '<div class="feito"><div class="ic">✅</div><h2>'+(L.length>1?'Horários reservados!':'Horário reservado!')+'</h2><p class="sub">'+esc(DB.negocio.nome)+' vai confirmar. Acompanhe em <b>Meus horários</b>.</p></div><div class="faixa-teste" style="margin:0 0 12px;text-align:left">💡 <b>Precisa cancelar ou mudar o dia?</b> É só abrir este mesmo link e tocar em <b>📅 Meus horários</b>, lá em cima. Por ali você cancela, manda recado e, para mudar o dia, cancela e escolhe outro horário. Não precisa baixar nada.</div><div class="resumo"><div><span>'+(L.length>1?'Serviços':'Serviço')+'</span><b>'+L.map(function(x){return esc(x.servico_nome)+(L.length>1?' <small style="font-weight:600;color:var(--mute)">('+hm(x.ini)+')</small>':'')}).join('<br>')+'</b></div><div><span>Quando</span><b>'+dataLonga(a.ini)+' · '+hm(a.ini)+'</b></div><div><span>Com</span><b>'+esc(a.prof_nome)+'</b></div>'+(L.length>1?'<div><span>Duração</span><b>'+durTxt(Math.round((z.fim-a.ini)/6e4))+'</b></div>'+(v?'<div><span>Valor total</span><b>'+brl(v)+'</b></div>':''):'')+(a.pet?'<div><span>Pet</span><b>'+esc(a.pet)+'</b></div>':'')+(DB.negocio.end?'<div><span>Endereço</span><b>'+esc(DB.negocio.end)+'</b></div>':'')+'</div>'+
+  (waNeg()?'<a class="btn wa larg" style="margin:4px 0 6px;padding:13px" target="_blank" rel="noopener" href="'+waNeg()+'?text='+encodeURIComponent(msg)+'">💬 Avisar '+esc(DB.negocio.nome)+' no WhatsApp</a><p class="sub" style="text-align:center;margin:0 0 8px">Toque para enviar o aviso e garantir a confirmação mais rápido.</p>':'')+
+  '<div class="acoes"><a class="btn sec" href="'+gcal({servico_nome:nomes,ini:a.ini,fim:z.fim,prof_nome:a.prof_nome})+'" target="_blank" rel="noopener">📅 Salvar na minha agenda</a><button class="btn sol" id="cNovo">Agendar outro</button></div>';
 }
 function carregarMeus(){
   var l=C.lista();

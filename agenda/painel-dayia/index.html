@@ -20,6 +20,15 @@ main{max-width:860px;margin:0 auto;padding:16px}
 h1{font-size:26px;margin:6px 0 4px}h2{font-size:20px;margin:0}
 .sub{color:#5B6370}
 .card{background:#fff;border:1px solid #E6E0D4;border-radius:16px;padding:16px}
+.prox{background:#fff;border:1px solid #E6E0D4;border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.prox h3{margin:0 0 8px;font-size:20px}
+.prox .it{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #EFE9DD}
+.prox .it:first-of-type{border-top:0}
+.prox .dt{min-width:58px;text-align:center;background:#F6F0E4;border-radius:10px;padding:6px 4px;font-weight:800;font-size:17px;line-height:1.1}
+.prox .dt small{display:block;font-size:12px;font-weight:700;color:#5B6370}
+.prox .in{flex:1;min-width:0}.prox .in b{display:block;font-size:17px}.prox .in span{font-size:15px;color:#3E4652}
+.prox .in span.atr{color:#B3261E;font-weight:700}
+.prox .wa2{flex:none;background:#1FA855;color:#fff;border-radius:12px;padding:10px 12px;font-weight:800;text-decoration:none;font-size:15px;white-space:nowrap}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
 .kp div{background:#fff;border:1px solid #E6E0D4;border-top:4px solid #C9A55C;border-radius:14px;padding:12px 14px}
 .kp b{display:block;font-size:26px}.kp span{color:#5B6370;font-size:15px}
@@ -98,6 +107,16 @@ function carregar(){
 function arqL(){try{return JSON.parse(ls("dayia-arq")||"[]")}catch(e){return []}}
 function arqS(l){ls("dayia-arq",JSON.stringify(l))}
 function arq(n){return arqL().indexOf(n)>=0}
+function msgVenc(x,f){var p=(x.dono||"").split(" ")[0]||"tudo bem";p=p.charAt(0).toUpperCase()+p.slice(1).toLowerCase();
+  if(x.situacao==="teste")return "Olá, "+p+"! Tudo bem? Aqui é a Day, da DayIA. O seu teste grátis da Agenda Fácil "+(f<0?"terminou":f===0?"termina hoje":"termina em "+data(x.teste_ate))+". Se a agenda estiver ajudando no seu dia a dia, é só me avisar que eu te passo como continuar. Obrigada!";
+  return "Olá, "+p+"! Tudo bem? Aqui é a Day, da DayIA. Passando para lembrar da mensalidade da Agenda Fácil, com vencimento em "+data(x.pago_ate)+(x.valor?", no valor de "+brl(x.valor):"")+". Assim que fizer o Pix, me manda o comprovante por aqui. Obrigada!"}
+function proxHtml(L){
+  var it=L.map(function(x){var t=x.situacao==="ativo"?x.pago_ate:x.situacao==="teste"?x.teste_ate:0;if(!t)return null;var f=Math.round((t-hoje0())/DIA);if(f>30||f<-30)return null;return {x:x,t:t,f:f}}).filter(Boolean).sort(function(a,b){return a.t-b.t});
+  if(!it.length)return "";
+  return '<div class="prox"><h3>📅 Próximos vencimentos</h3>'+it.map(function(o){var x=o.x,d=new Date(o.t),w=String(x.whatsapp||"").replace(/\D/g,"");if(w&&w.length<=11)w="55"+w;
+    var tipo=x.situacao==="teste"?"Teste grátis termina":"Mensalidade vence",q=o.f<0?'<span class="atr">'+(x.situacao==="teste"?"Terminou":"Atrasada")+' há '+(-o.f)+' dia'+(-o.f>1?'s':'')+'</span>':'<span>'+tipo+' '+(o.f===0?'hoje':o.f===1?'amanhã':'em '+o.f+' dias')+'</span>';
+    return '<div class="it"><div class="dt">'+("0"+d.getDate()).slice(-2)+'<small>'+d.toLocaleDateString("pt-BR",{month:"short"}).replace(".","")+'</small></div><div class="in"><b>'+esc(x.nome)+'</b>'+q+'</div>'+(w?'<a class="wa2" target="_blank" rel="noopener" href="https://wa.me/'+w+'?text='+encodeURIComponent(msgVenc(x,o.f))+'">💬 Avisar</a>':'')+'</div>'}).join("")+'</div>';
+}
 function tela(){
   if(F.f==="arquivadas"){telaArq();return}
   DB.negocios.forEach(function(x){x.e=estado(x)});var L=DB.negocios.filter(function(x){return !arq(x.n)}),nArq=DB.negocios.length-L.length;
@@ -109,7 +128,7 @@ function tela(){
   $("#app").innerHTML='<h1>Suas clientes</h1><p class="sub">Agenda Fácil by DayIA</p>'+
    '<div class="kp"><div><b>'+pag.length+'</b><span>pagantes</span></div><div><b>'+brl(mes)+'</b><span>entra por mês</span></div><div><b>'+venc+'</b><span>vencendo em 7 dias</span></div><div><b>'+atr+'</b><span>atrasadas ou pausadas</span></div></div>'+
    (sem?'<div class="card" style="border-color:#E8A93B;background:#FFF8E6;margin-bottom:12px">⚠️ <b>'+sem+' cliente'+(sem>1?'s pagantes estão':' pagante está')+' sem data de vencimento.</b> Toque em <b>Registrar pagamento</b> para começar a controlar.</div>':'')+
-   '<input class="busca" id="q" type="search" placeholder="Buscar por nome, responsável ou link" value="'+esc(F.q)+'">'+
+   proxHtml(L)+'<input class="busca" id="q" type="search" placeholder="Buscar por nome, responsável ou link" value="'+esc(F.q)+'">'+
    '<div class="chips">'+chips.map(function(c){return '<button class="chip" data-f="'+c[0]+'" aria-pressed="'+(F.f===c[0])+'">'+c[1]+'</button>'}).join("")+'</div><div class="lista" id="lista"></div>'+(nArq?'<button class="btn sec" id="vArq" style="width:100%;margin-top:18px;padding:16px">🗂️ Arquivadas ('+nArq+')</button>':'');
   $("#q").oninput=function(){F.q=this.value;lista()};
   if($("#vArq"))$("#vArq").onclick=function(){F.f="arquivadas";tela();scrollTo(0,0)};

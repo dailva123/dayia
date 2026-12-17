@@ -95,13 +95,16 @@ function carregar(){
   $("#app").innerHTML='<p class="vazio">Carregando as clientes…</p>';
   api("adminLista").then(function(j){DB=j;tela()}).catch(function(e){if(e.message!=="sessao")$("#app").innerHTML='<div class="card"><p class="msg erro">'+esc(e.message)+'</p><button class="btn" onclick="carregar()">Tentar de novo</button></div>'});
 }
+function arqL(){try{return JSON.parse(ls("dayia-arq")||"[]")}catch(e){return []}}
+function arqS(l){ls("dayia-arq",JSON.stringify(l))}
+function arq(n){return arqL().indexOf(n)>=0}
 function tela(){
-  var L=DB.negocios.map(function(x){x.e=estado(x);return x});
+  DB.negocios.forEach(function(x){x.e=estado(x)});var L=DB.negocios.filter(function(x){return !arq(x.n)}),nArq=DB.negocios.length-L.length;
   var pag=L.filter(function(x){return x.situacao==="ativo"});
   var mes=pag.reduce(function(s,x){return s+(x.valor||0)},0);
   var venc=L.filter(function(x){return x.e.k==="vencendo"}).length,atr=L.filter(function(x){return x.e.k==="atrasada"}).length,tst=L.filter(function(x){return x.e.k==="teste"}).length,sem=L.filter(function(x){return x.e.k==="semdata"}).length;
   var chips=[["todas","Todas ("+L.length+")"],["vencendo","Vencendo ("+venc+")"],["atrasada","Atrasadas ("+atr+")"],["pagantes","Pagantes ("+pag.length+")"],["teste","Em teste ("+tst+")"],["cortesia","Cortesia"],["suspensa","Suspensas"]];
-  if(sem)chips.splice(1,0,["semdata","Sem vencimento ("+sem+")"]);
+  if(sem)chips.splice(1,0,["semdata","Sem vencimento ("+sem+")"]);if(nArq)chips.push(["arquivadas","Arquivadas ("+nArq+")"]);
   $("#app").innerHTML='<h1>Suas clientes</h1><p class="sub">Agenda Fácil by DayIA</p>'+
    '<div class="kp"><div><b>'+pag.length+'</b><span>pagantes</span></div><div><b>'+brl(mes)+'</b><span>entra por mês</span></div><div><b>'+venc+'</b><span>vencendo em 7 dias</span></div><div><b>'+atr+'</b><span>atrasadas ou pausadas</span></div></div>'+
    (sem?'<div class="card" style="border-color:#E8A93B;background:#FFF8E6;margin-bottom:12px">⚠️ <b>'+sem+' cliente'+(sem>1?'s pagantes estão':' pagante está')+' sem data de vencimento.</b> Toque em <b>Registrar pagamento</b> para começar a controlar.</div>':'')+
@@ -115,15 +118,20 @@ function lista(){
   var q=F.q.trim().toLowerCase();
   var ordem={atrasada:0,vencendo:1,semdata:2,teste:3,emdia:4,cortesia:5,suspensa:6,outro:7};
   var L=DB.negocios.filter(function(x){
+    if(F.f==="arquivadas")return arq(x.n);if(arq(x.n))return false;
     if(q&&(x.nome+" "+x.dono+" "+x.n).toLowerCase().indexOf(q)<0)return false;
     if(F.f==="todas")return true;if(F.f==="pagantes")return x.situacao==="ativo";return x.e.k===F.f}).sort(function(a,b){return (ordem[a.e.k]-ordem[b.e.k])||(a.pago_ate||a.teste_ate||9e15)-(b.pago_ate||b.teste_ate||9e15)});
   $("#lista").innerHTML=L.length?L.map(function(x){
     var w=String(x.whatsapp||"").replace(/\D/g,"");if(w&&w.length<=11)w="55"+w;
     return '<div class="card neg"><div class="topo"><h2>'+esc(x.nome)+'</h2><span class="tag '+x.e.cls+'">'+esc(x.e.txt)+'</span></div>'+
-     '<div class="linhas"><div>Responsável: <b>'+esc(x.dono||"—")+'</b></div><div>'+(x.situacao==="teste"?'Teste até: <b>'+(data(x.teste_ate)||"—")+'</b>':'Vencimento: <b>'+(data(x.pago_ate)||"—")+'</b>')+'</div><div>Mensalidade: <b>'+(x.valor?brl(x.valor):"—")+'</b></div><div>Agendamentos: <b>'+x.agendamentos+'</b></div></div>'+
-     '<div class="acoes"><button class="btn ouro" data-pg="'+esc(x.n)+'">💰 Registrar pagamento</button>'+(w?'<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+w+'?text='+encodeURIComponent(cobranca(x))+'">💬 WhatsApp</a>':'')+'<button class="btn sec" data-sit="'+esc(x.n)+'">Mudar situação</button><a class="btn sec" target="_blank" rel="noopener" href="../app/?n='+encodeURIComponent(x.n)+'">Ver agenda</a></div></div>'}).join(""):'<p class="vazio">Nenhuma cliente aqui.</p>';
+     '<div class="linhas"><div>Responsável: <b>'+esc(x.dono||"—")+'</b></div><div>'+(x.situacao==="teste"?'Teste até: <b>'+(data(x.teste_ate)||"—")+'</b>':'Vencimento: <b>'+(data(x.pago_ate)||"—")+'</b>')+'</div><div>Mensalidade: <b>'+(x.valor?brl(x.valor):"—")+'</b></div><div>Agendamentos: <b>'+x.agendamentos+'</b></div><div>Link: <b>'+esc(x.n)+'</b></div></div>'+
+     '<div class="acoes"><button class="btn ouro" data-pg="'+esc(x.n)+'">💰 Registrar pagamento</button>'+(w?'<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+w+'?text='+encodeURIComponent(cobranca(x))+'">💬 WhatsApp</a>':'')+'<button class="btn sec" data-sit="'+esc(x.n)+'">Mudar situação</button><a class="btn sec" target="_blank" rel="noopener" href="../app/?n='+encodeURIComponent(x.n)+'">Ver agenda</a><button class="btn sec" data-arq="'+esc(x.n)+'">'+(arq(x.n)?'↩️ Desarquivar':'🗂️ Arquivar')+'</button></div></div>'}).join(""):'<p class="vazio">Nenhuma cliente aqui.</p>';
   $$("[data-pg]").forEach(function(b){b.onclick=function(){pagar(achar(b.dataset.pg))}});
   $$("[data-sit]").forEach(function(b){b.onclick=function(){situacao(achar(b.dataset.sit))}});
+  $$("[data-arq]").forEach(function(b){b.onclick=function(){var x=achar(b.dataset.arq),l=arqL();
+    if(arq(x.n)){arqS(l.filter(function(k){return k!==x.n}));tela();return}
+    var m=modal('<h2>Arquivar esta agenda?</h2><p class="sub"><b>'+esc(x.nome)+'</b><br>Link: '+esc(x.n)+'<br>'+x.agendamentos+' agendamentos</p><p>Ela só some da sua lista. Nada é apagado e você pode desarquivar quando quiser, em <b>Arquivadas</b>.</p><div class="acoes" style="margin-top:14px"><button class="btn" id="conf" style="flex:1">Arquivar</button><button class="btn sec" id="canc">Cancelar</button></div>');
+    $("#canc",m).onclick=function(){m.remove()};$("#conf",m).onclick=function(){l.push(x.n);arqS(l);m.remove();tela()}}});
 }
 function iso(t){var d=new Date(t);return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function semBase(x){return !(x.pago_ate&&x.pago_ate>=hoje0()-(DB.carencia||5)*DIA)}

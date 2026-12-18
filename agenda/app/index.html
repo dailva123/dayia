@@ -735,6 +735,7 @@ function nAgenda(){
   var profsV=DB.profs.filter(function(p){return p.ativo||doDia.some(function(a){return a.prof===p.id})});
   var h='<div class="barraDia"><button class="btn sec min" id="dAnt" aria-label="Dia anterior">‹</button><button class="btn sec min" id="dHoje">Hoje</button><button class="btn sec min" id="dProx" aria-label="Próximo dia">›</button><input type="date" id="dPick" value="'+isoDia(d)+'" style="border:1.5px solid var(--line);border-radius:10px;padding:5px 8px"><h3>'+dataLonga(d)+'</h3>'+
     '<span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap"><button class="btn '+(N.vis==="grade"?"pri":"sec")+' min" id="vGrade">Grade</button><button class="btn '+(N.vis==="lista"?"pri":"sec")+' min" id="vLista">Lista</button><button class="btn sol min" id="dNovo">+ Agendar</button><button class="btn sec min" id="dEsc">✕ Escolher horários do dia</button><button class="btn sec min" id="dBloq">Bloquear horário</button></span></div>';
+  var blT=DB.bloq.filter(function(k){return k.fim>d&&k.ini<d+864e5});if(blT.length>1){var blD=blT;h+=(blD.length>1?'<div style="margin:0 0 10px"><button class="btn sec min" id="bLibTodos">🔓 Liberar todos deste dia ('+blD.length+')</button></div>':'')}
   if(!aberto&&!doDia.length)h+='<div class="card vazio">Fechado neste dia.</div>';
   else if(N.vis==="lista"){
     var blD=DB.bloq.filter(function(k){return k.fim>d&&k.ini<d+864e5});
@@ -766,6 +767,7 @@ function nAgenda(){
   $$("#negCorpo [data-a]").forEach(function(b){b.onclick=function(){detalhe(+b.dataset.a)}});
   $$("#negCorpo .livre").forEach(function(b){b.onclick=function(){formAg(null,+b.dataset.t,b.dataset.p)}});
   $$("#negCorpo [data-bloq]").forEach(function(b){b.onclick=function(){if(confirm("Liberar este horário bloqueado?"))P.acao("desbloquear",{id:b.dataset.bloq},"Horário liberado")}});
+  var lt=$("#bLibTodos");if(lt)lt.onclick=function(){var d=N.dia,L=DB.bloq.filter(function(k){return k.fim>d&&k.ini<d+864e5});if(!confirm("Liberar todos os "+L.length+" bloqueios deste dia?"))return;lt.disabled=true;lt.textContent="Salvando…";var i=0;(function prox(){if(i>=L.length){toast("Dia liberado");P.v=0;parar();P.puxar();return}api("acao",{token:P.tk,tipo:"desbloquear",id:L[i++].id}).then(prox).catch(function(e){lt.disabled=false;lt.textContent="🔓 Liberar todos deste dia";if(!P.erro(e))alert(e.message)})})()};
   var g=$(".grade");if(g&&N.rolar!==d){N.rolar=d;var ag2=(Date.now()-d)/6e4;g.scrollTop=Math.max(0,((ag2>ini&&ag2<fim?ag2:ini)-ini)*PX-80)}
 }
 function nRecados(){
@@ -818,10 +820,11 @@ function formEscolher(dia0x){
   var m=modal('<h2>Escolher horários do dia</h2><p class="sub">Deixe dourados só os horários em que a cliente pode <b>começar</b>. Toque no <b>✕</b> para tirar os outros. Dica: toque em <b>Tirar todos</b> e depois nos horários que quer abrir.</p><div id="escC"></div><div class="acoes"><button class="btn pri" id="escOk">Salvar</button><button type="button" class="btn sec" id="escX">Cancelar</button></div>');
   function blocos(){var H=hDia(DB.horario,new Date(E.dia).getDay()),a=hm2min(H.ini),b=hm2min(H.fim),out=[],st=30;
     for(var x=a;x+st<=b;x+=st){if(H.almoco&&H.almoco[0]&&H.almoco[1]&&x<hm2min(H.almoco[1])&&x+st>hm2min(H.almoco[0]))continue;
-      var i=E.dia+x*6e4,f=i+st*6e4,ja=DB.bloq.some(function(k){return !ehSO(k)&&!(k.motivo==="Fechado neste dia"&&k.prof===E.prof&&dia0(k.ini)===E.dia)&&(E.prof==="todos"||k.prof===E.prof||k.prof==="todos")&&i<k.fim&&f>k.ini});
+      var i=E.dia+x*6e4,f=i+st*6e4,ja=DB.bloq.some(function(k){return !ehSO(k)&&!eDoDia(k)&&(E.prof==="todos"||k.prof===E.prof||k.prof==="todos")&&i<k.fim&&f>k.ini});
       out.push({m:x,ini:i,fim:f,ja:ja})}return out}
+  function eDoDia(k){return !ehSO(k)&&(k.prof===E.prof||profsAtivos().length<=1)&&k.ini>=E.dia&&k.fim<=E.dia+864e5+36e5}
   function achaSO(){return DB.bloq.filter(function(k){return ehSO(k)&&k.prof===E.prof&&dia0(k.ini)===E.dia})[0]}
-  function velhos(){return DB.bloq.filter(function(k){return k.motivo==="Fechado neste dia"&&k.prof===E.prof&&dia0(k.ini)===E.dia})}
+  function velhos(){return DB.bloq.filter(function(k){return eDoDia(k)})}
   function carrega(){E.fora={};velhos().forEach(function(k){blocos().forEach(function(o){if(o.ini<k.fim&&o.fim>k.ini)E.fora[o.ini]=1})});var so=achaSO();if(so){var L=soLista(so);blocos().forEach(function(o){if(!o.ja&&L.indexOf(o.m)<0)E.fora[o.ini]=1})}}
   function desenha(){var hoje=dia0(Date.now()),h='';
     if(profsAtivos().length>1)h+='<label class="f full" style="margin-bottom:8px">Quem<select id="escP">'+profsAtivos().map(function(p){return '<option value="'+p.id+'"'+(p.id===E.prof?' selected':'')+'>'+esc(p.nome)+'</option>'}).join("")+'</select></label>';

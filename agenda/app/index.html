@@ -845,7 +845,7 @@ function formEscolher(dia0x){
     var wd=new Date(E.dia).getDay();
     if(DB.horario.dias.indexOf(wd)<0){h+='<p class="vazio">Neste dia a agenda já fica fechada.</p>'}
     else{var B=blocos();h+='<p style="font-weight:800;margin:4px 0 0">'+dataLonga(E.dia)+'</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn sec min" id="escTodos">Abrir todos</button><button type="button" class="btn sec min" id="escNenhum">Tirar todos</button></div><div class="esc-h">'+
-      B.map(function(o){var fora=o.ja||E.fora[o.ini];return '<button type="button" data-i="'+o.ini+'" class="'+(fora?'fora':'')+(o.ja?' ja':'')+'"'+(o.ja?' title="Já bloqueado"':'')+'><span>'+min2hm(o.m)+'</span><i>'+(o.ja?'🔒':fora?'↺':'✕')+'</i></button>'}).join("")+'</div><p class="sub" style="margin:0">Cada horário vale 30 minutos. 🔒 = já estava bloqueado.</p>'}
+      B.map(function(o){var fora=o.ja||E.fora[o.ini];return '<button type="button" data-i="'+o.ini+'" class="'+(fora?'fora':'')+(o.ja?' ja':'')+'"'+(o.ja?' title="Já bloqueado"':'')+'><span>'+min2hm(o.m)+'</span><i>'+(o.ja?'🔒':fora?'↺':'✕')+'</i></button>'}).join("")+'</div><p class="sub" style="margin:0">Cada horário dourado é a hora em que a cliente pode <b>começar</b>. Quanto tempo ela fica depende do serviço (ex.: 2h30). 🔒 = já estava bloqueado.</p>'}
     $("#escC",m).innerHTML=h;
     $$("#escC [data-d]",m).forEach(function(b){b.onclick=function(){E.dia=+b.dataset.d;carrega();desenha();var o=$("#escC .esc-dias .on",m);if(o)o.scrollIntoView({inline:"center",block:"nearest"})}});
     $$("#escC [data-i]",m).forEach(function(b){if(b.classList.contains("ja"))return;b.onclick=function(){var k=b.dataset.i;if(E.fora[k])delete E.fora[k];else E.fora[k]=1;desenha()}});

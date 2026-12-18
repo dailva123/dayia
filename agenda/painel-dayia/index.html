@@ -104,9 +104,9 @@ function carregar(){
   $("#app").innerHTML='<p class="vazio">Carregando as clientes…</p>';
   api("adminLista").then(function(j){DB=j;tela()}).catch(function(e){if(e.message!=="sessao")$("#app").innerHTML='<div class="card"><p class="msg erro">'+esc(e.message)+'</p><button class="btn" onclick="carregar()">Tentar de novo</button></div>'});
 }
-function arqL(){try{return JSON.parse(ls("dayia-arq")||"[]")}catch(e){return []}}
-function arqS(l){ls("dayia-arq",JSON.stringify(l))}
-function arq(n){return arqL().indexOf(n)>=0}
+function arqL(){var v;try{v=JSON.parse(ls("dayia-arq2")||"[]")}catch(e){v=[]}if(typeof v==="string"){try{v=JSON.parse(v)}catch(e){v=[]}}return Array.isArray(v)?v.filter(function(k){return typeof k==="string"&&k}):[]}
+function arqS(l){var u=[];(l||[]).forEach(function(k){if(typeof k==="string"&&k&&u.indexOf(k)<0)u.push(k)});ls("dayia-arq2",JSON.stringify(u))}
+function arq(n){n=String(n||"");if(!n)return false;var L=arqL();for(var i=0;i<L.length;i++)if(L[i]===n)return true;return false}
 function msgVenc(x,f){var p=(x.dono||"").split(" ")[0]||"tudo bem";p=p.charAt(0).toUpperCase()+p.slice(1).toLowerCase();
   if(x.situacao==="teste")return "Olá, "+p+"! Tudo bem? Aqui é a Day, da DayIA. O seu teste grátis da Agenda Fácil "+(f<0?"terminou":f===0?"termina hoje":"termina em "+data(x.teste_ate))+". Se a agenda estiver ajudando no seu dia a dia, é só me avisar que eu te passo como continuar. Obrigada!";
   return "Olá, "+p+"! Tudo bem? Aqui é a Day, da DayIA. Passando para lembrar da mensalidade da Agenda Fácil, com vencimento em "+data(x.pago_ate)+(x.valor?", no valor de "+brl(x.valor):"")+". Assim que fizer o Pix, me manda o comprovante por aqui. Obrigada!"}

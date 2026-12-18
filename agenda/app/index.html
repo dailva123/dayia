@@ -242,7 +242,7 @@ main{max-width:1280px;margin:0 auto;padding:16px}
 .nv{display:flex;gap:24px}.nv b{display:block;font-size:30px;line-height:1.1}.nv span{color:var(--mute);font-size:15.5px}
 .barra2{height:10px;border-radius:9px;background:#1F8A5B;overflow:hidden;margin-top:10px}.barra2 i{display:block;height:100%;background:#F2C230}
 .rot2{font-size:14px;font-weight:800;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 6px}
-</style>
+.salvaFixo{position:sticky;bottom:10px;z-index:20;margin-top:14px}.salvaFixo .btn{width:100%;font-size:18px;box-shadow:0 6px 20px rgba(0,0,0,.22)}.salvaFixo .aguarde-in{background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 4px 14px rgba(0,0,0,.12)}</style>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style id="tema-dayia">/* tema DayIA: marfim e dourado */
 :root{--navy:#141414;--navy2:#2A2A2A;--sky:#D8B45E;--sun:#B8892A;--bg:#EFE6D6;--ink:#141414;--ink2:#2E333A;--mute:#4E4A44;--line:#D8CBB3;--blue:#8C6A1F;--bluebg:#F4EAD4}
@@ -950,7 +950,7 @@ function nConfig(){
       '<details id="espBox" style="margin-top:12px"'+(Object.keys(H.esp||{}).length?' open':'')+'><summary style="cursor:pointer;font-weight:800">🕐 Algum dia com horário diferente?</summary><p class="sub" style="margin:6px 0">Ex.: domingo só até as 13h. Preencha só o dia que muda. Deixe em branco para usar o horário normal. Nesses dias não tem intervalo.</p>'+
       DSEM.map(function(d,i){var e=(H.esp||{})[i]||["",""];return '<div style="display:grid;grid-template-columns:44px 1fr 1fr;gap:8px;align-items:center;margin-bottom:6px"><b>'+d+'</b><input type="time" data-ei="'+i+'" value="'+e[0]+'" aria-label="'+d+' abre"><input type="time" data-ef="'+i+'" value="'+e[1]+'" aria-label="'+d+' fecha"></div>'}).join("")+'</details><div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><b style="font-size:17px">📅 Mudar só um dia</b><p class="sub" style="margin:4px 0 10px">Para abrir ou tirar horários de uma data só, sem mudar as outras semanas.</p><button type="button" class="btn sec" onclick="formEscolher()">✕ Escolher horários do dia</button></div></div>'+
       '<div class="card"><h3>Seu negócio</h3><div class="g2"><label class="f full">Nome<input id="nNome" value="'+esc(N2.nome)+'"></label><label class="f full">Endereço<input id="nEnd" value="'+esc(N2.end)+'"></label><label class="f">WhatsApp do negócio (recebe os avisos das clientes)<input id="nTel" inputmode="tel" placeholder="(19) 99999-9999" value="'+esc(N2.tel)+'"></label><label class="f">Instagram<input id="nIg" value="'+esc(N2.insta)+'"></label><label class="f full">E-mail que recebe aviso de agendamento<input id="nMail" type="email" value="'+esc(DB.email_aviso||"")+'"></label><label class="f full">Nova senha do painel (deixe vazio para manter)<input id="nSenha" type="password" autocomplete="new-password"></label></div></div></div>'+
-      '<button class="btn sol" id="cfgOk">Salvar alterações</button>';
+      '<div class="salvaFixo"><button class="btn sol" id="cfgOk">💾 Salvar alterações</button></div>';
     $("#svAdd").onclick=function(){coletar();sv.push({nome:"Novo serviço",min:30,preco:0,ativo:true});desenha()};
     $("#pfAdd").onclick=function(){coletar();pf.push({nome:"Nova pessoa",ativo:true});desenha()};
     $$("[data-del]").forEach(function(b){b.onclick=function(){coletar();if(sv.length>1)sv.splice(+b.dataset.del,1);desenha()}});

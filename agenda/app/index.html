@@ -281,18 +281,7 @@ header.top h1{color:var(--ink)}
 <script>
 /* ===== instalar no celular + avisos (DayIA) ===== */
 var SWR=null;
-function fazManifesto(){
-  try{
-    var pasta=location.origin+location.pathname.replace(/[^\/]*$/,""),ini=location.href;
-    var nome=String(nomeApp()||"").slice(0,45),curto=(nome.length>12?nome.split(" · ")[0].slice(0,12):nome).trim();
-    var m={name:nome,short_name:curto,id:ini,start_url:ini,scope:pasta,display:"standalone",orientation:"portrait",background_color:"#EFE6D6",theme_color:"#EFE6D6",lang:"pt-BR",
-      icons:[{src:pasta+"icon-192.png",sizes:"192x192",type:"image/png",purpose:"any"},{src:pasta+"icon-512.png",sizes:"512x512",type:"image/png",purpose:"any"},{src:pasta+"icon-512.png",sizes:"512x512",type:"image/png",purpose:"maskable"}]};
-    var l=document.querySelector('link[rel="manifest"]');if(!l){l=document.createElement("link");l.rel="manifest";document.head.appendChild(l)}
-    if(l.dataset.u)URL.revokeObjectURL(l.dataset.u);
-    l.href=l.dataset.u=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:"application/manifest+json"}));
-  }catch(e){}
-}
-fazManifesto();window.addEventListener("hashchange",fazManifesto);setTimeout(fazManifesto,4000);setTimeout(fazManifesto,12000);
+(function(){var l=document.querySelector('link[rel="manifest"]');if(!l){l=document.createElement("link");l.rel="manifest";document.head.appendChild(l)}l.href="manifest.webmanifest"})();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").then(function(r){SWR=r}).catch(function(){});
 function notificar(titulo,corpo,tag,aoClicar){
   try{
@@ -378,6 +367,8 @@ if(Q.get("api"))ls("ag-api",Q.get("api"));
 var SID=SID_FIXO||Q.get("s")||ls("ag-s")||"";
 var API=Q.get("api")||(SID_FIXO?"":ls("ag-api"))||(SID?"https://script.google.com/macros/s/"+SID+"/exec":"");
 var NEG=(Q.get("n")||"").toLowerCase().trim();
+if(Q.get("app")==="1"&&!NEG){var _ap=ls("ag-app"),_ul=ls("ag-ult");if(_ap||_ul){location.replace(location.pathname+"?n="+encodeURIComponent(_ap||_ul)+(_ap?"#painel":""))}}
+if(NEG)ls("ag-ult",NEG);
 function linkPara(n){var u=location.origin+location.pathname,q=[];if(!SID_FIXO){if(Q.get("api"))q.push("api="+encodeURIComponent(API));else if(SID)q.push("s="+SID)}if(n)q.push("n="+encodeURIComponent(n));return u+(q.length?"?"+q.join("&"):"")}
 function base(){return linkPara(NEG)}
 function api(acao,dados){
@@ -669,7 +660,7 @@ var P={tk:null,v:0,ids:null,recs:null,
   iniciar:function(){
     $("#rodape").innerHTML='<a href="#">Ver a página das clientes</a>';
     P.tk=ls("ag-tk-"+NEG);if(!P.tk)return P.login();
-    $("#app").innerHTML=carregando("Abrindo o seu painel…");carrDemora();P.v=0;P.ids=null;P.puxar();
+    ls("ag-app",NEG);$("#app").innerHTML=carregando("Abrindo o seu painel…");carrDemora();P.v=0;P.ids=null;P.puxar();
   },
   login:function(msg){
     parar();

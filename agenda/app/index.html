@@ -851,25 +851,26 @@ function formEscolher(dia0x){
     h+='<div class="esc-dias">';for(var i=0;i<21;i++){var d=hoje+i*864e5;d=dia0(d+3*36e5);h+='<button type="button" data-d="'+d+'" class="'+(d===E.dia?'on':'')+'">'+DSEM[new Date(d).getDay()]+'<small>'+dataCurta(d)+'</small></button>'}h+='</div>';
     var wd=new Date(E.dia).getDay();
     if(DB.horario.dias.indexOf(wd)<0){h+='<p class="vazio">Neste dia a agenda já fica fechada.</p>'}
-    else{var B=blocos();h+='<p style="font-weight:800;margin:4px 0 0">'+dataLonga(E.dia)+'</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn sec min" id="escTodos">Abrir todos</button><button type="button" class="btn sec min" id="escNenhum">Tirar todos</button></div><label style="display:flex;gap:10px;align-items:center;margin:12px 0 4px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer"><input type="checkbox" id="escSem" style="width:22px;height:22px"'+(E.sem?' checked':'')+'> 🔁 Repetir em toda '+DSEML[wd]+'</label><div class="esc-h">'+
+    else{var B=blocos();h+='<p style="font-weight:800;margin:4px 0 0">'+dataLonga(E.dia)+'</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn sec min" id="escTodos">Abrir todos</button><button type="button" class="btn sec min" id="escNenhum">Tirar todos</button></div><label style="display:flex;gap:10px;align-items:center;margin:12px 0 4px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer"><input type="checkbox" id="escSem" style="width:22px;height:22px"'+(E.sem?' checked':'')+'> 🔁 Repetir em toda '+DSEML[wd]+'</label><label style="display:flex;gap:10px;align-items:center;margin:0 0 4px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer"><input type="checkbox" id="escTodosD" style="width:22px;height:22px"'+(E.todos?' checked':'')+'> 🔁 Repetir em todos os dias</label><div class="esc-h">'+
       B.map(function(o){var fora=o.ja||E.fora[o.ini];return '<button type="button" data-i="'+o.ini+'" class="'+(fora?'fora':'')+(o.ja?' ja':'')+'"'+(o.ja?' title="Já bloqueado"':'')+'><span>'+min2hm(o.m)+'</span><i>'+(o.ja?'🔒':fora?'↺':'✕')+'</i></button>'}).join("")+'</div><p class="sub" style="margin:0">Cada horário dourado é a hora em que a cliente pode <b>começar</b>. Quanto tempo ela fica depende do serviço (ex.: 2h30). 🔒 = já estava bloqueado.</p>'}
     $("#escC",m).innerHTML=h;
     $$("#escC [data-d]",m).forEach(function(b){b.onclick=function(){E.dia=+b.dataset.d;carrega();desenha();var o=$("#escC .esc-dias .on",m);if(o)o.scrollIntoView({inline:"center",block:"nearest"})}});
     $$("#escC [data-i]",m).forEach(function(b){if(b.classList.contains("ja"))return;b.onclick=function(){var k=b.dataset.i;if(E.fora[k])delete E.fora[k];else E.fora[k]=1;desenha()}});
     var t=$("#escTodos",m);if(t)t.onclick=function(){E.fora={};desenha()};
     var n=$("#escNenhum",m);if(n)n.onclick=function(){blocos().forEach(function(o){if(!o.ja)E.fora[o.ini]=1});desenha()};
-    var cs=$("#escSem",m);if(cs)cs.onchange=function(){E.sem=cs.checked};
+    var cs=$("#escSem",m),ct=$("#escTodosD",m);if(cs)cs.onchange=function(){E.sem=cs.checked;if(cs.checked){E.todos=false;ct.checked=false}};if(ct)ct.onchange=function(){E.todos=ct.checked;if(ct.checked){E.sem=false;cs.checked=false}};
     var sp=$("#escP",m);if(sp)sp.onchange=function(){E.prof=sp.value;carrega();desenha()};
   }
   carrega();desenha();
   $("#escX",m).onclick=function(){fechaModal(m)};
   $("#escOk",m).onclick=function(){
-    if(E.sem){var BB2=blocos(),fic2=BB2.filter(function(o){return !o.ja&&!E.fora[o.ini]}),wd2=new Date(E.dia).getDay();
-      if(!fic2.length){alert("Para fechar toda "+DSEML[wd2]+", desmarque a "+DSEML[wd2]+" em Horário de atendimento.");return}
-      var novo=Object.assign({},DB.horario.so||{});if(fic2.length===BB2.filter(function(o){return !o.ja}).length)delete novo[wd2];else novo[wd2]=fic2.map(function(o){return o.m});
+    if(E.sem||E.todos){var BB2=blocos(),fic2=BB2.filter(function(o){return !o.ja&&!E.fora[o.ini]}),wd2=new Date(E.dia).getDay();
+      if(!fic2.length){alert("Deixe pelo menos um horário dourado.");return}
+      var novo=Object.assign({},DB.horario.so||{}),tudo=fic2.length===BB2.filter(function(o){return !o.ja}).length,lista=fic2.map(function(o){return o.m});
+      (E.todos?DB.horario.dias:[wd2]).forEach(function(w){if(tudo)delete novo[w];else novo[w]=lista});
       var ops2=[],so2=achaSO();if(so2)ops2.push({tipo:"desbloquear",id:so2.id});velhos().forEach(function(k){ops2.push({tipo:"desbloquear",id:k.id})});
       var bt2=this;bt2.disabled=true;bt2.textContent="Salvando…";var j=0;
-      (function prox2(){if(j>=ops2.length){P.acao("config",{horario:Object.assign({},DB.horario,{so:novo})},"Pronto! Vale para toda "+DSEML[wd2]+".").then(function(){fechaModal(m)}).catch(function(){bt2.disabled=false;bt2.textContent="Salvar"});return}
+      (function prox2(){if(j>=ops2.length){P.acao("config",{horario:Object.assign({},DB.horario,{so:novo})},E.todos?"Pronto! Vale para todos os dias.":"Pronto! Vale para toda "+DSEML[wd2]+".").then(function(){fechaModal(m)}).catch(function(){bt2.disabled=false;bt2.textContent="Salvar"});return}
         var o=ops2[j++];o.token=P.tk;api("acao",o).then(prox2).catch(function(e){bt2.disabled=false;bt2.textContent="Salvar";if(!P.erro(e))alert(e.message)})})();return}
     var BB=blocos(),so=achaSO(),B=BB.filter(function(o){return !o.ja&&E.fora[o.ini]}),fic=BB.filter(function(o){return !o.ja&&!E.fora[o.ini]}),faixas=[];
     var V=velhos();if(!B.length&&!so&&!V.length){fechaModal(m);return}

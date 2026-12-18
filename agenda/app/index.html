@@ -587,6 +587,7 @@ function rCli(){
   if(b=$("#cSeg"))b.onclick=function(){var ps=profsAtivos();C.pid=ps.length>1?null:(ps[0]||{}).id;C.passo=ps.length>1?2:3;C.dia=null;rCli();var c=$("#cCard");if(c)c.scrollIntoView({block:"start"})};
   $$("#cCard [data-p]").forEach(function(x){x.onclick=function(){C.pid=x.dataset.p||null;C.passo=3;C.dia=null;rCli()}});
   $$("#cCard [data-d]").forEach(function(x){x.onclick=function(){C.dia=+x.dataset.d;rCli()}});
+  (function(){var on=$("#cCard .dia[aria-pressed=\"true\"]");if(on){var w=on.parentNode;w.scrollLeft+=on.getBoundingClientRect().left-w.getBoundingClientRect().left-(w.clientWidth-on.offsetWidth)/2}})();
   $$("#cCard .hora").forEach(function(x){x.onclick=function(){C.t=+x.dataset.t;C.passo=4;rCli()}});
   if(b=$("#fAg"))b.onsubmit=function(e){e.preventDefault();var f=this,bt=$("#cConf");bt.disabled=true;bt.textContent="Reservando…";
     var cv=document.createElement("div");cv.className="cobre";cv.innerHTML=carregando(C.sids.length>1?"Reservando seus horários…":"Reservando seu horário…");document.body.appendChild(cv);

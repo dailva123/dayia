@@ -734,7 +734,7 @@ function nAgenda(){
   var doDia=DB.ags.filter(function(a){return dia0(a.ini)===d}).sort(function(a,b){return a.ini-b.ini});
   var profsV=DB.profs.filter(function(p){return p.ativo||doDia.some(function(a){return a.prof===p.id})});
   var h='<div class="barraDia"><button class="btn sec min" id="dAnt" aria-label="Dia anterior">‹</button><button class="btn sec min" id="dHoje">Hoje</button><button class="btn sec min" id="dProx" aria-label="Próximo dia">›</button><input type="date" id="dPick" value="'+isoDia(d)+'" style="border:1.5px solid var(--line);border-radius:10px;padding:5px 8px"><h3>'+dataLonga(d)+'</h3>'+
-    '<span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap"><button class="btn '+(N.vis==="grade"?"pri":"sec")+' min" id="vGrade">Grade</button><button class="btn '+(N.vis==="lista"?"pri":"sec")+' min" id="vLista">Lista</button><button class="btn sol min" id="dNovo">+ Agendar</button><button class="btn sec min" id="dEsc">✕ Escolher horários do dia</button><button class="btn sec min" id="dBloq">Bloquear horário</button></span></div>';
+    '<span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap"><button class="btn '+(N.vis==="grade"?"pri":"sec")+' min" id="vGrade">Grade</button><button class="btn '+(N.vis==="lista"?"pri":"sec")+' min" id="vLista">Lista</button><button class="btn sol min" id="dNovo">+ Agendar</button><button class="btn sec min" id="dBloq">Bloquear horário</button></span></div>';
   var blT=DB.bloq.filter(function(k){return k.fim>d&&k.ini<d+864e5});if(blT.length>1){var blD=blT;h+=(blD.length>1?'<div style="margin:0 0 10px"><button class="btn sec min" id="bLibTodos">🔓 Liberar todos deste dia ('+blD.length+')</button></div>':'')}
   if(!aberto&&!doDia.length)h+='<div class="card vazio">Fechado neste dia.</div>';
   else if(N.vis==="lista"){
@@ -763,7 +763,7 @@ function nAgenda(){
   $("#dAnt").onclick=function(){N.dia=dia0(N.dia-12*36e5);rNeg()};$("#dProx").onclick=function(){N.dia=dia0(N.dia+36*36e5);rNeg()};$("#dHoje").onclick=function(){N.dia=dia0(Date.now());rNeg()};
   $("#dPick").onchange=function(){if(this.value){N.dia=deIso(this.value);rNeg()}};
   $("#vGrade").onclick=function(){N.vis="grade";rNeg()};$("#vLista").onclick=function(){N.vis="lista";rNeg()};
-  $("#dNovo").onclick=function(){formAg(null,null,null)};$("#dBloq").onclick=formBloq;$("#dEsc").onclick=function(){formEscolher(N.dia)};
+  $("#dNovo").onclick=function(){formAg(null,null,null)};$("#dBloq").onclick=formBloq;
   $$("#negCorpo [data-a]").forEach(function(b){b.onclick=function(){detalhe(+b.dataset.a)}});
   $$("#negCorpo .livre").forEach(function(b){b.onclick=function(){formAg(null,+b.dataset.t,b.dataset.p)}});
   $$("#negCorpo [data-bloq]").forEach(function(b){b.onclick=function(){if(confirm("Liberar este horário bloqueado?"))P.acao("desbloquear",{id:b.dataset.bloq},"Horário liberado")}});

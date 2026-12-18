@@ -543,7 +543,7 @@ var C={passo:1,sids:[],pid:null,dia:null,t:null,feito:null,meus:false,carregou:f
 };
 function rCli(){
   var N=DB.negocio,s=S(),wa=waNeg();
-  var h='<div class="cli"><div class="vitrine"><h2>'+s.ic+' '+esc(N.nome)+'</h2>'+(N.end?'<p>'+esc(N.end)+'</p>':'')+'<div class="lin">'+(wa?'<a href="'+wa+'?text='+encodeURIComponent('Olá! Vim pela agenda online e gostaria de uma informação.')+'" target="_blank" rel="noopener">💬 WhatsApp</a>':'')+(N.insta?'<a href="https://instagram.com/'+esc(String(N.insta).replace("@",""))+'" target="_blank" rel="noopener">📷 '+esc(N.insta)+'</a>':'')+'<a href="#" id="cMeus">📅 Meus horários'+(C.lista().length?' ('+C.lista().length+')':'')+'</a></div><p style="margin:12px 0 0;font-size:16px;color:var(--ink2);font-weight:500;line-height:1.4">💡 Já agendou? Toque em <b>📅 Meus horários</b> para ver, cancelar ou mudar o dia. Não precisa baixar nada.</p></div>'+((DB.promos||[]).filter(function(p){return p.tipo==="ultima"||p.ate>Date.now()}).map(function(p){return '<div class="promoBar">'+(p.tipo==="rapida"?"🔥 Promoção: ":"⚡ Última hora: ")+esc(promoTxt(p))+'</div>'}).join(""))+'<div class="card" id="cCard">';
+  var h='<div class="cli"><div class="vitrine"><h2 id="cNomeNeg">'+s.ic+' '+esc(N.nome)+'</h2>'+(N.end?'<p>'+esc(N.end)+'</p>':'')+'<div class="lin">'+(wa?'<a href="'+wa+'?text='+encodeURIComponent('Olá! Vim pela agenda online e gostaria de uma informação.')+'" target="_blank" rel="noopener">💬 WhatsApp</a>':'')+(N.insta?'<a href="https://instagram.com/'+esc(String(N.insta).replace("@",""))+'" target="_blank" rel="noopener">📷 '+esc(N.insta)+'</a>':'')+'<a href="#" id="cMeus">📅 Meus horários'+(C.lista().length?' ('+C.lista().length+')':'')+'</a>'+(ls("ag-tk-"+NEG)?'<a href="#painel">🔑 Área do negócio</a>':'')+'</div><p style="margin:12px 0 0;font-size:16px;color:var(--ink2);font-weight:500;line-height:1.4">💡 Já agendou? Toque em <b>📅 Meus horários</b> para ver, cancelar ou mudar o dia. Não precisa baixar nada.</p></div>'+((DB.promos||[]).filter(function(p){return p.tipo==="ultima"||p.ate>Date.now()}).map(function(p){return '<div class="promoBar">'+(p.tipo==="rapida"?"🔥 Promoção: ":"⚡ Última hora: ")+esc(promoTxt(p))+'</div>'}).join(""))+'<div class="card" id="cCard">';
   if(C.meus)h+=carregando("Buscando seus horários…");
   else if(C.feito)h+=feitoHtml(C.feito);
   else{
@@ -577,6 +577,7 @@ function rCli(){
   $("#app").innerHTML=h;
   var b;
   $("#cMeus").onclick=function(e){e.preventDefault();C.meus=!C.meus;C.feito=null;rCli()};
+  if(b=$("#cNomeNeg")){var nt=0,tt;b.onclick=function(){nt++;clearTimeout(tt);tt=setTimeout(function(){nt=0},2000);if(nt>=5){nt=0;location.hash="#painel"}}}
   if(b=$("#cVolta"))b.onclick=function(){C.passo=(C.passo===3&&profsAtivos().length<2)?1:C.passo-1;rCli()};
   $$("#cCard [data-s]").forEach(function(x){x.onclick=function(){var id=x.dataset.s,i=C.sids.indexOf(id);if(i>=0)C.sids.splice(i,1);else C.sids.push(id);var y=window.scrollY;rCli();window.scrollTo(0,y)}});
   if(b=$("#cSeg"))b.onclick=function(){var ps=profsAtivos();C.pid=ps.length>1?null:(ps[0]||{}).id;C.passo=ps.length>1?2:3;C.dia=null;rCli();var c=$("#cCard");if(c)c.scrollIntoView({block:"start"})};

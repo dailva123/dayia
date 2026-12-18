@@ -189,7 +189,7 @@ td{padding:8px;border-bottom:1px solid #F3EDE2;vertical-align:middle}
 .aviso b{color:var(--sun);display:block;font-size:15.5px;letter-spacing:.08em;text-transform:uppercase}
 .aviso p{margin:4px 0 10px;font-size:17.5px}
 .cfg .lin{display:grid;grid-template-columns:1fr 90px 100px 34px;gap:8px;align-items:center;margin-bottom:8px}
-.cfg .lin input{border:1.5px solid var(--line);border-radius:8px;padding:7px 8px;min-width:0;width:100%}
+.cfg .lin input{border:1.5px solid var(--line);border-radius:8px;padding:7px 8px;min-width:0;width:100%}.cfg .lin select{-webkit-appearance:none;appearance:none;text-align:center;border:1.5px solid var(--line);border-radius:8px;padding:7px 2px;min-width:0;width:100%;background:#fff;font:inherit;color:inherit}
 .cfg .x{background:none;border:0;color:var(--bad);font-size:18px;cursor:pointer}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chips label{display:flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:999px;padding:4px 10px;font-size:15.5px;cursor:pointer}
@@ -197,7 +197,7 @@ td{padding:8px;border-bottom:1px solid #F3EDE2;vertical-align:middle}
 .link input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;background:#FBF8F2}
 
 @media (max-width:1100px){.palco{grid-template-columns:1fr}.lado+.lado{border-left:0;border-top:4px solid var(--navy)}}
-@media (max-width:640px){.kp{grid-template-columns:repeat(2,1fr)}.duas{grid-template-columns:1fr}.barras .b{grid-template-columns:100px 1fr 74px}.cont{padding:12px}header.top h1{font-size:19px}.cfg .lin{grid-template-columns:1fr 70px 80px 30px}}
+@media (max-width:640px){.kp{grid-template-columns:repeat(2,1fr)}.duas{grid-template-columns:1fr}.barras .b{grid-template-columns:100px 1fr 74px}.cont{padding:12px}header.top h1{font-size:19px}.cfg .lin{grid-template-columns:1fr 84px 66px 24px;gap:6px}}
 @media (prefers-reduced-motion: reduce){.quadro{animation:none}*{transition:none!important;animation:none!important}}
 main{max-width:1280px;margin:0 auto;padding:16px}
 .cli{max-width:560px;margin:0 auto}
@@ -407,6 +407,8 @@ function profsAtivos(){return DB.profs.filter(function(p){return p.ativo})}
 /* disponibilidade (a página mostra só o que está livre; o servidor confere de novo na hora de salvar) */
 function hDia(H,wd){var e=H.esp&&H.esp[wd];return e?{ini:e[0],fim:e[1],almoco:["",""],dias:H.dias}:H}
 function hFaixa(H){var a=hm2min(H.ini),b=hm2min(H.fim);Object.keys(H.esp||{}).forEach(function(k){a=Math.min(a,hm2min(H.esp[k][0]));b=Math.max(b,hm2min(H.esp[k][1]))});return {ini:min2hm(a),fim:min2hm(b)}}
+function tempoTxt(m){if(m<60)return m+" min";var h=Math.floor(m/60),r=m%60;return r?h+"h"+(r<10?"0":"")+r:(h===1?"1 hora":h+" horas")}
+function tempoOps(v){var L=[5,10,15,20,25,30,35,40,45,50,55];for(var m=60;m<=600;m+=15)L.push(m);v=+v||30;if(L.indexOf(v)<0){L.push(v);L.sort(function(a,b){return a-b})}return L.map(function(m){return '<option value="'+m+'"'+(m===v?" selected":"")+'>'+tempoTxt(m)+'</option>'}).join("")}
 function ehSO(k){return String(k&&k.motivo||"").indexOf("SO:")===0}
 function soLista(k){return String(k.motivo).slice(3).split(",").filter(Boolean).map(Number)}
 function soTxt(k){return "Só estes horários: "+soLista(k).map(min2hm).join(", ")}
@@ -944,7 +946,7 @@ function dicasHtml(){
 function nConfig(){
   var H=DB.horario,N2=DB.negocio,sv=DB.servicos.map(function(s){return Object.assign({},s)}),pf=DB.profs.map(function(p){return Object.assign({},p)});
   function desenha(){
-    $("#negCorpo").innerHTML='<div class="duas"><div class="card cfg"><h3>Serviços</h3><p class="sub" style="margin:0 0 10px">⏱️ <b>Tempo</b> é quanto tempo leva cada atendimento, em minutos (ex.: 60 = 1 hora).</p><div class="lin" style="font-size:14px;color:var(--mute);font-weight:700"><span>Nome</span><span>Tempo (min)</span><span>Preço R$</span><span></span></div><div id="sv">'+sv.map(function(s,i){return '<div class="lin" data-i="'+i+'"><input value="'+esc(s.nome)+'" data-k="nome" aria-label="Nome do serviço"><input type="number" min="5" step="5" value="'+s.min+'" data-k="min" aria-label="Minutos"><input type="number" min="0" step="1" value="'+s.preco+'" data-k="preco" aria-label="Preço"><button class="x" data-del="'+i+'" aria-label="Remover">✕</button></div>'}).join("")+'</div><button class="btn sec min" id="svAdd">+ Serviço</button></div>'+
+    $("#negCorpo").innerHTML='<div class="duas"><div class="card cfg"><h3>Serviços</h3><p class="sub" style="margin:0 0 10px">⏱️ <b>Tempo</b> é quanto tempo leva cada atendimento. Toque e escolha na lista.</p><div class="lin" style="font-size:14px;color:var(--mute);font-weight:700"><span>Nome</span><span>Tempo</span><span>Preço R$</span><span></span></div><div id="sv">'+sv.map(function(s,i){return '<div class="lin" data-i="'+i+'"><input value="'+esc(s.nome)+'" data-k="nome" aria-label="Nome do serviço"><select data-k="min" aria-label="Tempo do atendimento">'+tempoOps(s.min)+'</select><input type="number" min="0" step="1" value="'+s.preco+'" data-k="preco" aria-label="Preço"><button class="x" data-del="'+i+'" aria-label="Remover">✕</button></div>'}).join("")+'</div><button class="btn sec min" id="svAdd">+ Serviço</button></div>'+
       '<div class="card cfg"><h3>Equipe</h3><div id="pf">'+pf.map(function(p,i){return '<div class="lin" style="grid-template-columns:1fr 34px"><input value="'+esc(p.nome)+'" data-p="'+i+'" aria-label="Nome"><button class="x" data-pdel="'+i+'" aria-label="Remover">✕</button></div>'}).join("")+'</div><button class="btn sec min" id="pfAdd">+ Pessoa</button></div></div>'+
       '<div class="duas"><div class="card"><h3>Horário de atendimento</h3><div class="chips" id="dsem">'+DSEM.map(function(d,i){return '<label><input type="checkbox" value="'+i+'"'+(H.dias.indexOf(i)>=0?" checked":"")+'> '+d+'</label>'}).join("")+'</div><p></p><div class="g2"><label class="f">Abre<input type="time" id="hIni" value="'+H.ini+'"></label><label class="f">Fecha<input type="time" id="hFim" value="'+H.fim+'"></label><label class="f">Intervalo de<input type="time" id="aIni" value="'+(H.almoco[0]||"")+'"></label><label class="f">até<input type="time" id="aFim" value="'+(H.almoco[1]||"")+'"></label><label class="f full">Agendamento online com antecedência mínima de<select id="ante">'+[[0,"sem mínimo"],[10,"10 minutos"],[15,"15 minutos"],[20,"20 minutos"],[30,"30 minutos"],[45,"45 minutos"],[60,"1 hora"],[90,"1 hora e meia"],[120,"2 horas"],[180,"3 horas"],[240,"4 horas"],[360,"6 horas"],[720,"12 horas"],[1440,"1 dia"],[2880,"2 dias"]].map(function(o){return '<option value="'+o[0]+'"'+(DB.antecedencia===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></label></div>'+
       '<details id="espBox" style="margin-top:12px"'+(Object.keys(H.esp||{}).length?' open':'')+'><summary style="cursor:pointer;font-weight:800">🕐 Algum dia com horário diferente?</summary><p class="sub" style="margin:6px 0">Ex.: domingo só até as 13h. Preencha só o dia que muda. Deixe em branco para usar o horário normal. Nesses dias não tem intervalo.</p>'+

@@ -563,7 +563,7 @@ function livre_(N, H, ags, bl, pid, ini, minutos, ignorar, semAntecedencia) {
   var a = minDia, b = minDia + minutos;
   if (soW && soW.length && soW.indexOf(a) < 0 && !bl.some(function (k) { return (k.prof === pid || k.prof === "todos") && String(k.motivo || "").indexOf("SO:") === 0 && ini >= k.ini && ini < k.fim; })) return false;
   if (a < hm_(H.ini) || b > hm_(H.fim)) return false;
-  if (H.almoco[0] && H.almoco[1] && a < hm_(H.almoco[1]) && b > hm_(H.almoco[0])) return false;
+  if (H.almoco[0] && H.almoco[1] && a >= hm_(H.almoco[0]) && a < hm_(H.almoco[1])) return false;
   if (!semAntecedencia && ini < Date.now() + (Number(N.antecedencia) || 0) * MIN) return false;
   for (var i = 0; i < ags.length; i++) { var x = ags[i]; if (x.prof !== pid || x.status === "cancelado" || (ignorar != null && x.id === ignorar)) continue; if (ini < x.fim && fim > x.ini) return false; }
   for (var j = 0; j < bl.length; j++) { var k = bl[j]; if (k.prof !== pid && k.prof !== "todos") continue; if (String(k.motivo || "").indexOf("SO:") === 0) { if (ini >= k.ini && ini < k.fim && String(k.motivo).slice(3).split(",").map(Number).indexOf(a) < 0) return false; continue; } if (ini < k.fim && fim > k.ini) return false; }

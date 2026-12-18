@@ -438,7 +438,7 @@ function livreEm(db,pid,ini,dur,ignorar,semAntecedencia){
   var a=(ini-d0)/6e4,b=(fim-d0)/6e4;
   if(soW&&soW.length&&soW.indexOf(a)<0&&!db.bloq.some(function(k){return ehSO(k)&&(k.prof===pid||k.prof==="todos")&&ini>=k.ini&&ini<k.fim}))return false;
   if(a<hm2min(H.ini)||b>hm2min(H.fim))return false;
-  if(H.almoco&&H.almoco[0]&&H.almoco[1]&&a<hm2min(H.almoco[1])&&b>hm2min(H.almoco[0]))return false;
+  if(H.almoco&&H.almoco[0]&&H.almoco[1]&&a>=hm2min(H.almoco[0])&&a<hm2min(H.almoco[1]))return false;
   if(!semAntecedencia&&ini<Date.now()+(db.antecedencia||0)*6e4)return false;
   for(var i=0;i<db.ags.length;i++){var x=db.ags[i];if(x.prof!==pid||x.status==="cancelado"||(ignorar!=null&&x.id===ignorar))continue;if(ini<x.fim&&fim>x.ini)return false}
   for(var j=0;j<db.bloq.length;j++){var k=db.bloq[j];if(k.prof!==pid&&k.prof!=="todos")continue;if(ehSO(k)){if(ini>=k.ini&&ini<k.fim&&soLista(k).indexOf(a)<0)return false;continue}if(ini<k.fim&&fim>k.ini)return false}

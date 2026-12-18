@@ -18,9 +18,9 @@
    5. Copie o endereço que termina em /exec.
    ===================================================================== */
 
-var VERSAO_SISTEMA = "2.8";
+var VERSAO_SISTEMA = "2.9";
 var ABAS = {
-  Negocios:     ["n","nome","segmento","situacao","teste_ate","criado","dono","whatsapp_dono","email_dono","senha","telefone","endereco","instagram","email_aviso","dias","abre","fecha","intervalo_ini","intervalo_fim","passo","antecedencia","cancelar_ate","observacao","marketing","lancamento_ate","pago_ate","valor_mensal"],
+  Negocios:     ["n","nome","segmento","situacao","teste_ate","criado","dono","whatsapp_dono","email_dono","senha","telefone","endereco","instagram","email_aviso","dias","abre","fecha","intervalo_ini","intervalo_fim","passo","antecedencia","cancelar_ate","observacao","marketing","lancamento_ate","pago_ate","valor_mensal","limite_dia"],
   Agendamentos: ["negocio","id","criado","ini","fim","quando","cliente","tel","email","pet","servico","servico_nome","prof","prof_nome","preco","status","origem","obs","conversa","recado_novo","chave","promo"],
   Servicos:     ["negocio","id","nome","minutos","preco","ativo"],
   Equipe:       ["negocio","id","nome","ativo"],
@@ -211,7 +211,7 @@ var ACOES = {
       .map(function (a) { return { prof: a.prof, ini: a.ini, fim: a.fim }; });
     var bloq = bloqueios_(N.n).filter(function (b) { return b.fim > agora; }).map(function (b) { return { prof: b.prof, ini: b.ini, fim: b.fim, motivo: b.motivo.indexOf("SO:") === 0 ? b.motivo : "" }; });
     return { ok: true, negocio: publicoNeg_(N), segmento: N.segmento, horario: horario_(N), passo: Number(N.passo) || 15, antecedencia: Number(N.antecedencia) || 0,
-      cancelar_ate: Number(N.cancelar_ate) || 0, servicos: servicos_(N.n, true), profs: equipe_(N.n, true), ocupados: ocup, bloq: bloq,
+      cancelar_ate: Number(N.cancelar_ate) || 0, servicos: servicos_(N.n, true), profs: equipe_(N.n, true), ocupados: ocup, bloq: bloq, lotados: lotados_(N, agendamentos_(N.n)),
       promos: promos_(N.n).filter(function (p) { return p.tipo === "ultima" || p.ate > agora; }) };
   },
 
@@ -229,7 +229,7 @@ var ACOES = {
       var H = horario_(N), ags = agendamentos_(N.n), bl = bloqueios_(N.n);
       var profs = equipe_(N.n, true).map(function (p) { return p.id; });
       var candidatos = c.prof ? [String(c.prof)] : profs;
-      var livres = candidatos.filter(function (p) { return profs.indexOf(p) >= 0 && livre_(N, H, ags, bl, p, ini, sv.minutos, null, false); });
+      var livres = candidatos.filter(function (p) { return profs.indexOf(p) >= 0 && livre_(N, H, ags, bl, p, ini, sv.minutos, null, false) && !lotado_(N, ags, p, ini, c.tel); });
       if (!livres.length) return { ok: false, ocupado: true, erro: "Esse horário acabou de ser ocupado. Escolha outro, por favor." };
       var pid = livres[0], pr = promoPara_(promos_(N.n), sv.id, ini, Date.now());
       if (livres.length > 1) {
@@ -329,7 +329,7 @@ var ACOES = {
     if (d.v && Number(d.v) === v) return { ok: true, mudou: false, v: v, licenca: lib };
     var de = Date.now() - 400 * DIA;
     return { ok: true, mudou: true, v: v, licenca: lib, negocio: publicoNeg_(N), segmento: N.segmento, horario: horario_(N), passo: Number(N.passo) || 15,
-      antecedencia: Number(N.antecedencia) || 0, cancelar_ate: Number(N.cancelar_ate) || 0, email_aviso: String(N.email_aviso || ""),
+      antecedencia: Number(N.antecedencia) || 0, cancelar_ate: Number(N.cancelar_ate) || 0, limite_dia: Number(N.limite_dia) || 0, email_aviso: String(N.email_aviso || ""),
       servicos: servicos_(n, false), profs: equipe_(n, false),
       ags: agendamentos_(n).filter(function (a) { return a.ini > de; }).map(function (a) { return publico_(a, false); }),
       bloq: bloqueios_(n).filter(function (b) { return b.fim > Date.now() - 400 * DIA; }),
@@ -539,6 +539,7 @@ function salvarConfig_(N, d) {
   if (d.negocio) { m.nome = lim_(d.negocio.nome, 60) || N.nome; m.telefone = lim_(d.negocio.tel, 30); m.endereco = lim_(d.negocio.end, 150); m.instagram = lim_(d.negocio.insta, 60); }
   if (d.horario) { var esp = d.horario.esp || {}; var soC = d.horario.so || {}; m.dias = (d.horario.dias || []).map(function (x) { var e = esp[x], t = e && /^\d{1,2}:\d{2}$/.test(e[0]) && /^\d{1,2}:\d{2}$/.test(e[1]) && e[0] < e[1] ? x + "=" + e[0] + "-" + e[1] : String(x); var q = (soC[x] || []).map(Number).filter(function (v) { return v >= 0 && v < 1440; }); return q.length ? t + "@" + q.join(".") : t; }).join(","); m.abre = d.horario.ini; m.fecha = d.horario.fim; m.intervalo_ini = (d.horario.almoco || [])[0] || ""; m.intervalo_fim = (d.horario.almoco || [])[1] || ""; }
   if (d.antecedencia !== undefined) m.antecedencia = String(Number(d.antecedencia) || 0);
+  if (d.limite_dia !== undefined) m.limite_dia = String(Math.max(0, Math.floor(Number(d.limite_dia) || 0)) || "");
   if (d.email_aviso !== undefined) m.email_aviso = lim_(d.email_aviso, 120);
   if (d.senha) { if (String(d.senha).length < 4) throw new Error("A senha precisa ter pelo menos 4 caracteres."); m.senha = hash_(d.senha); }
   atualizarNeg_(N.n, m);
@@ -570,6 +571,21 @@ function livre_(N, H, ags, bl, pid, ini, minutos, ignorar, semAntecedencia) {
 }
 var FUSO_CACHE = null;
 function fuso_() { if (FUSO_CACHE === null) FUSO_CACHE = Number(cfgVal_("fuso_minutos")) || -180; return FUSO_CACHE; }
+function telChave_(t) { return String(t || "").replace(/\D/g, "").slice(-9); }
+function lotado_(N, ags, pid, ini, tel) {
+  var L = Number(N.limite_dia) || 0; if (!L) return false;
+  var d0 = inicioDia_(ini), s = {}, k = telChave_(tel);
+  ags.forEach(function (a) { if (a.prof !== pid || a.status === "cancelado" || inicioDia_(a.ini) !== d0) return; s[telChave_(a.tel) || ("#" + a.id)] = 1; });
+  if (k && s[k]) return false;
+  return Object.keys(s).length >= L;
+}
+function lotados_(N, ags) {
+  var L = Number(N.limite_dia) || 0, out = []; if (!L) return out;
+  var agora = Date.now(), c = {};
+  ags.forEach(function (a) { if (a.status === "cancelado" || a.ini < agora - DIA) return; var key = a.prof + "|" + inicioDia_(a.ini); (c[key] = c[key] || {})[telChave_(a.tel) || ("#" + a.id)] = 1; });
+  Object.keys(c).forEach(function (key) { if (Object.keys(c[key]).length >= L) out.push(key); });
+  return out;
+}
 function inicioDia_(t) { var off = fuso_() * MIN; return Math.floor((t + off) / DIA) * DIA - off; }
 function hm_(s) { var p = String(s || "0:0").split(":"); return Number(p[0]) * 60 + (Number(p[1]) || 0); }
 function legivel_(t) {

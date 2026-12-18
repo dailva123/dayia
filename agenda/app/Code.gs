@@ -332,7 +332,7 @@ var ACOES = {
       antecedencia: Number(N.antecedencia) || 0, cancelar_ate: Number(N.cancelar_ate) || 0, email_aviso: String(N.email_aviso || ""),
       servicos: servicos_(n, false), profs: equipe_(n, false),
       ags: agendamentos_(n).filter(function (a) { return a.ini > de; }).map(function (a) { return publico_(a, false); }),
-      bloq: bloqueios_(n).filter(function (b) { return b.fim > Date.now() - 7 * DIA; }),
+      bloq: bloqueios_(n).filter(function (b) { return b.fim > Date.now() - 400 * DIA; }),
       versao: VERSAO_SISTEMA, clientes: clientesDe_(n), promos: promos_(n), marketing: marketing_(N),
       envios: envios_(n).filter(function (x) { return x.t > Date.now() - 400 * DIA; }) };
   },

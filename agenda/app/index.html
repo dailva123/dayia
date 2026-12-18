@@ -409,15 +409,15 @@ function lerTempo(t){t=String(t||"").toLowerCase().replace(/\s+/g," ").trim();if
   m=t.match(/^(\d+)$/);if(m){var n=+m[1];return n<10?n*60+(meia?30:0):n}
   return 0}
 function bloqItem(k,fut){var d=new Date(k.ini),um=dia0(k.ini)===dia0(k.fim-1);
-  return '<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="line-height:1.4"><b>'+DSEML[d.getDay()]+', '+dataCurta(k.ini)+'</b><br>'+(ehSO(k)?'Abertos só: '+soLista(k).map(min2hm).join(", "):hm(k.ini)+' às '+(um?hm(k.fim):dataCurta(k.fim)+' '+hm(k.fim))+(k.motivo?' · '+esc(k.motivo):''))+'</div><div style="display:flex;gap:8px;margin-top:6px">'+(fut&&um?'<button type="button" class="btn sec min" onclick="fechaTB();formEscolher('+dia0(k.ini)+')">Mudar</button>':'')+'<button type="button" class="btn sec min" onclick="libBloq(\''+esc(k.id)+'\')">'+(fut?'Liberar':'Apagar')+'</button></div></div>'}
+  return '<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="line-height:1.4"><b>'+DSEML[d.getDay()]+', '+dataCurta(k.ini)+'</b><br>'+(ehSO(k)?'Só atende às: '+soLista(k).map(min2hm).join(", "):(function(){var H=hDia(DB.horario,d.getDay()),d0=dia0(k.ini),todo=um&&k.ini<=d0+hm2min(H.ini)*6e4&&k.fim>=d0+hm2min(H.fim)*6e4;return (todo?'Fechado o dia todo':'Fechado das '+hm(k.ini)+' às '+(um?hm(k.fim):dataCurta(k.fim)+' '+hm(k.fim)))+(k.motivo&&k.motivo!=="Fechado neste dia"?' · '+esc(k.motivo):'')})())+'</div><div style="display:flex;gap:8px;margin-top:6px">'+(fut&&um?'<button type="button" class="btn sec min" onclick="fechaTB();formEscolher('+dia0(k.ini)+')">Mudar</button>':'')+'<button type="button" class="btn sec min" onclick="libBloq(\''+esc(k.id)+'\')">'+(fut?'Abrir de novo':'Tirar da lista')+'</button></div></div>'}
 var TB=null;function fechaTB(){if(TB){fechaModal(TB);TB=null}}
 function telaBloq(){var ag=Date.now(),L=(DB.bloq||[]).slice().sort(function(a,b){return a.ini-b.ini}),F=L.filter(function(k){return k.fim>ag}),V=L.filter(function(k){return k.fim<=ag}).reverse();
   function grupo(A,fut){var h='',mes='';A.forEach(function(k){var m=new Date(k.ini).toLocaleDateString("pt-BR",{month:"long",year:"numeric"});if(m!==mes){mes=m;h+='<p style="font-weight:800;margin:14px 0 2px;color:var(--ink2)">'+m.charAt(0).toUpperCase()+m.slice(1)+'</p>'}h+=bloqItem(k,fut)});return h}
-  TB=modal('<h2>🗂️ Horários fechados</h2><p class="sub">Todos os dias e horários que você fechou, de qualquer mês.</p>'+
-    '<h3 style="margin:14px 0 0">Próximos ('+F.length+')</h3>'+(F.length?grupo(F,true):'<p class="sub">Nenhum por enquanto.</p>')+
-    '<h3 style="margin:18px 0 0">Já passaram ('+V.length+')</h3>'+(V.length?grupo(V,false):'<p class="sub">Nenhum.</p>')+
+  TB=modal('<h2>🗂️ Horários fechados</h2><p class="sub">Aqui ficam os dias e horários em que a agenda ficou fechada para as clientes.</p>'+
+    '<h3 style="margin:14px 0 0">📅 Daqui para frente</h3>'+(F.length?grupo(F,true):'<p class="sub">Nenhum dia fechado daqui para frente.</p>')+
+    (V.length?'<h3 style="margin:18px 0 0">🕘 Datas que já passaram</h3><p class="sub" style="margin:2px 0 0">Só para você consultar. Não muda nada na agenda.</p>'+grupo(V,false):'')+
     '<div class="acoes"><button type="button" class="btn sec" onclick="fechaTB()">Fechar</button></div>')}
-function libBloq(id){if(confirm("Tirar esse fechamento da lista?"))fechaTB(),P.acao("desbloquear",{id:id},"Pronto")}
+function libBloq(id){if(confirm("Tem certeza?"))fechaTB(),P.acao("desbloquear",{id:id},"Pronto")}
 function ajTempo(i){var m=lerTempo(i.value);if(m)i.value=tempoTxt(m);i.style.borderColor=m?"":"#C0392B"}
 function tempoOps(v){var L=[5,10,15,20,25,30,35,40,45,50,55];for(var m=60;m<=600;m+=15)L.push(m);v=+v||30;if(L.indexOf(v)<0){L.push(v);L.sort(function(a,b){return a-b})}return L.map(function(m){return '<option value="'+m+'"'+(m===v?" selected":"")+'>'+tempoTxt(m)+'</option>'}).join("")}
 function ehSO(k){return String(k&&k.motivo||"").indexOf("SO:")===0}

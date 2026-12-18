@@ -408,6 +408,16 @@ function profsAtivos(){return DB.profs.filter(function(p){return p.ativo})}
 function hDia(H,wd){var e=H.esp&&H.esp[wd];return e?{ini:e[0],fim:e[1],almoco:["",""],dias:H.dias}:H}
 function hFaixa(H){var a=hm2min(H.ini),b=hm2min(H.fim);Object.keys(H.esp||{}).forEach(function(k){a=Math.min(a,hm2min(H.esp[k][0]));b=Math.max(b,hm2min(H.esp[k][1]))});return {ini:min2hm(a),fim:min2hm(b)}}
 function tempoTxt(m){if(m<60)return m+" min";var h=Math.floor(m/60),r=m%60;return r?h+"h"+(r<10?"0":"")+r:(h===1?"1 hora":h+" horas")}
+function lerTempo(t){t=String(t||"").toLowerCase().replace(/\s+/g," ").trim();if(!t)return 0;
+  if(/^meia( hora)?$/.test(t))return 30;
+  var meia=/e meia/.test(t);t=t.replace(/e meia/,"").replace(/minutos?|mins?|m\b/g,"min").replace(/horas?|hrs?|hs/g,"h").replace(/ e /g," ").trim();
+  var m=t.match(/^(\d+)\s*(?:h|:|\.|,)\s*(\d{1,2})\s*(?:min)?$/);
+  if(m){var h=+m[1],r=m[2];r=r.length===1?(r==="5"?30:+r*10):+r;if(r>59)return 0;return h*60+r}
+  m=t.match(/^(\d+)\s*h$/);if(m)return +m[1]*60+(meia?30:0);
+  m=t.match(/^(\d+)\s*min$/);if(m)return +m[1];
+  m=t.match(/^(\d+)$/);if(m){var n=+m[1];return n<10?n*60+(meia?30:0):n}
+  return 0}
+function ajTempo(i){var m=lerTempo(i.value);if(m)i.value=tempoTxt(m);i.style.borderColor=m?"":"#C0392B"}
 function tempoOps(v){var L=[5,10,15,20,25,30,35,40,45,50,55];for(var m=60;m<=600;m+=15)L.push(m);v=+v||30;if(L.indexOf(v)<0){L.push(v);L.sort(function(a,b){return a-b})}return L.map(function(m){return '<option value="'+m+'"'+(m===v?" selected":"")+'>'+tempoTxt(m)+'</option>'}).join("")}
 function ehSO(k){return String(k&&k.motivo||"").indexOf("SO:")===0}
 function soLista(k){return String(k.motivo).slice(3).split(",").filter(Boolean).map(Number)}
@@ -946,7 +956,7 @@ function dicasHtml(){
 function nConfig(){
   var H=DB.horario,N2=DB.negocio,sv=DB.servicos.map(function(s){return Object.assign({},s)}),pf=DB.profs.map(function(p){return Object.assign({},p)});
   function desenha(){
-    $("#negCorpo").innerHTML='<div class="duas"><div class="card cfg"><h3>Serviços</h3><p class="sub" style="margin:0 0 10px">⏱️ <b>Tempo</b> é quanto tempo leva cada atendimento. Toque e escolha na lista.</p><div class="lin" style="font-size:14px;color:var(--mute);font-weight:700"><span>Nome</span><span>Tempo</span><span>Preço R$</span><span></span></div><div id="sv">'+sv.map(function(s,i){return '<div class="lin" data-i="'+i+'"><input value="'+esc(s.nome)+'" data-k="nome" aria-label="Nome do serviço"><select data-k="min" aria-label="Tempo do atendimento">'+tempoOps(s.min)+'</select><input type="number" min="0" step="1" value="'+s.preco+'" data-k="preco" aria-label="Preço"><button class="x" data-del="'+i+'" aria-label="Remover">✕</button></div>'}).join("")+'</div><button class="btn sec min" id="svAdd">+ Serviço</button></div>'+
+    $("#negCorpo").innerHTML='<div class="duas"><div class="card cfg"><h3>Serviços</h3><p class="sub" style="margin:0 0 10px">⏱️ <b>Tempo</b> é quanto tempo leva cada atendimento. Pode escrever do seu jeito: 40, 1h30, 2.30, 2 horas.</p><div class="lin" style="font-size:14px;color:var(--mute);font-weight:700"><span>Nome</span><span>Tempo</span><span>Preço R$</span><span></span></div><div id="sv">'+sv.map(function(s,i){return '<div class="lin" data-i="'+i+'"><input value="'+esc(s.nome)+'" data-k="nome" aria-label="Nome do serviço"><input data-k="min" value="'+tempoTxt(s.min)+'" aria-label="Tempo do atendimento" autocomplete="off" onblur="ajTempo(this)"><input type="number" min="0" step="1" value="'+s.preco+'" data-k="preco" aria-label="Preço"><button class="x" data-del="'+i+'" aria-label="Remover">✕</button></div>'}).join("")+'</div><button class="btn sec min" id="svAdd">+ Serviço</button></div>'+
       '<div class="card cfg"><h3>Equipe</h3><div id="pf">'+pf.map(function(p,i){return '<div class="lin" style="grid-template-columns:1fr 34px"><input value="'+esc(p.nome)+'" data-p="'+i+'" aria-label="Nome"><button class="x" data-pdel="'+i+'" aria-label="Remover">✕</button></div>'}).join("")+'</div><button class="btn sec min" id="pfAdd">+ Pessoa</button></div></div>'+
       '<div class="duas"><div class="card"><h3>Horário de atendimento</h3><div class="chips" id="dsem">'+DSEM.map(function(d,i){return '<label><input type="checkbox" value="'+i+'"'+(H.dias.indexOf(i)>=0?" checked":"")+'> '+d+'</label>'}).join("")+'</div><p></p><div class="g2"><label class="f">Abre<input type="time" id="hIni" value="'+H.ini+'"></label><label class="f">Fecha<input type="time" id="hFim" value="'+H.fim+'"></label><label class="f">Intervalo de<input type="time" id="aIni" value="'+(H.almoco[0]||"")+'"></label><label class="f">até<input type="time" id="aFim" value="'+(H.almoco[1]||"")+'"></label><label class="f full">Agendamento online com antecedência mínima de<select id="ante">'+[[0,"sem mínimo"],[10,"10 minutos"],[15,"15 minutos"],[20,"20 minutos"],[30,"30 minutos"],[45,"45 minutos"],[60,"1 hora"],[90,"1 hora e meia"],[120,"2 horas"],[180,"3 horas"],[240,"4 horas"],[360,"6 horas"],[720,"12 horas"],[1440,"1 dia"],[2880,"2 dias"]].map(function(o){return '<option value="'+o[0]+'"'+(DB.antecedencia===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></label></div>'+
       '<details id="espBox" style="margin-top:12px"'+(Object.keys(H.esp||{}).length?' open':'')+'><summary style="cursor:pointer;font-weight:800">🕐 Algum dia com horário diferente?</summary><p class="sub" style="margin:6px 0">Ex.: domingo só até as 13h. Preencha só o dia que muda. Deixe em branco para usar o horário normal. Nesses dias não tem intervalo.</p>'+
@@ -968,7 +978,7 @@ function nConfig(){
   }
   function espLer(){var o={};$$("[data-ei]").forEach(function(x){var i=x.dataset.ei,f=$('[data-ef="'+i+'"]').value;if(x.value&&f&&x.value<f)o[i]=[x.value,f]});return o}
   function coletar(){
-    $$("#sv .lin").forEach(function(l){var s=sv[+l.dataset.i];s.nome=$('[data-k="nome"]',l).value.trim()||s.nome;s.min=Math.max(5,+$('[data-k="min"]',l).value||s.min);s.preco=Math.max(0,+$('[data-k="preco"]',l).value||0)});
+    $$("#sv .lin").forEach(function(l){var s=sv[+l.dataset.i];s.nome=$('[data-k="nome"]',l).value.trim()||s.nome;s.min=Math.max(5,lerTempo($('[data-k="min"]',l).value)||s.min);s.preco=Math.max(0,+$('[data-k="preco"]',l).value||0)});
     $$("#pf [data-p]").forEach(function(i){pf[+i.dataset.p].nome=i.value.trim()||pf[+i.dataset.p].nome});
   }
   desenha();

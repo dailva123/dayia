@@ -503,13 +503,13 @@ function negocio_(n, semErro) {
 function publicoNeg_(N) { return { n: N.n, nome: String(N.nome), tel: String(N.telefone || ""), end: String(N.endereco || ""), insta: String(N.instagram || "") }; }
 function horario_(N) {
   /* coluna dias: "0=09:00-13:00,2,3,4" → dia 0 (domingo) com horário próprio, sem intervalo */
-  var dias = [], esp = {};
+  var dias = [], esp = {}, so = {};
   String(N.dias || "").split(",").forEach(function (x) {
     x = x.trim(); if (x === "") return;
-    var m = x.match(/^(\d)\s*=\s*(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})$/);
-    if (m) { dias.push(Number(m[1])); esp[m[1]] = [m[2], m[3]]; } else if (/^\d$/.test(x)) dias.push(Number(x));
+    var m = x.match(/^(\d)(?:\s*=\s*(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2}))?(?:@([\d.]+))?$/);
+    if (m) { dias.push(Number(m[1])); if (m[2]) esp[m[1]] = [m[2], m[3]]; if (m[4]) so[m[1]] = m[4].split(".").map(Number).filter(function (v) { return v >= 0 && v < 1440; }); }
   });
-  return { dias: dias, esp: esp, ini: hmTxt_(N.abre) || "09:00", fim: hmTxt_(N.fecha) || "18:00",
+  return { dias: dias, esp: esp, so: so, ini: hmTxt_(N.abre) || "09:00", fim: hmTxt_(N.fecha) || "18:00",
     almoco: [hmTxt_(N.intervalo_ini), hmTxt_(N.intervalo_fim)] };
 }
 function hDia_(H, wd) { var e = H.esp && H.esp[wd]; return e ? { ini: e[0], fim: e[1], almoco: ["", ""] } : H; }
@@ -537,7 +537,7 @@ function hash_(s) {
 function salvarConfig_(N, d) {
   var m = {};
   if (d.negocio) { m.nome = lim_(d.negocio.nome, 60) || N.nome; m.telefone = lim_(d.negocio.tel, 30); m.endereco = lim_(d.negocio.end, 150); m.instagram = lim_(d.negocio.insta, 60); }
-  if (d.horario) { var esp = d.horario.esp || {}; m.dias = (d.horario.dias || []).map(function (x) { var e = esp[x]; return e && /^\d{1,2}:\d{2}$/.test(e[0]) && /^\d{1,2}:\d{2}$/.test(e[1]) && e[0] < e[1] ? x + "=" + e[0] + "-" + e[1] : String(x); }).join(","); m.abre = d.horario.ini; m.fecha = d.horario.fim; m.intervalo_ini = (d.horario.almoco || [])[0] || ""; m.intervalo_fim = (d.horario.almoco || [])[1] || ""; }
+  if (d.horario) { var esp = d.horario.esp || {}; var soC = d.horario.so || {}; m.dias = (d.horario.dias || []).map(function (x) { var e = esp[x], t = e && /^\d{1,2}:\d{2}$/.test(e[0]) && /^\d{1,2}:\d{2}$/.test(e[1]) && e[0] < e[1] ? x + "=" + e[0] + "-" + e[1] : String(x); var q = (soC[x] || []).map(Number).filter(function (v) { return v >= 0 && v < 1440; }); return q.length ? t + "@" + q.join(".") : t; }).join(","); m.abre = d.horario.ini; m.fecha = d.horario.fim; m.intervalo_ini = (d.horario.almoco || [])[0] || ""; m.intervalo_fim = (d.horario.almoco || [])[1] || ""; }
   if (d.antecedencia !== undefined) m.antecedencia = String(Number(d.antecedencia) || 0);
   if (d.email_aviso !== undefined) m.email_aviso = lim_(d.email_aviso, 120);
   if (d.senha) { if (String(d.senha).length < 4) throw new Error("A senha precisa ter pelo menos 4 caracteres."); m.senha = hash_(d.senha); }
@@ -557,8 +557,10 @@ function livre_(N, H, ags, bl, pid, ini, minutos, ignorar, semAntecedencia) {
   var fim = ini + minutos * MIN, off = fuso_();
   var local = ini / MIN + off, minDia = ((local % 1440) + 1440) % 1440, dsem = ((Math.floor(local / 1440) + 4) % 7 + 7) % 7;
   if (H.dias.indexOf(dsem) < 0) return false;
+  var soW = H.so && H.so[dsem];
   H = hDia_(H, dsem);
   var a = minDia, b = minDia + minutos;
+  if (soW && soW.length && soW.indexOf(a) < 0 && !bl.some(function (k) { return (k.prof === pid || k.prof === "todos") && String(k.motivo || "").indexOf("SO:") === 0 && ini >= k.ini && ini < k.fim; })) return false;
   if (a < hm_(H.ini) || b > hm_(H.fim)) return false;
   if (H.almoco[0] && H.almoco[1] && a < hm_(H.almoco[1]) && b > hm_(H.almoco[0])) return false;
   if (!semAntecedencia && ini < Date.now() + (Number(N.antecedencia) || 0) * MIN) return false;

@@ -413,10 +413,14 @@ function bloqItem(k,fut){var d=new Date(k.ini),um=dia0(k.ini)===dia0(k.fim-1);
 var TB=null;function fechaTB(){if(TB){fechaModal(TB);TB=null}}
 function telaBloq(){var ag=Date.now(),L=(DB.bloq||[]).slice().sort(function(a,b){return a.ini-b.ini}),F=L.filter(function(k){return k.fim>ag}),V=L.filter(function(k){return k.fim<=ag}).reverse();
   function grupo(A,fut){var h='',mes='';A.forEach(function(k){var m=new Date(k.ini).toLocaleDateString("pt-BR",{month:"long",year:"numeric"});if(m!==mes){mes=m;h+='<p style="font-weight:800;margin:14px 0 2px;color:var(--ink2)">'+m.charAt(0).toUpperCase()+m.slice(1)+'</p>'}h+=bloqItem(k,fut)});return h}
-  TB=modal('<h2>🗂️ Horários bloqueados</h2><p class="sub">Aqui ficam os dias e horários em que a agenda ficou bloqueada para as clientes.</p>'+
+  var SW=DB.horario.so||{},sem=Object.keys(SW).filter(function(w){return SW[w]&&SW[w].length&&DB.horario.dias.indexOf(+w)>=0}).sort();
+  var hs=sem.length?'<h3 style="margin:14px 0 0">🔁 Toda semana</h3>'+sem.map(function(w){var prox=dia0(Date.now());while(new Date(prox).getDay()!==+w)prox=dia0(prox+30*36e5);
+    return '<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="line-height:1.4"><b>Toda '+DSEML[w]+'</b><br>Só atende às: '+SW[w].map(min2hm).join(", ")+'</div><div style="display:flex;gap:8px;margin-top:6px"><button type="button" class="btn sec min" onclick="fechaTB();formEscolher('+prox+')">Mudar</button><button type="button" class="btn sec min" onclick="libSem('+w+')">🔓 Desbloquear</button></div></div>'}).join(""):'';
+  TB=modal('<h2>🗂️ Horários bloqueados</h2><p class="sub">Aqui ficam os dias e horários em que a agenda ficou bloqueada para as clientes.</p>'+hs+
     '<h3 style="margin:14px 0 0">📅 Daqui para frente</h3>'+(F.length?grupo(F,true):'<p class="sub">Nenhum horário bloqueado daqui para frente.</p>')+
     (V.length?'<h3 style="margin:18px 0 0">🕘 Datas que já passaram</h3><p class="sub" style="margin:2px 0 0">Só para você consultar. Não muda nada na agenda.</p>'+grupo(V,false):'')+
     '<div class="acoes"><button type="button" class="btn sec" onclick="fechaTB()">Fechar</button></div>')}
+function libSem(w){if(!confirm("Desbloquear toda "+DSEML[w]+"? Ela volta a ter todos os horários."))return;var n=Object.assign({},DB.horario.so||{});delete n[w];fechaTB();P.acao("config",{horario:Object.assign({},DB.horario,{so:n})},"Pronto")}
 function libBloq(id){if(confirm("Tem certeza?"))fechaTB(),P.acao("desbloquear",{id:id},"Pronto")}
 function ajTempo(i){var m=lerTempo(i.value);if(m)i.value=tempoTxt(m);i.style.borderColor=m?"":"#C0392B"}
 function tempoOps(v){var L=[5,10,15,20,25,30,35,40,45,50,55];for(var m=60;m<=600;m+=15)L.push(m);v=+v||30;if(L.indexOf(v)<0){L.push(v);L.sort(function(a,b){return a-b})}return L.map(function(m){return '<option value="'+m+'"'+(m===v?" selected":"")+'>'+tempoTxt(m)+'</option>'}).join("")}
@@ -427,8 +431,10 @@ function bloqFaixas(k){if(!ehSO(k))return [{ini:k.ini,fim:k.fim}];var d=dia0(k.i
 function livreEm(db,pid,ini,dur,ignorar,semAntecedencia){
   var fim=ini+dur*6e4,d0=dia0(ini),H=db.horario,wd=new Date(ini).getDay();
   if(H.dias.indexOf(wd)<0)return false;
+  var soW=H.so&&H.so[wd];
   H=hDia(H,wd);
   var a=(ini-d0)/6e4,b=(fim-d0)/6e4;
+  if(soW&&soW.length&&soW.indexOf(a)<0&&!db.bloq.some(function(k){return ehSO(k)&&(k.prof===pid||k.prof==="todos")&&ini>=k.ini&&ini<k.fim}))return false;
   if(a<hm2min(H.ini)||b>hm2min(H.fim))return false;
   if(H.almoco&&H.almoco[0]&&H.almoco[1]&&a<hm2min(H.almoco[1])&&b>hm2min(H.almoco[0]))return false;
   if(!semAntecedencia&&ini<Date.now()+(db.antecedencia||0)*6e4)return false;
@@ -829,7 +835,7 @@ function formAg(a,t,pid){
     N.dia=dd;fechaModal(m)};
 }
 function formEscolher(dia0x){
-  var E={dia:dia0(dia0x||Date.now()),prof:profsAtivos().length>1?profsAtivos()[0].id:"todos",fora:{}};
+  var E={dia:dia0(dia0x||Date.now()),prof:profsAtivos().length>1?profsAtivos()[0].id:"todos",fora:{},sem:false};
   var m=modal('<h2>Escolher horários do dia</h2><p class="sub">Deixe dourados só os horários em que a cliente pode <b>começar</b>. Toque no <b>✕</b> para tirar os outros. Dica: toque em <b>Tirar todos</b> e depois nos horários que quer abrir.</p><div id="escC"></div><div class="acoes"><button class="btn pri" id="escOk">Salvar</button><button type="button" class="btn sec" id="escX">Cancelar</button></div>');
   function blocos(){var H=hDia(DB.horario,new Date(E.dia).getDay()),a=hm2min(H.ini),b=hm2min(H.fim),out=[],st=30;
     for(var x=a;x+st<=b;x+=st){if(H.almoco&&H.almoco[0]&&H.almoco[1]&&x<hm2min(H.almoco[1])&&x+st>hm2min(H.almoco[0]))continue;
@@ -838,24 +844,33 @@ function formEscolher(dia0x){
   function eDoDia(k){return !ehSO(k)&&(k.prof===E.prof||profsAtivos().length<=1)&&k.ini>=E.dia&&k.fim<=E.dia+864e5+36e5}
   function achaSO(){return DB.bloq.filter(function(k){return ehSO(k)&&k.prof===E.prof&&dia0(k.ini)===E.dia})[0]}
   function velhos(){return DB.bloq.filter(function(k){return eDoDia(k)})}
-  function carrega(){E.fora={};velhos().forEach(function(k){blocos().forEach(function(o){if(o.ini<k.fim&&o.fim>k.ini)E.fora[o.ini]=1})});var so=achaSO();if(so){var L=soLista(so);blocos().forEach(function(o){if(!o.ja&&L.indexOf(o.m)<0)E.fora[o.ini]=1})}}
+  function soSem(){var x=DB.horario.so;return x&&x[new Date(E.dia).getDay()]}
+  function carrega(){E.fora={};var so0=achaSO(),sw=soSem();E.sem=!!(sw&&!so0);if(E.sem){blocos().forEach(function(o){if(!o.ja&&sw.indexOf(o.m)<0)E.fora[o.ini]=1})}velhos().forEach(function(k){blocos().forEach(function(o){if(o.ini<k.fim&&o.fim>k.ini)E.fora[o.ini]=1})});var so=achaSO();if(so){var L=soLista(so);blocos().forEach(function(o){if(!o.ja&&L.indexOf(o.m)<0)E.fora[o.ini]=1})}}
   function desenha(){var hoje=dia0(Date.now()),h='';
     if(profsAtivos().length>1)h+='<label class="f full" style="margin-bottom:8px">Quem<select id="escP">'+profsAtivos().map(function(p){return '<option value="'+p.id+'"'+(p.id===E.prof?' selected':'')+'>'+esc(p.nome)+'</option>'}).join("")+'</select></label>';
     h+='<div class="esc-dias">';for(var i=0;i<21;i++){var d=hoje+i*864e5;d=dia0(d+3*36e5);h+='<button type="button" data-d="'+d+'" class="'+(d===E.dia?'on':'')+'">'+DSEM[new Date(d).getDay()]+'<small>'+dataCurta(d)+'</small></button>'}h+='</div>';
     var wd=new Date(E.dia).getDay();
     if(DB.horario.dias.indexOf(wd)<0){h+='<p class="vazio">Neste dia a agenda já fica fechada.</p>'}
-    else{var B=blocos();h+='<p style="font-weight:800;margin:4px 0 0">'+dataLonga(E.dia)+'</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn sec min" id="escTodos">Abrir todos</button><button type="button" class="btn sec min" id="escNenhum">Tirar todos</button></div><div class="esc-h">'+
+    else{var B=blocos();h+='<p style="font-weight:800;margin:4px 0 0">'+dataLonga(E.dia)+'</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn sec min" id="escTodos">Abrir todos</button><button type="button" class="btn sec min" id="escNenhum">Tirar todos</button></div><label style="display:flex;gap:10px;align-items:center;margin:12px 0 4px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer"><input type="checkbox" id="escSem" style="width:22px;height:22px"'+(E.sem?' checked':'')+'> 🔁 Repetir em toda '+DSEML[wd]+'</label><div class="esc-h">'+
       B.map(function(o){var fora=o.ja||E.fora[o.ini];return '<button type="button" data-i="'+o.ini+'" class="'+(fora?'fora':'')+(o.ja?' ja':'')+'"'+(o.ja?' title="Já bloqueado"':'')+'><span>'+min2hm(o.m)+'</span><i>'+(o.ja?'🔒':fora?'↺':'✕')+'</i></button>'}).join("")+'</div><p class="sub" style="margin:0">Cada horário dourado é a hora em que a cliente pode <b>começar</b>. Quanto tempo ela fica depende do serviço (ex.: 2h30). 🔒 = já estava bloqueado.</p>'}
     $("#escC",m).innerHTML=h;
     $$("#escC [data-d]",m).forEach(function(b){b.onclick=function(){E.dia=+b.dataset.d;carrega();desenha();var o=$("#escC .esc-dias .on",m);if(o)o.scrollIntoView({inline:"center",block:"nearest"})}});
     $$("#escC [data-i]",m).forEach(function(b){if(b.classList.contains("ja"))return;b.onclick=function(){var k=b.dataset.i;if(E.fora[k])delete E.fora[k];else E.fora[k]=1;desenha()}});
     var t=$("#escTodos",m);if(t)t.onclick=function(){E.fora={};desenha()};
     var n=$("#escNenhum",m);if(n)n.onclick=function(){blocos().forEach(function(o){if(!o.ja)E.fora[o.ini]=1});desenha()};
+    var cs=$("#escSem",m);if(cs)cs.onchange=function(){E.sem=cs.checked};
     var sp=$("#escP",m);if(sp)sp.onchange=function(){E.prof=sp.value;carrega();desenha()};
   }
   carrega();desenha();
   $("#escX",m).onclick=function(){fechaModal(m)};
   $("#escOk",m).onclick=function(){
+    if(E.sem){var BB2=blocos(),fic2=BB2.filter(function(o){return !o.ja&&!E.fora[o.ini]}),wd2=new Date(E.dia).getDay();
+      if(!fic2.length){alert("Para fechar toda "+DSEML[wd2]+", desmarque a "+DSEML[wd2]+" em Horário de atendimento.");return}
+      var novo=Object.assign({},DB.horario.so||{});if(fic2.length===BB2.filter(function(o){return !o.ja}).length)delete novo[wd2];else novo[wd2]=fic2.map(function(o){return o.m});
+      var ops2=[],so2=achaSO();if(so2)ops2.push({tipo:"desbloquear",id:so2.id});velhos().forEach(function(k){ops2.push({tipo:"desbloquear",id:k.id})});
+      var bt2=this;bt2.disabled=true;bt2.textContent="Salvando…";var j=0;
+      (function prox2(){if(j>=ops2.length){P.acao("config",{horario:Object.assign({},DB.horario,{so:novo})},"Pronto! Vale para toda "+DSEML[wd2]+".").then(function(){fechaModal(m)}).catch(function(){bt2.disabled=false;bt2.textContent="Salvar"});return}
+        var o=ops2[j++];o.token=P.tk;api("acao",o).then(prox2).catch(function(e){bt2.disabled=false;bt2.textContent="Salvar";if(!P.erro(e))alert(e.message)})})();return}
     var BB=blocos(),so=achaSO(),B=BB.filter(function(o){return !o.ja&&E.fora[o.ini]}),fic=BB.filter(function(o){return !o.ja&&!E.fora[o.ini]}),faixas=[];
     var V=velhos();if(!B.length&&!so&&!V.length){fechaModal(m);return}
     B.forEach(function(o){var u=faixas[faixas.length-1];if(u&&u.fim===o.ini)u.fim=o.fim;else faixas.push({ini:o.ini,fim:o.fim})});
@@ -960,7 +975,7 @@ function nConfig(){
       '<div class="card cfg"><h3>Equipe</h3><div id="pf">'+pf.map(function(p,i){return '<div class="lin" style="grid-template-columns:1fr 34px"><input value="'+esc(p.nome)+'" data-p="'+i+'" aria-label="Nome"><button class="x" data-pdel="'+i+'" aria-label="Remover">✕</button></div>'}).join("")+'</div><button class="btn sec min" id="pfAdd">+ Pessoa</button></div></div>'+
       '<div class="duas"><div class="card"><h3>Horário de atendimento</h3><div class="chips" id="dsem">'+DSEM.map(function(d,i){return '<label><input type="checkbox" value="'+i+'"'+(H.dias.indexOf(i)>=0?" checked":"")+'> '+d+'</label>'}).join("")+'</div><p></p><div class="g2"><label class="f">Abre<input type="time" id="hIni" value="'+H.ini+'"></label><label class="f">Fecha<input type="time" id="hFim" value="'+H.fim+'"></label><label class="f">Intervalo de<input type="time" id="aIni" value="'+(H.almoco[0]||"")+'"></label><label class="f">até<input type="time" id="aFim" value="'+(H.almoco[1]||"")+'"></label><label class="f full">Agendamento online com antecedência mínima de<select id="ante">'+[[0,"sem mínimo"],[10,"10 minutos"],[15,"15 minutos"],[20,"20 minutos"],[30,"30 minutos"],[45,"45 minutos"],[60,"1 hora"],[90,"1 hora e meia"],[120,"2 horas"],[180,"3 horas"],[240,"4 horas"],[360,"6 horas"],[720,"12 horas"],[1440,"1 dia"],[2880,"2 dias"]].map(function(o){return '<option value="'+o[0]+'"'+(DB.antecedencia===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></label></div>'+
       '<details id="espBox" style="margin-top:12px"'+(Object.keys(H.esp||{}).length?' open':'')+'><summary style="cursor:pointer;font-weight:800">🕐 Algum dia com horário diferente?</summary><p class="sub" style="margin:6px 0">Ex.: domingo só até as 13h. Preencha só o dia que muda. Deixe em branco para usar o horário normal. Nesses dias não tem intervalo.</p>'+
-      DSEM.map(function(d,i){var e=(H.esp||{})[i]||["",""];return '<div style="display:grid;grid-template-columns:44px 1fr 1fr;gap:8px;align-items:center;margin-bottom:6px"><b>'+d+'</b><input type="time" data-ei="'+i+'" value="'+e[0]+'" aria-label="'+d+' abre"><input type="time" data-ef="'+i+'" value="'+e[1]+'" aria-label="'+d+' fecha"></div>'}).join("")+'</details><div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><b style="font-size:17px">📅 Fechar ou mudar um dia</b><p class="sub" style="margin:4px 0 10px">Para abrir ou tirar horários de uma data só, sem mudar as outras semanas.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sec" onclick="formEscolher()">✕ Escolher horários do dia</button><button type="button" class="btn sec" onclick="formBloq()">🔒 Bloquear um horário</button><button type="button" class="btn sec" onclick="telaBloq()">🗂️ Horários bloqueados ('+(DB.bloq||[]).length+')</button></div></div></div>'+
+      DSEM.map(function(d,i){var e=(H.esp||{})[i]||["",""];return '<div style="display:grid;grid-template-columns:44px 1fr 1fr;gap:8px;align-items:center;margin-bottom:6px"><b>'+d+'</b><input type="time" data-ei="'+i+'" value="'+e[0]+'" aria-label="'+d+' abre"><input type="time" data-ef="'+i+'" value="'+e[1]+'" aria-label="'+d+' fecha"></div>'}).join("")+'</details><div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)"><b style="font-size:17px">📅 Fechar ou mudar um dia</b><p class="sub" style="margin:4px 0 10px">Para abrir ou tirar horários de uma data só, sem mudar as outras semanas.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn sec" onclick="formEscolher()">✕ Escolher horários do dia</button><button type="button" class="btn sec" onclick="formBloq()">🔒 Bloquear um horário</button><button type="button" class="btn sec" onclick="telaBloq()">🗂️ Horários bloqueados ('+((DB.bloq||[]).length+Object.keys(DB.horario.so||{}).length)+')</button></div></div></div>'+
       '<div class="card"><h3>Seu negócio</h3><div class="g2"><label class="f full">Nome<input id="nNome" value="'+esc(N2.nome)+'"></label><label class="f full">Endereço<input id="nEnd" value="'+esc(N2.end)+'"></label><label class="f">WhatsApp do negócio (recebe os avisos das clientes)<input id="nTel" inputmode="tel" placeholder="(19) 99999-9999" value="'+esc(N2.tel)+'"></label><label class="f">Instagram<input id="nIg" value="'+esc(N2.insta)+'"></label><label class="f full">E-mail que recebe aviso de agendamento<input id="nMail" type="email" value="'+esc(DB.email_aviso||"")+'"></label><label class="f full">Nova senha do painel (deixe vazio para manter)<input id="nSenha" type="password" autocomplete="new-password"></label></div></div></div>'+
       '<div class="salvaFixo"><button class="btn sol" id="cfgOk">Salvar alterações</button></div>';
     $("#svAdd").onclick=function(){coletar();sv.push({nome:"Novo serviço",min:30,preco:0,ativo:true});desenha()};
@@ -969,7 +984,7 @@ function nConfig(){
     $$("[data-pdel]").forEach(function(b){b.onclick=function(){coletar();if(pf.length>1)pf.splice(+b.dataset.pdel,1);desenha()}});
     var cds=$$("#negCorpo .card");cds.slice(0,-1).forEach(function(c){var w=document.createElement("div");w.className="salvaCard";w.innerHTML='<button type="button" class="btn sec min">💾 Salvar</button>';c.appendChild(w);var bb=w.firstChild;bb.onclick=function(){var ok=$("#cfgOk");if(!ok||ok.disabled)return;bb.disabled=true;bb.textContent="Salvando…";ok.click();var t=setInterval(function(){var o=$("#cfgOk");if(!o||!o.disabled||!document.body.contains(bb)){clearInterval(t);bb.disabled=false;bb.textContent="💾 Salvar"}},300)}});
     $("#cfgOk").onclick=function(){coletar();var b=this;b.disabled=true;b.textContent="Salvando…";
-      var dados={servicos:sv,profs:pf,horario:{dias:$$("#dsem input:checked").map(function(i){return +i.value}),ini:$("#hIni").value||H.ini,fim:$("#hFim").value||H.fim,almoco:[$("#aIni").value,$("#aFim").value],esp:espLer()},antecedencia:+$("#ante").value,
+      var dados={servicos:sv,profs:pf,horario:{dias:$$("#dsem input:checked").map(function(i){return +i.value}),ini:$("#hIni").value||H.ini,fim:$("#hFim").value||H.fim,almoco:[$("#aIni").value,$("#aFim").value],esp:espLer(),so:DB.horario.so||{}},antecedencia:+$("#ante").value,
         negocio:{nome:$("#nNome").value.trim()||N2.nome,end:$("#nEnd").value.trim(),tel:$("#nTel").value.trim(),insta:$("#nIg").value.trim()},email_aviso:$("#nMail").value.trim()};
       var ruim=$$("[data-ei]").filter(function(x){var f=$('[data-ef="'+x.dataset.ei+'"]').value;return (x.value||f)&&!(x.value&&f&&x.value<f)})[0];
       if(ruim){alert("Confira o horário diferente de "+DSEM[+ruim.dataset.ei]+": coloque a hora que abre e a hora que fecha.");b.disabled=false;b.textContent="Salvar alterações";return}

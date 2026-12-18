@@ -298,6 +298,30 @@ var ACOES = {
     return { ok: true, token: novoToken_(N.n), nome: String(N.nome) };
   },
 
+  esqueci: function (d) {
+    var N = negocio_(d.n);
+    tentativa_("rs_" + N.n);
+    var para = String(N.email_dono || N.email_aviso || "").trim();
+    if (!para) throw new Error("Esta agenda não tem e-mail cadastrado. Fale com a DayIA pelo WhatsApp (19) 99938-9118 para criar uma senha nova.");
+    var cod = String(Math.floor(100000 + Math.random() * 900000));
+    CacheService.getScriptCache().put("rs_" + N.n, hash_(cod), 900);
+    errou_("rs_" + N.n);
+    enviar_(para, "Código para criar uma nova senha", "<p>Olá!</p><p>Seu código para criar uma nova senha da agenda <b>" + esc_(String(N.nome)) + "</b> é:</p><p style='font-size:28px;font-weight:bold;letter-spacing:4px'>" + cod + "</p><p>Ele vale por 15 minutos. Se não foi você que pediu, é só ignorar este e-mail.</p>", "Agenda Fácil");
+    var m = para.replace(/^(.{2}).*(@.*)$/, "$1•••$2");
+    return { ok: true, email: m };
+  },
+
+  redefinir: function (d) {
+    var N = negocio_(d.n), c = CacheService.getScriptCache(), h = c.get("rs_" + N.n);
+    tentativa_("rd_" + N.n);
+    if (!h || hash_(String(d.codigo || "").trim()) !== h) { errou_("rd_" + N.n); throw new Error("Código errado ou vencido. Peça um código novo."); }
+    var nova = String(d.senha || "");
+    if (nova.length < 4) throw new Error("A senha precisa ter pelo menos 4 caracteres.");
+    atualizarNeg_(N.n, { senha: hash_(nova) });
+    c.remove("rs_" + N.n); acertou_("rd_" + N.n);
+    return { ok: true, token: novoToken_(N.n), nome: String(N.nome) };
+  },
+
   painel: function (d) {
     var n = sessao_(d), N = negocio_(n), lib = liberado_(N);
     var v = versao_(n);

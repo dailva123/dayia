@@ -651,9 +651,24 @@ var P={tk:null,v:0,ids:null,recs:null,
   },
   login:function(msg){
     parar();
-    $("#app").innerHTML='<div class="caixa card"><h2>Painel do negócio</h2><p class="sub">Digite a senha do painel.</p>'+(msg?'<p class="erro">'+esc(msg)+'</p>':'')+'<form id="fLog"><label class="f">Senha<input name="senha" type="password" required autocomplete="current-password"></label><p></p><button class="btn pri" id="bLog">Entrar</button></form></div>';
+    $("#app").innerHTML='<div class="caixa card"><h2>Painel do negócio</h2><p class="sub">Digite a senha do painel.</p>'+(msg?'<p class="erro">'+esc(msg)+'</p>':'')+'<form id="fLog"><label class="f">Senha<input name="senha" type="password" required autocomplete="current-password"></label><p></p><button class="btn pri" id="bLog">Entrar</button></form><p style="margin:16px 0 0;text-align:center"><a href="#" id="bEsq" style="font-weight:700;font-size:17px">Esqueci minha senha</a></p></div>';
+    $("#bEsq").onclick=function(e){e.preventDefault();P.esqueci()};
     $("#fLog").onsubmit=function(e){e.preventDefault();var b=$("#bLog");b.disabled=true;b.textContent="Entrando…";somLiberar();
       api("login",{senha:this.senha.value}).then(function(j){P.tk=j.token;ls("ag-tk-"+NEG,j.token);P.iniciar()}).catch(function(e){P.login(e.message)})};
+  },
+  esqueci:function(){
+    parar();
+    $("#app").innerHTML='<div class="caixa card"><h2>Criar uma nova senha</h2><p class="sub">Vamos mandar um código para o e-mail cadastrado nesta agenda.</p><button class="btn pri" id="bCod">Enviar código para o meu e-mail</button><p style="margin:14px 0 0;text-align:center"><a href="#" id="bVolt">Voltar</a></p></div>';
+    $("#bVolt").onclick=function(e){e.preventDefault();P.login()};
+    $("#bCod").onclick=function(){var b=this;b.disabled=true;b.textContent="Enviando…";
+      api("esqueci",{}).then(function(j){P.redef(j.email)}).catch(function(e){b.disabled=false;b.textContent="Enviar código para o meu e-mail";alert(e.message)})};
+  },
+  redef:function(em,msg){
+    $("#app").innerHTML='<div class="caixa card"><h2>Criar uma nova senha</h2><p class="sub">Mandamos um código de 6 números para <b>'+esc(em||"o seu e-mail")+'</b>. Olhe também a caixa de spam.</p>'+(msg?'<p class="erro">'+esc(msg)+'</p>':'')+'<form id="fRd"><label class="f">Código do e-mail<input name="codigo" inputmode="numeric" maxlength="6" required autocomplete="one-time-code"></label><label class="f">Nova senha<input name="senha" type="password" required minlength="4" autocomplete="new-password"></label><label class="f">Repita a nova senha<input name="senha2" type="password" required minlength="4" autocomplete="new-password"></label><p></p><button class="btn pri" id="bRd">Salvar nova senha</button></form><p style="margin:14px 0 0;text-align:center"><a href="#" id="bNov">Não chegou? Mandar outro código</a></p></div>';
+    $("#bNov").onclick=function(e){e.preventDefault();P.esqueci()};
+    $("#fRd").onsubmit=function(e){e.preventDefault();var f=this;if(f.senha.value!==f.senha2.value){alert("As duas senhas estão diferentes.");return}
+      var b=$("#bRd");b.disabled=true;b.textContent="Salvando…";
+      api("redefinir",{codigo:f.codigo.value,senha:f.senha.value}).then(function(j){P.tk=j.token;ls("ag-tk-"+NEG,j.token);toast("Senha nova salva!");P.iniciar()}).catch(function(e){P.redef(em,e.message)})};
   },
   sair:function(){try{if(P.tk)api("sair",{token:P.tk}).catch(function(){})}catch(e){}ls("ag-tk-"+NEG,null);P.tk=null;P.login()},
   erro:function(e){if(e&&e.servidor&&e.message==="SESSAO"){ls("ag-tk-"+NEG,null);P.login("Sua sessão expirou. Entre de novo.");return true}return false},
@@ -1272,5 +1287,7 @@ function avisarCli(a,o){
 })();
 </script>
 
+<style id="olho-css">.olho-w{position:relative;display:block}.olho-w input{padding-right:54px!important;width:100%;box-sizing:border-box}.olho-b{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:22px;padding:6px 8px;cursor:pointer;line-height:1}</style>
+<script id="olho-js">(function(){function f(i){if(i.dataset.olho)return;i.dataset.olho="1";var w=document.createElement("span");w.className="olho-w";i.parentNode.insertBefore(w,i);w.appendChild(i);var b=document.createElement("button");b.type="button";b.className="olho-b";b.setAttribute("aria-label","Mostrar senha");b.textContent="👁️";b.onclick=function(){var v=i.type==="password";i.type=v?"text":"password";b.textContent=v?"🙈":"👁️";b.setAttribute("aria-label",v?"Esconder senha":"Mostrar senha")};w.appendChild(b)}function t(){document.querySelectorAll('input[type=password]').forEach(f)}new MutationObserver(t).observe(document.documentElement,{childList:true,subtree:true});t()})();</script>
 </body>
 </html>

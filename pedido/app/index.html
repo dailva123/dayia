@@ -768,5 +768,7 @@ if(DEMO&&!EMBED)$("#demoBar").hidden=false;if(EMBED){document.documentElement.cl
 </script>
 
 
+<style id="olho-css">.olho-w{position:relative;display:block}.olho-w input{padding-right:54px!important;width:100%;box-sizing:border-box}.olho-b{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;font-size:22px;padding:6px 8px;cursor:pointer;line-height:1}</style>
+<script id="olho-js">(function(){function f(i){if(i.dataset.olho)return;i.dataset.olho="1";var w=document.createElement("span");w.className="olho-w";i.parentNode.insertBefore(w,i);w.appendChild(i);var b=document.createElement("button");b.type="button";b.className="olho-b";b.setAttribute("aria-label","Mostrar senha");b.textContent="👁️";b.onclick=function(){var v=i.type==="password";i.type=v?"text":"password";b.textContent=v?"🙈":"👁️";b.setAttribute("aria-label",v?"Esconder senha":"Mostrar senha")};w.appendChild(b)}function t(){document.querySelectorAll('input[type=password]').forEach(f)}new MutationObserver(t).observe(document.documentElement,{childList:true,subtree:true});t()})();</script>
 </body>
 </html>

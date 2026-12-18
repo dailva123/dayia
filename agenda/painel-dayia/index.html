@@ -118,6 +118,7 @@ function proxHtml(L){
     return '<div class="it"><div class="dt">'+("0"+d.getDate()).slice(-2)+'<small>'+d.toLocaleDateString("pt-BR",{month:"short"}).replace(".","")+'</small></div><div class="in"><b>'+esc(x.nome)+'</b>'+q+'</div>'+(w?'<a class="wa2" target="_blank" rel="noopener" href="https://wa.me/'+w+'?text='+encodeURIComponent(msgVenc(x,o.f))+'">💬 Avisar</a>':'')+'</div>'}).join("")+'</div>';
 }
 function tela(){
+  DB.negocios.forEach(function(x){x.e=estado(x)});
   if(F.f==="arquivadas"){telaArq();return}
   DB.negocios.forEach(function(x){x.e=estado(x)});var L=DB.negocios.filter(function(x){return !arq(x.n)}),nArq=DB.negocios.length-L.length;
   var pag=L.filter(function(x){return x.situacao==="ativo"});

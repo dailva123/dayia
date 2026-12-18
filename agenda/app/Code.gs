@@ -209,7 +209,7 @@ var ACOES = {
     if (!liberado_(N).ok) return { ok: true, bloqueado: true, negocio: { nome: String(N.nome) } };
     var ocup = agendamentos_(N.n).filter(function (a) { return a.status !== "cancelado" && a.fim > agora - DIA && a.ini < agora + 45 * DIA; })
       .map(function (a) { return { prof: a.prof, ini: a.ini, fim: a.fim }; });
-    var bloq = bloqueios_(N.n).filter(function (b) { return b.fim > agora; }).map(function (b) { return { prof: b.prof, ini: b.ini, fim: b.fim }; });
+    var bloq = bloqueios_(N.n).filter(function (b) { return b.fim > agora; }).map(function (b) { return { prof: b.prof, ini: b.ini, fim: b.fim, motivo: b.motivo.indexOf("SO:") === 0 ? b.motivo : "" }; });
     return { ok: true, negocio: publicoNeg_(N), segmento: N.segmento, horario: horario_(N), passo: Number(N.passo) || 15, antecedencia: Number(N.antecedencia) || 0,
       cancelar_ate: Number(N.cancelar_ate) || 0, servicos: servicos_(N.n, true), profs: equipe_(N.n, true), ocupados: ocup, bloq: bloq,
       promos: promos_(N.n).filter(function (p) { return p.tipo === "ultima" || p.ate > agora; }) };
@@ -391,7 +391,7 @@ var ACOES = {
         case "bloquear":
           var bi = Number(d.ini), bf = Number(d.fim);
           if (!(bf > bi)) throw new Error("O horário final precisa ser depois do inicial.");
-          inserir_("Bloqueios", { negocio: n, id: "b" + agora, prof: String(d.prof || "todos"), ini: bi, fim: bf, quando: legivel_(bi) + " até " + legivel_(bf), motivo: lim_(d.motivo, 80) });
+          inserir_("Bloqueios", { negocio: n, id: "b" + agora, prof: String(d.prof || "todos"), ini: bi, fim: bf, quando: legivel_(bi) + " até " + legivel_(bf), motivo: lim_(d.motivo, 400) });
           break;
         case "desbloquear":
           apagarLinha_("Bloqueios", n, String(d.id));
@@ -563,7 +563,7 @@ function livre_(N, H, ags, bl, pid, ini, minutos, ignorar, semAntecedencia) {
   if (H.almoco[0] && H.almoco[1] && a < hm_(H.almoco[1]) && b > hm_(H.almoco[0])) return false;
   if (!semAntecedencia && ini < Date.now() + (Number(N.antecedencia) || 0) * MIN) return false;
   for (var i = 0; i < ags.length; i++) { var x = ags[i]; if (x.prof !== pid || x.status === "cancelado" || (ignorar != null && x.id === ignorar)) continue; if (ini < x.fim && fim > x.ini) return false; }
-  for (var j = 0; j < bl.length; j++) { var k = bl[j]; if (k.prof !== pid && k.prof !== "todos") continue; if (ini < k.fim && fim > k.ini) return false; }
+  for (var j = 0; j < bl.length; j++) { var k = bl[j]; if (k.prof !== pid && k.prof !== "todos") continue; if (String(k.motivo || "").indexOf("SO:") === 0) { if (ini >= k.ini && ini < k.fim && String(k.motivo).slice(3).split(",").map(Number).indexOf(a) < 0) return false; continue; } if (ini < k.fim && fim > k.ini) return false; }
   return true;
 }
 var FUSO_CACHE = null;

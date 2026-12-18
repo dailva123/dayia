@@ -407,6 +407,10 @@ function profsAtivos(){return DB.profs.filter(function(p){return p.ativo})}
 /* disponibilidade (a página mostra só o que está livre; o servidor confere de novo na hora de salvar) */
 function hDia(H,wd){var e=H.esp&&H.esp[wd];return e?{ini:e[0],fim:e[1],almoco:["",""],dias:H.dias}:H}
 function hFaixa(H){var a=hm2min(H.ini),b=hm2min(H.fim);Object.keys(H.esp||{}).forEach(function(k){a=Math.min(a,hm2min(H.esp[k][0]));b=Math.max(b,hm2min(H.esp[k][1]))});return {ini:min2hm(a),fim:min2hm(b)}}
+function ehSO(k){return String(k&&k.motivo||"").indexOf("SO:")===0}
+function soLista(k){return String(k.motivo).slice(3).split(",").filter(Boolean).map(Number)}
+function soTxt(k){return "Só estes horários: "+soLista(k).map(min2hm).join(", ")}
+function bloqFaixas(k){if(!ehSO(k))return [{ini:k.ini,fim:k.fim}];var d=dia0(k.ini),L=soLista(k),out=[];for(var t=k.ini;t<k.fim;t+=18e5){if(L.indexOf((t-d)/6e4)>=0)continue;var u=out[out.length-1];if(u&&u.fim===t)u.fim=t+18e5;else out.push({ini:t,fim:t+18e5})}return out}
 function livreEm(db,pid,ini,dur,ignorar,semAntecedencia){
   var fim=ini+dur*6e4,d0=dia0(ini),H=db.horario,wd=new Date(ini).getDay();
   if(H.dias.indexOf(wd)<0)return false;
@@ -416,7 +420,7 @@ function livreEm(db,pid,ini,dur,ignorar,semAntecedencia){
   if(H.almoco&&H.almoco[0]&&H.almoco[1]&&a<hm2min(H.almoco[1])&&b>hm2min(H.almoco[0]))return false;
   if(!semAntecedencia&&ini<Date.now()+(db.antecedencia||0)*6e4)return false;
   for(var i=0;i<db.ags.length;i++){var x=db.ags[i];if(x.prof!==pid||x.status==="cancelado"||(ignorar!=null&&x.id===ignorar))continue;if(ini<x.fim&&fim>x.ini)return false}
-  for(var j=0;j<db.bloq.length;j++){var k=db.bloq[j];if(k.prof!==pid&&k.prof!=="todos")continue;if(ini<k.fim&&fim>k.ini)return false}
+  for(var j=0;j<db.bloq.length;j++){var k=db.bloq[j];if(k.prof!==pid&&k.prof!=="todos")continue;if(ehSO(k)){if(ini>=k.ini&&ini<k.fim&&soLista(k).indexOf(a)<0)return false;continue}if(ini<k.fim&&fim>k.ini)return false}
   return true;
 }
 function horarios(dia,dur,pid){
@@ -734,7 +738,7 @@ function nAgenda(){
   if(!aberto&&!doDia.length)h+='<div class="card vazio">Fechado neste dia.</div>';
   else if(N.vis==="lista"){
     var blD=DB.bloq.filter(function(k){return k.fim>d&&k.ini<d+864e5});
-    h+='<div class="card lista">'+blD.map(function(k){return '<div class="it"><span class="hr">🔒</span><div class="info"><b>'+esc(k.motivo||"Horário bloqueado")+'</b><br><small>'+(k.prof==="todos"?"Todos":esc(prof(k.prof).nome))+' · '+hm(Math.max(k.ini,d))+' até '+hm(Math.min(k.fim,d+864e5-6e4))+'</small></div><button class="btn sec min" data-bloq="'+esc(k.id)+'">Liberar</button></div>'}).join("")+(doDia.length?doDia.map(function(a){var sv=serv(a.serv);return '<div class="it"><span class="hr">'+hm(a.ini)+'</span><span style="width:10px;height:10px;border-radius:50%;background:'+sv.cor+'"></span><div class="info"><b>'+esc(a.cli)+(a.pet?' · 🐾 '+esc(a.pet):'')+(a.recado_novo?' <span class="tag t-warn">💬 recado</span>':'')+'</b><br><small>'+esc(a.servico_nome||sv.nome)+' · '+esc(prof(a.prof).nome)+' · '+(a.origem==="online"?"agendou online":"agendado no balcão")+'</small></div>'+stTag(a.status)+'<button class="btn sec min" data-a="'+a.id+'">Abrir</button></div>'}).join(""):(blD.length?'':'<p class="vazio">Nenhum horário neste dia.</p>'))+'</div>';
+    h+='<div class="card lista">'+blD.map(function(k){return '<div class="it"><span class="hr">🔒</span><div class="info"><b>'+esc(ehSO(k)?soTxt(k):(k.motivo||"Horário bloqueado"))+'</b><br><small>'+(k.prof==="todos"?"Todos":esc(prof(k.prof).nome))+' · '+hm(Math.max(k.ini,d))+' até '+hm(Math.min(k.fim,d+864e5-6e4))+'</small></div><button class="btn sec min" data-bloq="'+esc(k.id)+'">Liberar</button></div>'}).join("")+(doDia.length?doDia.map(function(a){var sv=serv(a.serv);return '<div class="it"><span class="hr">'+hm(a.ini)+'</span><span style="width:10px;height:10px;border-radius:50%;background:'+sv.cor+'"></span><div class="info"><b>'+esc(a.cli)+(a.pet?' · 🐾 '+esc(a.pet):'')+(a.recado_novo?' <span class="tag t-warn">💬 recado</span>':'')+'</b><br><small>'+esc(a.servico_nome||sv.nome)+' · '+esc(prof(a.prof).nome)+' · '+(a.origem==="online"?"agendou online":"agendado no balcão")+'</small></div>'+stTag(a.status)+'<button class="btn sec min" data-a="'+a.id+'">Abrir</button></div>'}).join(""):(blD.length?'':'<p class="vazio">Nenhum horário neste dia.</p>'))+'</div>';
   }else{
     var alt=(fim-ini)*PX,agora=(Date.now()-d)/6e4;
     h+='<div class="grade"><div class="gtab" style="grid-template-columns:52px repeat('+profsV.length+',minmax(150px,1fr))"><div class="gcab" style="justify-content:center">🕒</div>'+
@@ -746,7 +750,7 @@ function nAgenda(){
       for(var m=ini;m<fim;m+=30)h+='<div class="lin'+(m%60?" meia":"")+'" style="top:'+((m-ini)*PX)+'px"></div>';
       for(var m2=ini;m2<fim;m2+=30)h+='<div class="livre" data-t="'+(d+m2*6e4)+'" data-p="'+p.id+'" style="top:'+((m2-ini)*PX)+'px;height:'+(30*PX)+'px" title="Agendar '+min2hm(m2)+'"></div>';
       if(H.almoco&&H.almoco[0]&&H.almoco[1]){var a0=hm2min(H.almoco[0]),a1=hm2min(H.almoco[1]);h+='<div class="fecha" style="top:'+((a0-ini)*PX)+'px;height:'+((a1-a0)*PX)+'px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--mute)">intervalo</div>'}
-      DB.bloq.filter(function(k){return (k.prof===p.id||k.prof==="todos")&&k.fim>d&&k.ini<d+864e5}).forEach(function(k){var t0=Math.max(ini,(k.ini-d)/6e4),t1=Math.min(fim,(k.fim-d)/6e4);if(t1>t0)h+='<div class="fecha" style="top:'+((t0-ini)*PX)+'px;height:'+((t1-t0)*PX)+'px;z-index:2;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink2);font-weight:700;cursor:pointer" data-bloq="'+esc(k.id)+'">🔒 '+esc(k.motivo||"bloqueado")+'</div>'});
+      DB.bloq.filter(function(k){return (k.prof===p.id||k.prof==="todos")&&k.fim>d&&k.ini<d+864e5}).forEach(function(k){bloqFaixas(k).forEach(function(f){var t0=Math.max(ini,(f.ini-d)/6e4),t1=Math.min(fim,(f.fim-d)/6e4);if(t1>t0)h+='<div class="fecha" style="top:'+((t0-ini)*PX)+'px;height:'+((t1-t0)*PX)+'px;z-index:2;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink2);font-weight:700;cursor:pointer" data-bloq="'+esc(k.id)+'">🔒 '+esc(ehSO(k)?"Fechado":(k.motivo||"bloqueado"))+'</div>'})});
       doDia.filter(function(a){return a.prof===p.id}).forEach(function(a){var sv=serv(a.serv),t0=(a.ini-d)/6e4,hh=Math.max(22,(a.fim-a.ini)/6e4*PX-2);
         h+='<button class="ag '+a.status+(a.id===N.novo?" novo":"")+'" data-a="'+a.id+'" style="top:'+((t0-ini)*PX+1)+'px;height:'+hh+'px;background:'+corClara(sv.cor)+';border-left-color:'+sv.cor+'"><b>'+hm(a.ini)+' '+esc(a.cli)+(a.recado_novo?' 💬':'')+'</b><small>'+esc(a.servico_nome||sv.nome)+(a.pet?' · 🐾 '+esc(a.pet):'')+'</small>'+(hh>50?'<small>'+(STN[a.status]||[""])[0]+(a.origem==="online"?' · online':'')+'</small>':'')+'</button>'});
       if(agora>ini&&agora<fim)h+='<div class="agora" style="top:'+((agora-ini)*PX)+'px"></div>';
@@ -811,11 +815,14 @@ function formAg(a,t,pid){
 }
 function formEscolher(dia0x){
   var E={dia:dia0(dia0x||Date.now()),prof:profsAtivos().length>1?profsAtivos()[0].id:"todos",fora:{}};
-  var m=modal('<h2>Escolher horários do dia</h2><p class="sub">Toque no <b>✕</b> para tirar os horários que você <b>não</b> vai atender. Os que ficarem dourados continuam abertos para as clientes.</p><div id="escC"></div><div class="acoes"><button class="btn pri" id="escOk">Salvar</button><button type="button" class="btn sec" id="escX">Cancelar</button></div>');
+  var m=modal('<h2>Escolher horários do dia</h2><p class="sub">Deixe dourados só os horários em que a cliente pode <b>começar</b>. Toque no <b>✕</b> para tirar os outros. Dica: toque em <b>Tirar todos</b> e depois nos horários que quer abrir.</p><div id="escC"></div><div class="acoes"><button class="btn pri" id="escOk">Salvar</button><button type="button" class="btn sec" id="escX">Cancelar</button></div>');
   function blocos(){var H=hDia(DB.horario,new Date(E.dia).getDay()),a=hm2min(H.ini),b=hm2min(H.fim),out=[],st=30;
     for(var x=a;x+st<=b;x+=st){if(H.almoco&&H.almoco[0]&&H.almoco[1]&&x<hm2min(H.almoco[1])&&x+st>hm2min(H.almoco[0]))continue;
-      var i=E.dia+x*6e4,f=i+st*6e4,ja=DB.bloq.some(function(k){return (E.prof==="todos"||k.prof===E.prof||k.prof==="todos")&&i<k.fim&&f>k.ini});
+      var i=E.dia+x*6e4,f=i+st*6e4,ja=DB.bloq.some(function(k){return !ehSO(k)&&!(k.motivo==="Fechado neste dia"&&k.prof===E.prof&&dia0(k.ini)===E.dia)&&(E.prof==="todos"||k.prof===E.prof||k.prof==="todos")&&i<k.fim&&f>k.ini});
       out.push({m:x,ini:i,fim:f,ja:ja})}return out}
+  function achaSO(){return DB.bloq.filter(function(k){return ehSO(k)&&k.prof===E.prof&&dia0(k.ini)===E.dia})[0]}
+  function velhos(){return DB.bloq.filter(function(k){return k.motivo==="Fechado neste dia"&&k.prof===E.prof&&dia0(k.ini)===E.dia})}
+  function carrega(){E.fora={};velhos().forEach(function(k){blocos().forEach(function(o){if(o.ini<k.fim&&o.fim>k.ini)E.fora[o.ini]=1})});var so=achaSO();if(so){var L=soLista(so);blocos().forEach(function(o){if(!o.ja&&L.indexOf(o.m)<0)E.fora[o.ini]=1})}}
   function desenha(){var hoje=dia0(Date.now()),h='';
     if(profsAtivos().length>1)h+='<label class="f full" style="margin-bottom:8px">Quem<select id="escP">'+profsAtivos().map(function(p){return '<option value="'+p.id+'"'+(p.id===E.prof?' selected':'')+'>'+esc(p.nome)+'</option>'}).join("")+'</select></label>';
     h+='<div class="esc-dias">';for(var i=0;i<21;i++){var d=hoje+i*864e5;d=dia0(d+3*36e5);h+='<button type="button" data-d="'+d+'" class="'+(d===E.dia?'on':'')+'">'+DSEM[new Date(d).getDay()]+'<small>'+dataCurta(d)+'</small></button>'}h+='</div>';
@@ -824,23 +831,26 @@ function formEscolher(dia0x){
     else{var B=blocos();h+='<p style="font-weight:800;margin:4px 0 0">'+dataLonga(E.dia)+'</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn sec min" id="escTodos">Abrir todos</button><button type="button" class="btn sec min" id="escNenhum">Tirar todos</button></div><div class="esc-h">'+
       B.map(function(o){var fora=o.ja||E.fora[o.ini];return '<button type="button" data-i="'+o.ini+'" class="'+(fora?'fora':'')+(o.ja?' ja':'')+'"'+(o.ja?' title="Já bloqueado"':'')+'><span>'+min2hm(o.m)+'</span><i>'+(o.ja?'🔒':fora?'↺':'✕')+'</i></button>'}).join("")+'</div><p class="sub" style="margin:0">Cada horário vale 30 minutos. 🔒 = já estava bloqueado.</p>'}
     $("#escC",m).innerHTML=h;
-    $$("#escC [data-d]",m).forEach(function(b){b.onclick=function(){E.dia=+b.dataset.d;E.fora={};desenha();var o=$("#escC .esc-dias .on",m);if(o)o.scrollIntoView({inline:"center",block:"nearest"})}});
+    $$("#escC [data-d]",m).forEach(function(b){b.onclick=function(){E.dia=+b.dataset.d;carrega();desenha();var o=$("#escC .esc-dias .on",m);if(o)o.scrollIntoView({inline:"center",block:"nearest"})}});
     $$("#escC [data-i]",m).forEach(function(b){if(b.classList.contains("ja"))return;b.onclick=function(){var k=b.dataset.i;if(E.fora[k])delete E.fora[k];else E.fora[k]=1;desenha()}});
     var t=$("#escTodos",m);if(t)t.onclick=function(){E.fora={};desenha()};
     var n=$("#escNenhum",m);if(n)n.onclick=function(){blocos().forEach(function(o){if(!o.ja)E.fora[o.ini]=1});desenha()};
-    var sp=$("#escP",m);if(sp)sp.onchange=function(){E.prof=sp.value;E.fora={};desenha()};
+    var sp=$("#escP",m);if(sp)sp.onchange=function(){E.prof=sp.value;carrega();desenha()};
   }
-  desenha();
+  carrega();desenha();
   $("#escX",m).onclick=function(){fechaModal(m)};
   $("#escOk",m).onclick=function(){
-    var B=blocos().filter(function(o){return !o.ja&&E.fora[o.ini]}),faixas=[];
-    if(!B.length){fechaModal(m);return}
+    var BB=blocos(),so=achaSO(),B=BB.filter(function(o){return !o.ja&&E.fora[o.ini]}),fic=BB.filter(function(o){return !o.ja&&!E.fora[o.ini]}),faixas=[];
+    var V=velhos();if(!B.length&&!so&&!V.length){fechaModal(m);return}
     B.forEach(function(o){var u=faixas[faixas.length-1];if(u&&u.fim===o.ini)u.fim=o.fim;else faixas.push({ini:o.ini,fim:o.fim})});
-    var conf=ativos().filter(function(x){return (E.prof==="todos"||x.prof===E.prof)&&x.status!=="concluido"&&faixas.some(function(f){return x.ini<f.fim&&x.fim>f.ini})});
+    var conf=ativos().filter(function(x){return (E.prof==="todos"||x.prof===E.prof)&&x.status!=="concluido"&&faixas.some(function(f){return x.ini<f.fim&&x.fim>f.ini})&&!fic.some(function(o){return o.ini===x.ini})});
     if(conf.length&&!confirm("Já tem "+conf.length+" cliente(s) marcada(s) em horário que você tirou. O horário dela continua na agenda: avise para remarcar. Salvar mesmo assim?"))return;
+    var ops=[];if(so)ops.push({tipo:"desbloquear",id:so.id});V.forEach(function(k){ops.push({tipo:"desbloquear",id:k.id})});
+    if(B.length&&!fic.length)faixas.forEach(function(f){ops.push({tipo:"bloquear",prof:E.prof,ini:f.ini,fim:f.fim,motivo:"Fechado neste dia"})});
+    else if(B.length){var H=hDia(DB.horario,new Date(E.dia).getDay());ops.push({tipo:"bloquear",prof:E.prof,ini:E.dia+hm2min(H.ini)*6e4,fim:E.dia+hm2min(H.fim)*6e4,motivo:"SO:"+fic.map(function(o){return o.m}).join(",")})}
     var bt=this;bt.disabled=true;bt.textContent="Salvando…";
-    var i=0;(function prox(){if(i>=faixas.length){toast(faixas.length>1?"Horários tirados":"Horário tirado");N.dia=E.dia;fechaModal(m);P.v=0;parar();P.puxar();return}
-      var f=faixas[i++];api("acao",{token:P.tk,tipo:"bloquear",prof:E.prof,ini:f.ini,fim:f.fim,motivo:"Fechado neste dia"}).then(prox).catch(function(e){bt.disabled=false;bt.textContent="Salvar";if(!P.erro(e))alert(e.message)})})();
+    var i=0;(function prox(){if(i>=ops.length){toast("Horários do dia salvos");N.dia=E.dia;fechaModal(m);P.v=0;parar();P.puxar();return}
+      var o=ops[i++];o.token=P.tk;api("acao",o).then(prox).catch(function(e){bt.disabled=false;bt.textContent="Salvar";if(!P.erro(e))alert(e.message)})})();
   };
 }
 function formBloq(){
@@ -896,7 +906,7 @@ function ocupacao(){ /* próximos 7 dias: quanto de cada dia e período está oc
     PERIODOS.forEach(function(p){var x=Math.max(a,p[1]),y=Math.min(b,p[2]);if(y<=x){dia.per.push(null);return}var disp=(y-x)-(al?Math.max(0,Math.min(y,al[1])-Math.max(x,al[0])):0);disp*=np;
       if(i===0){var agoraMin=(Date.now()-d)/6e4;if(agoraMin>=y){dia.per.push(null);return}}
       var oc=0;ativos().forEach(function(ag){if(dia0(ag.ini)!==d)return;var s0=(ag.ini-d)/6e4,s1=(ag.fim-d)/6e4;oc+=Math.max(0,Math.min(s1,y)-Math.max(s0,x))});
-      DB.bloq.forEach(function(k){var s0=(k.ini-d)/6e4,s1=(k.fim-d)/6e4;oc+=Math.max(0,Math.min(s1,y)-Math.max(s0,x))*(k.prof==="todos"?np:1)});
+      DB.bloq.forEach(function(k){bloqFaixas(k).forEach(function(k2){var s0=(k2.ini-d)/6e4,s1=(k2.fim-d)/6e4;oc+=Math.max(0,Math.min(s1,y)-Math.max(s0,x))*(k.prof==="todos"?np:1)})});
       oc=Math.min(oc,disp);dia.disp+=disp;dia.ocup+=oc;dia.per.push(disp>0?{p:Math.round(oc/disp*100),nome:p[0]}:null)});
     if(dia.disp)out.push(dia)}
   /* período com menos de 2 horas abertas em todos os dias (ex.: noite) não aparece */

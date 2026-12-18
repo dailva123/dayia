@@ -139,8 +139,9 @@ function tela(){
   lista();
 }
 function telaArq(){
-  $("#app").innerHTML='<button class="btn sec" id="vVolta">← Voltar para as clientes</button><h1 style="margin-top:14px">🗂️ Arquivadas</h1><p class="sub">Agendas que você tirou da lista. Nada foi apagado. Toque em Desarquivar para ela voltar.</p><div class="lista" id="lista"></div>';
+  $("#app").innerHTML='<button class="btn sec" id="vVolta">← Voltar para as clientes</button><h1 style="margin-top:14px">🗂️ Arquivadas</h1><p class="sub">Agendas que você tirou da lista. Nada foi apagado. Toque em Desarquivar para ela voltar.</p><button class="btn" id="desTodas" style="width:100%;margin:6px 0 4px;padding:14px">↩️ Desarquivar todas</button><div class="lista" id="lista"></div>';
   $("#vVolta").onclick=function(){F.f="todas";tela();scrollTo(0,0)};
+  $("#desTodas").onclick=function(){if(!confirm("Voltar todas as agendas arquivadas para a lista?"))return;arqS([]);F.f="todas";tela();scrollTo(0,0)};
   lista();
 }
 function lista(){
